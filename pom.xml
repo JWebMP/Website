@@ -31,7 +31,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>client</artifactId>
         </dependency>
         <dependency>
@@ -60,7 +60,7 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>mapstruct</artifactId>
         </dependency>
         <dependency>
@@ -107,15 +107,15 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
@@ -210,7 +210,7 @@
                 </executions>
                 <dependencies>
                     <dependency>
-                        <groupId>com.guicedee</groupId>
+                        <groupId>guiced.net</groupId>
                         <artifactId>inject</artifactId>
                         <version>${guicedee.version}</version>
                     </dependency>
