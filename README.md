@@ -6,6 +6,8 @@
 
 This repository powers the **public JWebMP website**, presenting the JWebMP framework with documentation, samples, plugin catalog, and getting-started guides.
 
+The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Build with the GuicedEE and JWebMP snapshots installed locally or with snapshot access to both GitHub Packages repositories.
+
 ## ✨ Site Vision
 - Surface every JWebMP plugin alongside its capabilities so users can discover, inspect, and compose them into applications.
 - Provide a **Plugin Catalog** that lists every available JWebMP plugin with descriptions and Maven coordinates.
