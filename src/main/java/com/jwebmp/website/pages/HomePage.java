@@ -56,7 +56,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         // Subtitle
         var subtitle = bodyText(
                 "Build complete web applications in pure Java. JWebMP generates Angular 21 SPAs "
-                + "from annotated Java classes — or hosts on Vert.x 5 with GuicedEE services. "
+                + "from annotated Java classes — or hosts on Vert.x 5 with Guiced services. "
                 + "One language. Two modes. Zero TypeScript.",
                 "l");
         subtitle.setWaColorText("quiet");
@@ -105,11 +105,11 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         grid.add(featureCard("Dual Mode",
                 "Add the Angular plugin for a generated SPA, or run without it for "
-                + "hosted mode on Vert.x 5 with GuicedEE services. Same component code either way.",
+                + "hosted mode on Vert.x 5 with Guiced services. Same component code either way.",
                 null));
 
         grid.add(featureCard("Reactive & Non-Blocking",
-                "Built on Vert.x 5 event-loop server and GuicedEE dependency injection. "
+                "Built on Vert.x 5 event-loop server and Guiced dependency injection. "
                 + "JPMS modular, JLink-ready, production-grade.",
                 null));
 

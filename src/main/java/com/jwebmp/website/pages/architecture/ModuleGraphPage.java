@@ -34,7 +34,7 @@ public class ModuleGraphPage extends WebsitePage<ModuleGraphPage> implements INg
                             CLIENT["com.jwebmp.client<br/><i>SPI contracts, AJAX</i>"]
                           end
 
-                          subgraph GUICEDEE["GuicedEE Layer"]
+                          subgraph GUICEDEE["Guiced Layer"]
                             GUICEE["com.guicedee.client<br/><i>DI, lifecycle, CallScope</i>"]
                             VERTX["com.guicedee.vertx<br/><i>Vert.x lifecycle</i>"]
                           end

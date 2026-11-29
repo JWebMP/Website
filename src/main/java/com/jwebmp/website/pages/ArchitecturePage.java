@@ -47,7 +47,7 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
         content.setGap(PageSize.Medium);
         content.add(bodyText(
                 "JWebMP is a layered architecture where each layer has a single responsibility. "
-                + "The foundation is GuicedEE (dependency injection, SPI discovery, Vert.x lifecycle). "
+                + "The foundation is Guiced (dependency injection, SPI discovery, Vert.x lifecycle). "
                 + "JWebMP Core adds the HTML/CSS/JS component model. Plugins extend it with specific "
                 + "component libraries. The Angular layer generates the frontend. At runtime, Vert.x "
                 + "serves everything reactively.",
@@ -59,7 +59,7 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                           APP["🚀 Your App<br/><i>@NgComponent, @NgRoutable</i>"]
                           PLUGINS["🧩 Plugins<br/><i>WebAwesome, AG Grid, Charts</i>"]
                           CORE["⚙️ JWebMP Core<br/><i>HTML/CSS/JS, Angular Gen</i>"]
-                          FOUNDATION["🏗️ GuicedEE<br/><i>Guice DI, SPI, Vert.x 5</i>"]
+                          FOUNDATION["🏗️ Guiced<br/><i>Guice DI, SPI, Vert.x 5</i>"]
 
                           APP ==> PLUGINS ==> CORE ==> FOUNDATION
 
@@ -112,7 +112,7 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
 
         var section = buildSection("STACK",
                 "Four-Layer Architecture",
-                "Your app → Plugins → JWebMP Core → GuicedEE Foundation.",
+                "Your app → Plugins → JWebMP Core → Guiced Foundation.",
                 true, content);
         section.setID("stack");
         return section;
@@ -270,7 +270,7 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                             CLIENT["com.jwebmp.client"]
                           end
 
-                          subgraph GUICEDEE["GuicedEE Layer"]
+                          subgraph GUICEDEE["Guiced Layer"]
                             GUICEE["com.guicedee.client"]
                             VERTX["com.guicedee.vertx"]
                           end

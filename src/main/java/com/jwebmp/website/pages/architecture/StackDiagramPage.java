@@ -53,7 +53,7 @@ public class StackDiagramPage extends WebsitePage<StackDiagramPage> implements I
 
         layout.add(buildSection("STACK",
                 "Four-Layer Architecture",
-                "Your app → Plugins → JWebMP Core → GuicedEE Foundation.",
+                "Your app → Plugins → JWebMP Core → Guiced Foundation.",
                 true, content));
         getMain().add(layout);
     }

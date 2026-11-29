@@ -5,7 +5,7 @@ These rules provide specific context for AI agents (Copilot, Cursor, etc.) worki
 ## 🛠️ Technology Stack
 - **Language**: Java 25 (with latest preview features).
 - **Build Tool**: Maven.
-- **Frameworks**: GuicedEE, Guice, Vert.x 5, JWebMP, WebAwesome.
+- **Frameworks**: Guiced, Guice, Vert.x 5, JWebMP, WebAwesome.
 - **Architecture**: Modular JPMS services with dual-registered SPIs (`module-info.java` + `META-INF/services/`).
 
 ## 🏗️ Architectural Constraints

@@ -64,7 +64,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         content.add(bodyText(
                 "JWebMP lets you build complete web applications in pure Java. "
                 + "Add the Angular plugin and the build generates a full Angular 21 SPA from annotated classes "
-                + "— no hand-written TypeScript. Or run in hosted mode on Vert.x 5 with GuicedEE backend services.",
+                + "— no hand-written TypeScript. Or run in hosted mode on Vert.x 5 with Guiced backend services.",
                 "l"));
 
         content.add(bodyText(
@@ -253,7 +253,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 + "Angular SPAs can connect for push updates via event bus or RabbitMQ.",
                 "Event-loop I/O"));
 
-        grid.add(featureCard("GuicedEE Runtime",
+        grid.add(featureCard("Guiced Runtime",
                 "Google Guice dependency injection with SPI discovery, call-scoped requests, and JPMS isolation. "
                 + "Included in hosted mode; optional backend for Angular SPAs.",
                 "DI + SPI + JPMS"));
@@ -276,7 +276,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         content.add(ctas);
 
         var section = buildSection("REACTIVE STACK",
-                "Built on Vert.x 5 and GuicedEE",
+                "Built on Vert.x 5 and Guiced",
                 "Non-blocking I/O, dependency injection, and SPI discovery. Optional backend for Angular SPAs.",
                 true, content);
         section.setID("reactive-stack");

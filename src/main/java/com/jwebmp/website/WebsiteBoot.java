@@ -122,7 +122,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         jwebmpBtn.setRenderTextBeforeChildren(false);
         cluster.add(jwebmpBtn);
 
-        // GuicedEE
+        // Guiced
         WaButton<?> guicedeeBtn = new WaButton<>();
         guicedeeBtn.setAppearance(Appearance.Plain);
         guicedeeBtn.setVariant(Variant.Brand);
@@ -136,12 +136,12 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         guicedeeLogo.addClass("fa-guicedee-logo");
         guicedeeLogo.addClass("logo-icon");
         guicedeeLogo.addClass("logo-guicedee");
-        guicedeeLogo.addAttribute("label", "GuicedEE");
+        guicedeeLogo.addAttribute("label", "Guiced");
         guicedeeBtn.add(guicedeeLogo);
         cluster.add(guicedeeBtn);
         WaTooltip<?> guicedeeTip = new WaTooltip<>();
         guicedeeTip.setForId("product-guicedee");
-        guicedeeTip.setText("GuicedEE");
+        guicedeeTip.setText("Guiced");
         cluster.add(guicedeeTip);
 
         // Entity Assist
@@ -480,7 +480,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         guicedeeBuiltIcon.addClass("fa-guicedee-logo");
         guicedeeBuiltIcon.addClass("built-on-logo");
         guicedeeMenuLink.add(guicedeeBuiltIcon);
-        guicedeeMenuLink.setText("GuicedEE");
+        guicedeeMenuLink.setText("Guiced");
         guicedeeMenuLink.setRenderTextBeforeChildren(false);
         guicedeeMenuLink.addClass("wa-body-xs");
         guicedeeMenuLink.addStyle("color", "var(--wa-color-brand-normal)");
@@ -587,7 +587,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         drawerGuicedeeBuiltIcon.addClass("fa-guicedee-logo");
         drawerGuicedeeBuiltIcon.addClass("built-on-logo");
         drawerGuicedeeLink.add(drawerGuicedeeBuiltIcon);
-        drawerGuicedeeLink.setText("GuicedEE");
+        drawerGuicedeeLink.setText("Guiced");
         drawerGuicedeeLink.setRenderTextBeforeChildren(false);
         drawerGuicedeeLink.addClass("wa-body-xs");
         drawerGuicedeeLink.addStyle("color", "var(--wa-color-brand-normal)");

@@ -6,7 +6,7 @@
 
 This repository powers the **public JWebMP website**, presenting the JWebMP framework with documentation, samples, plugin catalog, and getting-started guides.
 
-The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Build with the GuicedEE and JWebMP snapshots installed locally or with snapshot access to both GitHub Packages repositories.
+The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Build with the Guiced and JWebMP snapshots installed locally or with snapshot access to both GitHub Packages repositories.
 
 ## ✨ Site Vision
 - Surface every JWebMP plugin alongside its capabilities so users can discover, inspect, and compose them into applications.
@@ -32,7 +32,7 @@ The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Build with the GuicedEE and
 ## ⚙️ Technology Stack
 - **Language**: Java 25 (with latest preview features)
 - **Build Tool**: Maven
-- **Frameworks**: GuicedEE, Vert.x 5, JWebMP, WebAwesome
+- **Frameworks**: Guiced, Vert.x 5, JWebMP, WebAwesome
 - **Architecture**: Modular JPMS services
 - **UI**: JWebMP + WebAwesome + Angular 21
 - **Logging**: Log4j2 with Lombok `@Log4j2`

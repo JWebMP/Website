@@ -1999,7 +1999,7 @@ public final class PluginCatalog
                                   "Vert.x 5 HTTP connector — automatic page routing, reactive AJAX pipeline, CSS/JS endpoints, "
                                   + "WebSocket broadcasting via event bus, user-agent detection, and call-scope integration. "
                                   + "Registers HTTP routes for page rendering, CSS delivery, AJAX event handling, data components, "
-                                  + "and internal scripts — all inside the GuicedEE call-scope model.")
+                                  + "and internal scripts — all inside the Guiced call-scope model.")
                           .upstreamName("Eclipse Vert.x")
                           .upstreamVersion("5")
                           .upstreamUrl("https://vertx.io/")
@@ -2017,7 +2017,7 @@ public final class PluginCatalog
                                   "WebSocket broadcasting — IGuicedWebSocket bridged to Vert.x event bus (direct or STOMP prefix)",
                                   "User-agent detection — ReadableUserAgent per call-scope via UADetector",
                                   "Call-scope integration — every handler enters CallScope with RoutingContext, request, response, streamId",
-                                  "Jackson configuration — DatabindCodec aligned with GuicedEE JSON conventions"
+                                  "Jackson configuration — DatabindCodec aligned with Guiced JSON conventions"
                           ))
                           .mavenSnippet(
                                   """

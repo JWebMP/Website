@@ -113,10 +113,10 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         angularDetails.add(angularContent);
         entryStack.add(angularDetails);
 
-        var ssrDetails = new WaDetails<>("Hosted Mode (JWebMP + GuicedEE Backend)");
+        var ssrDetails = new WaDetails<>("Hosted Mode (JWebMP + Guiced Backend)");
         var ssrContent = new WaStack<>();
         ssrContent.add(bodyText(
-                "JWebMP hosts the application on a Vert.x 5 endpoint alongside your GuicedEE backend. "
+                "JWebMP hosts the application on a Vert.x 5 endpoint alongside your Guiced backend. "
                 + "REST APIs, WebSockets, authentication, and persistence all run on the same process. "
                 + "Add the Angular plugin to serve a compiled SPA from the same endpoint, "
                 + "or render pages server-side.",
@@ -149,7 +149,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         bootstrapContent.add(bodyText(
                 "Angular mode uses a build plugin that generates the entire Angular project during your build. "
-                + "Hosted mode starts the GuicedEE runtime with a Vert.x HTTP server.",
+                + "Hosted mode starts the Guiced runtime with a Vert.x HTTP server.",
                 "m"));
 
         // Maven plugin
