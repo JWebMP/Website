@@ -57,12 +57,11 @@ import java.util.Map;
             window.removeEventListener('storage', this._storageListener);
             window.removeEventListener('jwebmp-build-tool-change', this._customListener);
         }""")
-public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends WebsitePage<J> implements INgComponent<J>
-{
+public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends WebsitePage<J>
+        implements INgComponent<J> {
     private final String pluginId;
 
-    protected PluginDetailPage(PluginEntry plugin)
-    {
+    protected PluginDetailPage(PluginEntry plugin) {
         this.pluginId = plugin.getId();
 
         var layout = new WaStack<>();
@@ -110,8 +109,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
      * Components exposed by this plugin.
      * Override to list Java classes this plugin provides.
      */
-    protected List<PluginEntry.ComponentInfo> pluginComponents()
-    {
+    protected List<PluginEntry.ComponentInfo> pluginComponents() {
         return List.of();
     }
 
@@ -119,8 +117,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
      * Code examples demonstrating this plugin's usage.
      * Override to provide plugin-specific examples.
      */
-    protected List<PluginEntry.ExampleSnippet> pluginExamples()
-    {
+    protected List<PluginEntry.ExampleSnippet> pluginExamples() {
         return List.of();
     }
 
@@ -128,8 +125,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
      * Detailed SPI extension point descriptions.
      * Override to explain each SPI this plugin provides/uses.
      */
-    protected List<PluginEntry.SpiDetail> pluginSpiDetails()
-    {
+    protected List<PluginEntry.SpiDetail> pluginSpiDetails() {
         return List.of();
     }
 
@@ -137,34 +133,28 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
      * Configuration options for this plugin.
      * Override to list plugin-specific configuration properties.
      */
-    protected List<PluginEntry.ConfigEntry> pluginConfigurations()
-    {
+    protected List<PluginEntry.ConfigEntry> pluginConfigurations() {
         return List.of();
     }
 
     // ── Header ────────────────────────────────────────
 
-    private WaStack<?> buildPluginHeader(PluginEntry plugin)
-    {
+    private WaStack<?> buildPluginHeader(PluginEntry plugin) {
         var header = new WaStack<>();
         header.setGap(PageSize.Small);
         header.add(headingText("h1", "xl", plugin.getName()));
         header.add(bodyText(plugin.getDescription(), "m"));
 
-        if (!plugin.getTechBadges().isEmpty())
-        {
+        if (!plugin.getTechBadges().isEmpty()) {
             var badgeCluster = new WaCluster<>();
             badgeCluster.setGap(PageSize.ExtraSmall);
-            for (String badge : plugin.getTechBadges())
-            {
-                badgeCluster.add(buildTag(badge,
-                        "License Required".equals(badge) ? Variant.Warning : Variant.Neutral));
+            for (String badge : plugin.getTechBadges()) {
+                badgeCluster.add(buildTag(badge, "License Required".equals(badge) ? Variant.Warning : Variant.Neutral));
             }
             header.add(badgeCluster);
         }
 
-        if (plugin.isRequiresLicense() && plugin.getLicenseNote() != null)
-        {
+        if (plugin.isRequiresLicense() && plugin.getLicenseNote() != null) {
             var licenseNote = bodyText(plugin.getLicenseNote(), "s");
             licenseNote.setWaColorText("warning");
             header.add(licenseNote);
@@ -174,22 +164,18 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Coordinates ───────────────────────────────────
 
-    private WaStack<?> buildCoordinatesSection(PluginEntry plugin)
-    {
+    private WaStack<?> buildCoordinatesSection(PluginEntry plugin) {
         var coordsStack = new WaStack<>();
         coordsStack.setGap(PageSize.ExtraSmall);
         coordsStack.add(captionText("COORDINATES & MODULE"));
         coordsStack.add(bodyText("Maven: " + plugin.getGroupId() + ":" + plugin.getArtifactId(), "s"));
 
-        if (plugin.getJpmsModule() != null)
-        {
+        if (plugin.getJpmsModule() != null) {
             coordsStack.add(bodyText("JPMS Module: " + plugin.getJpmsModule(), "s"));
         }
-        if (plugin.getUpstreamName() != null)
-        {
+        if (plugin.getUpstreamName() != null) {
             String upstream = "Built on: " + plugin.getUpstreamName();
-            if (plugin.getUpstreamVersion() != null)
-            {
+            if (plugin.getUpstreamVersion() != null) {
                 upstream += " " + plugin.getUpstreamVersion();
             }
             coordsStack.add(bodyText(upstream, "s"));
@@ -199,10 +185,8 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Installation ──────────────────────────────────
 
-    private void addInstallationSection(WaStack parent, PluginEntry plugin)
-    {
-        if (plugin.getMavenSnippet() == null && plugin.getGradleSnippet() == null)
-        {
+    private void addInstallationSection(WaStack parent, PluginEntry plugin) {
+        if (plugin.getMavenSnippet() == null && plugin.getGradleSnippet() == null) {
             return;
         }
         var details = new WaDetails<>();
@@ -211,14 +195,12 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         var installStack = new WaStack<>();
         installStack.setGap(PageSize.ExtraSmall);
 
-        if (plugin.getMavenSnippet() != null)
-        {
+        if (plugin.getMavenSnippet() != null) {
             var mavenIf = new NgIf("!useGradle");
             mavenIf.add(codeBlockWithTitle("Maven", plugin.getMavenSnippet(), "xml"));
             installStack.add(mavenIf);
         }
-        if (plugin.getGradleSnippet() != null)
-        {
+        if (plugin.getGradleSnippet() != null) {
             var gradleIf = new NgIf("useGradle");
             gradleIf.add(codeBlockWithTitle("Gradle (Kotlin DSL)", plugin.getGradleSnippet(), "kotlin"));
             installStack.add(gradleIf);
@@ -230,19 +212,20 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── NPM dependencies ─────────────────────────────
 
-    private void addNpmSection(WaStack parent, PluginEntry plugin)
-    {
-        if (plugin.getNpmDependencies().isEmpty())
-        {
+    private void addNpmSection(WaStack parent, PluginEntry plugin) {
+        if (plugin.getNpmDependencies().isEmpty()) {
             return;
         }
         var details = new WaDetails<>();
         details.setSummary("NPM Dependencies (auto-included)");
 
         StringBuilder sb = new StringBuilder();
-        for (Map.Entry<String, String> dep : plugin.getNpmDependencies().entrySet())
-        {
-            sb.append("\"").append(dep.getKey()).append("\": \"").append(dep.getValue()).append("\"\n");
+        for (Map.Entry<String, String> dep : plugin.getNpmDependencies().entrySet()) {
+            sb.append("\"")
+                    .append(dep.getKey())
+                    .append("\": \"")
+                    .append(dep.getValue())
+                    .append("\"\n");
         }
         details.add(codeBlock(sb.toString().trim(), "json"));
         parent.add(details);
@@ -250,25 +233,24 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Components ────────────────────────────────────
 
-    private void addComponentsSection(WaStack parent)
-    {
+    private void addComponentsSection(WaStack parent) {
         var components = pluginComponents();
-        if (components.isEmpty())
-        {
+        if (components.isEmpty()) {
             return;
         }
 
         var section = new WaStack<>();
         section.setGap(PageSize.Medium);
         section.add(headingText("h2", "l", "Components (" + components.size() + ")"));
-        section.add(bodyText("Click any component to see its full API — properties, constructors, methods, events, slots, and examples.", "m"));
+        section.add(bodyText(
+                "Click any component to see its full API — properties, constructors, methods, events, slots, and examples.",
+                "m"));
 
         var grid = new WaGrid<>();
         grid.setGap(PageSize.Small);
         grid.setMinColumnSize("18rem");
 
-        for (PluginEntry.ComponentInfo comp : components)
-        {
+        for (PluginEntry.ComponentInfo comp : components) {
             grid.add(buildComponentCard(comp));
         }
 
@@ -276,8 +258,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         parent.add(section);
     }
 
-    private WaCard buildComponentCard(PluginEntry.ComponentInfo comp)
-    {
+    private WaCard buildComponentCard(PluginEntry.ComponentInfo comp) {
         var compCard = new WaCard<>();
         compCard.setAppearance(Appearance.Outlined);
 
@@ -292,24 +273,19 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         // Summary badges
         var badges = new WaCluster<>();
         badges.setGap(PageSize.ExtraSmall);
-        if (comp.properties() != null && !comp.properties().isEmpty())
-        {
+        if (comp.properties() != null && !comp.properties().isEmpty()) {
             badges.add(buildTag(comp.properties().size() + " props", Variant.Brand));
         }
-        if (comp.methods() != null && !comp.methods().isEmpty())
-        {
+        if (comp.methods() != null && !comp.methods().isEmpty()) {
             badges.add(buildTag(comp.methods().size() + " methods", Variant.Neutral));
         }
-        if (comp.events() != null && !comp.events().isEmpty())
-        {
+        if (comp.events() != null && !comp.events().isEmpty()) {
             badges.add(buildTag(comp.events().size() + " events", Variant.Warning));
         }
-        if (comp.slots() != null && !comp.slots().isEmpty())
-        {
+        if (comp.slots() != null && !comp.slots().isEmpty()) {
             badges.add(buildTag(comp.slots().size() + " slots", Variant.Neutral));
         }
-        if (comp.examples() != null && !comp.examples().isEmpty())
-        {
+        if (comp.examples() != null && !comp.examples().isEmpty()) {
             badges.add(buildTag(comp.examples().size() + " examples", Variant.Success));
         }
         stack.add(badges);
@@ -324,10 +300,8 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Features ──────────────────────────────────────
 
-    private void addFeaturesSection(WaStack parent, PluginEntry plugin)
-    {
-        if (plugin.getFeatures().isEmpty())
-        {
+    private void addFeaturesSection(WaStack parent, PluginEntry plugin) {
+        if (plugin.getFeatures().isEmpty()) {
             return;
         }
         var details = new WaDetails<>();
@@ -335,8 +309,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
         var featuresStack = new WaStack<>();
         featuresStack.setGap(PageSize.ExtraSmall);
-        for (String feature : plugin.getFeatures())
-        {
+        for (String feature : plugin.getFeatures()) {
             var featureText = bodyText(feature, "s");
             featureText.setWaColorText("quiet");
             featuresStack.add(featureText);
@@ -347,11 +320,9 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Examples ──────────────────────────────────────
 
-    private void addExamplesSection(WaStack parent)
-    {
+    private void addExamplesSection(WaStack parent) {
         var examples = pluginExamples();
-        if (examples.isEmpty())
-        {
+        if (examples.isEmpty()) {
             return;
         }
         var details = new WaDetails<>();
@@ -361,13 +332,11 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         var section = new WaStack<>();
         section.setGap(PageSize.Medium);
 
-        for (PluginEntry.ExampleSnippet example : examples)
-        {
+        for (PluginEntry.ExampleSnippet example : examples) {
             var exStack = new WaStack<>();
             exStack.setGap(PageSize.ExtraSmall);
             exStack.add(headingText("h4", "s", example.title()));
-            if (example.description() != null && !example.description().isBlank())
-            {
+            if (example.description() != null && !example.description().isBlank()) {
                 var desc = bodyText(example.description(), "s");
                 desc.setWaColorText("quiet");
                 exStack.add(desc);
@@ -381,10 +350,8 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Quick start ───────────────────────────────────
 
-    private void addQuickStartSection(WaStack parent, PluginEntry plugin)
-    {
-        if (plugin.getQuickStartCode() == null)
-        {
+    private void addQuickStartSection(WaStack parent, PluginEntry plugin) {
+        if (plugin.getQuickStartCode() == null) {
             return;
         }
         var details = new WaDetails<>();
@@ -396,11 +363,9 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── SPI Details ───────────────────────────────────
 
-    private void addSpiDetailsSection(WaStack parent)
-    {
+    private void addSpiDetailsSection(WaStack parent) {
         var spiDetails = pluginSpiDetails();
-        if (spiDetails.isEmpty())
-        {
+        if (spiDetails.isEmpty()) {
             return;
         }
         var details = new WaDetails<>();
@@ -410,15 +375,14 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         var section = new WaStack<>();
         section.setGap(PageSize.Small);
 
-        for (PluginEntry.SpiDetail spi : spiDetails)
-        {
+        for (PluginEntry.SpiDetail spi : spiDetails) {
             var row = new WaStack<>();
             row.setGap(PageSize.ExtraSmall);
 
             var nameCluster = new WaCluster<>();
             nameCluster.setGap(PageSize.ExtraSmall);
-            nameCluster.add(buildTag(spi.interfaceName(),
-                    "provides".equals(spi.direction()) ? Variant.Success : Variant.Brand));
+            nameCluster.add(buildTag(
+                    spi.interfaceName(), "provides".equals(spi.direction()) ? Variant.Success : Variant.Brand));
             nameCluster.add(buildTag(spi.direction(), Variant.Neutral));
             row.add(nameCluster);
 
@@ -433,10 +397,8 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── SPI tags (simple provides/uses) ───────────────
 
-    private void addSpiSection(WaStack parent, PluginEntry plugin)
-    {
-        if (plugin.getSpiProvides().isEmpty() && plugin.getSpiUses().isEmpty())
-        {
+    private void addSpiSection(WaStack parent, PluginEntry plugin) {
+        if (plugin.getSpiProvides().isEmpty() && plugin.getSpiUses().isEmpty()) {
             return;
         }
         var details = new WaDetails<>();
@@ -446,23 +408,19 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         var spiStack = new WaStack<>();
         spiStack.setGap(PageSize.ExtraSmall);
 
-        if (!plugin.getSpiProvides().isEmpty())
-        {
+        if (!plugin.getSpiProvides().isEmpty()) {
             var providesCluster = new WaCluster<>();
             providesCluster.setGap(PageSize.ExtraSmall);
-            for (String spi : plugin.getSpiProvides())
-            {
+            for (String spi : plugin.getSpiProvides()) {
                 providesCluster.add(buildTag("provides " + spi, Variant.Success));
             }
             spiStack.add(providesCluster);
         }
 
-        if (!plugin.getSpiUses().isEmpty())
-        {
+        if (!plugin.getSpiUses().isEmpty()) {
             var usesCluster = new WaCluster<>();
             usesCluster.setGap(PageSize.ExtraSmall);
-            for (String spi : plugin.getSpiUses())
-            {
+            for (String spi : plugin.getSpiUses()) {
                 usesCluster.add(buildTag("uses " + spi, Variant.Brand));
             }
             spiStack.add(usesCluster);
@@ -473,11 +431,9 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Properties (Configuration) ────────────────────
 
-    private void addConfigurationsSection(WaStack parent)
-    {
+    private void addConfigurationsSection(WaStack parent) {
         var configurations = pluginConfigurations();
-        if (configurations.isEmpty())
-        {
+        if (configurations.isEmpty()) {
             return;
         }
         var details = new WaDetails<>();
@@ -491,8 +447,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         var thead = new com.jwebmp.core.base.html.TableHeaderGroup<>();
         var headerRow = new com.jwebmp.core.base.html.TableRow<>();
         headerRow.addStyle("border-bottom", "2px solid var(--wa-color-neutral-200)");
-        for (String col : new String[]{"Property", "Type", "Default", "Description"})
-        {
+        for (String col : new String[] {"Property", "Type", "Default", "Description"}) {
             var th = new com.jwebmp.core.base.html.TableHeaderCell<>();
             th.setText(col);
             th.addStyle("text-align", "left");
@@ -506,8 +461,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         table.add(thead);
 
         var tbody = new com.jwebmp.core.base.html.TableBodyGroup<>();
-        for (PluginEntry.ConfigEntry config : configurations)
-        {
+        for (PluginEntry.ConfigEntry config : configurations) {
             var row = new com.jwebmp.core.base.html.TableRow<>();
             row.addStyle("border-bottom", "1px solid var(--wa-color-neutral-100)");
 
@@ -529,7 +483,8 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
             row.add(typeCell);
 
             var defaultCell = new com.jwebmp.core.base.html.TableCell<>();
-            defaultCell.setText(config.defaultValue() != null && !config.defaultValue().isBlank() ? config.defaultValue() : "–");
+            defaultCell.setText(
+                    config.defaultValue() != null && !config.defaultValue().isBlank() ? config.defaultValue() : "–");
             defaultCell.addStyle("padding", "var(--wa-spacing-small)");
             defaultCell.addStyle("font-family", "var(--wa-font-mono)");
             defaultCell.addStyle("font-size", "var(--wa-font-size-xs)");
@@ -552,10 +507,8 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── Prerequisites ─────────────────────────────────
 
-    private void addPrerequisitesSection(WaStack parent, PluginEntry plugin)
-    {
-        if (plugin.getPrerequisites().isEmpty())
-        {
+    private void addPrerequisitesSection(WaStack parent, PluginEntry plugin) {
+        if (plugin.getPrerequisites().isEmpty()) {
             return;
         }
         var details = new WaDetails<>();
@@ -564,8 +517,7 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
         var prereqCluster = new WaCluster<>();
         prereqCluster.setGap(PageSize.ExtraSmall);
-        for (String prereq : plugin.getPrerequisites())
-        {
+        for (String prereq : plugin.getPrerequisites()) {
             prereqCluster.add(buildTag(prereq, Variant.Neutral));
         }
         details.add(prereqCluster);
@@ -574,10 +526,8 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
 
     // ── External links ────────────────────────────────
 
-    private void addLinksSection(WaStack parent, PluginEntry plugin)
-    {
-        if (plugin.getUpstreamUrl() == null && plugin.getDocsUrl() == null && plugin.getSourceUrl() == null)
-        {
+    private void addLinksSection(WaStack parent, PluginEntry plugin) {
+        if (plugin.getUpstreamUrl() == null && plugin.getDocsUrl() == null && plugin.getSourceUrl() == null) {
             return;
         }
         parent.add(new WaDivider<>());
@@ -585,16 +535,13 @@ public abstract class PluginDetailPage<J extends PluginDetailPage<J>> extends We
         var linksCluster = new WaCluster<>();
         linksCluster.setGap(PageSize.Small);
 
-        if (plugin.getUpstreamUrl() != null)
-        {
+        if (plugin.getUpstreamUrl() != null) {
             linksCluster.add(buildTag("Upstream: " + plugin.getUpstreamUrl(), Variant.Neutral));
         }
-        if (plugin.getDocsUrl() != null)
-        {
+        if (plugin.getDocsUrl() != null) {
             linksCluster.add(buildTag("Docs: " + plugin.getDocsUrl(), Variant.Neutral));
         }
-        if (plugin.getSourceUrl() != null)
-        {
+        if (plugin.getSourceUrl() != null) {
             linksCluster.add(buildTag("Source: " + plugin.getSourceUrl(), Variant.Neutral));
         }
         parent.add(linksCluster);

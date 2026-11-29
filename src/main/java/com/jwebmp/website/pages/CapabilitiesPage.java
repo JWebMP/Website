@@ -8,10 +8,8 @@ import com.jwebmp.webawesome.components.WaStack;
 
 @NgComponent("jwebmp-capabilities")
 @NgRoutable(path = "capabilities")
-public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements INgComponent<CapabilitiesPage>
-{
-    public CapabilitiesPage()
-    {
+public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements INgComponent<CapabilitiesPage> {
+    public CapabilitiesPage() {
 
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
@@ -22,13 +20,15 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
         content.setGap(PageSize.Medium);
         content.add(bodyText(
                 "JWebMP is a full-stack Java framework for building reactive web applications. "
-                + "It produces both the backend (Vert.x HTTP server, Guice DI, AJAX pipeline) and "
-                + "the frontend (Angular 21 SPA) from a single Java codebase. Explore each capability "
-                + "in detail via the menu tree.",
+                        + "It produces both the backend (Vert.x HTTP server, Guice DI, AJAX pipeline) and "
+                        + "the frontend (Angular 21 SPA) from a single Java codebase. Explore each capability "
+                        + "in detail via the menu tree.",
                 "m"));
-        layout.add(buildSection("OVERVIEW",
+        layout.add(buildSection(
+                "OVERVIEW",
                 "What JWebMP Can Do",
                 "A comprehensive look at every layer of the framework.",
-                false, content));
+                false,
+                content));
     }
 }

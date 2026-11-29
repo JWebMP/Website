@@ -35,16 +35,14 @@ import java.util.Map;
 @NgRoutable(path = "frameworks", outlet = "aside")
 @NgImportReference(value = "Router", reference = "@angular/router")
 @NgImportReference(value = "inject", reference = "@angular/core")
-public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implements INgComponent<FrameworksAsidePage>
-{
+public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implements INgComponent<FrameworksAsidePage> {
     /** Maps framework IDs to their component lists. */
     private static final Map<String, List<PluginEntry.ComponentInfo>> FRAMEWORK_COMPONENTS = new LinkedHashMap<>();
 
     /** Maps framework IDs to dependent plugin IDs. */
     private static final Map<String, List<String>> FRAMEWORK_DEPENDENT_PLUGINS = new LinkedHashMap<>();
 
-    static
-    {
+    static {
         FRAMEWORK_COMPONENTS.put("web-awesome", WebAwesomeFrameworkPage.COMPONENTS);
         FRAMEWORK_COMPONENTS.put("web-awesome-pro", WebAwesomeProFrameworkPage.COMPONENTS);
         FRAMEWORK_COMPONENTS.put("bootstrap", BootstrapFrameworkPage.COMPONENTS);
@@ -58,8 +56,7 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
         FRAMEWORK_DEPENDENT_PLUGINS.put("angular-material", List.of());
     }
 
-    public FrameworksAsidePage()
-    {
+    public FrameworksAsidePage() {
         setTag("aside");
         addClass("page-aside");
         addStyle("position:sticky");
@@ -97,8 +94,7 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
         tree.setIndentSize("12px");
         tree.setIndentGuideColor("var(--wa-color-neutral-300)");
 
-        for (PluginEntry fw : PluginCatalog.getFrameworks())
-        {
+        for (PluginEntry fw : PluginCatalog.getFrameworks()) {
             var fwItem = new WaTreeItem<>();
 
             // Framework link — navigate primary outlet
@@ -113,22 +109,16 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
 
             // Group components by category
             List<PluginEntry.ComponentInfo> components = FRAMEWORK_COMPONENTS.getOrDefault(fw.getId(), List.of());
-            if (!components.isEmpty())
-            {
+            if (!components.isEmpty()) {
                 Map<String, List<PluginEntry.ComponentInfo>> grouped = groupByCategory(components);
 
-                for (Map.Entry<String, List<PluginEntry.ComponentInfo>> group : grouped.entrySet())
-                {
-                    if (grouped.size() == 1 && group.getValue().size() <= 6)
-                    {
+                for (Map.Entry<String, List<PluginEntry.ComponentInfo>> group : grouped.entrySet()) {
+                    if (grouped.size() == 1 && group.getValue().size() <= 6) {
                         // Small framework — list components directly
-                        for (PluginEntry.ComponentInfo comp : group.getValue())
-                        {
+                        for (PluginEntry.ComponentInfo comp : group.getValue()) {
                             fwItem.add(createComponentTreeItem(fw.getId(), comp));
                         }
-                    }
-                    else
-                    {
+                    } else {
                         // Group into category sub-items
                         var catItem = new WaTreeItem<>();
                         var catLabel = new DivSimple<>();
@@ -138,8 +128,7 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
                         catLabel.addStyle("font-size", "var(--wa-font-size-xs)");
                         catItem.add(catLabel);
 
-                        for (PluginEntry.ComponentInfo comp : group.getValue())
-                        {
+                        for (PluginEntry.ComponentInfo comp : group.getValue()) {
                             catItem.add(createComponentTreeItem(fw.getId(), comp));
                         }
                         fwItem.add(catItem);
@@ -149,8 +138,7 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
 
             // Dependent plugins nested under framework
             List<String> depPluginIds = FRAMEWORK_DEPENDENT_PLUGINS.getOrDefault(fw.getId(), List.of());
-            if (!depPluginIds.isEmpty())
-            {
+            if (!depPluginIds.isEmpty()) {
                 var depsItem = new WaTreeItem<>();
                 var depsLabel = new DivSimple<>();
                 depsLabel.setTag("span");
@@ -159,10 +147,8 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
                 depsLabel.addStyle("font-size", "var(--wa-font-size-xs)");
                 depsItem.add(depsLabel);
 
-                for (String depId : depPluginIds)
-                {
-                    PluginCatalog.getById(depId).ifPresent(dep ->
-                    {
+                for (String depId : depPluginIds) {
+                    PluginCatalog.getById(depId).ifPresent(dep -> {
                         var depItem = new WaTreeItem<>();
                         var depLink = new Link<>();
                         depLink.setTag("a");
@@ -184,16 +170,14 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
         add(tree);
     }
 
-    private WaTreeItem<?> createComponentTreeItem(String frameworkId, PluginEntry.ComponentInfo comp)
-    {
+    private WaTreeItem<?> createComponentTreeItem(String frameworkId, PluginEntry.ComponentInfo comp) {
         var item = new WaTreeItem<>();
         String slug = comp.className().replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase();
 
         var link = new Link<>();
         link.setTag("a");
         link.addAttribute("href", "javascript:void(0)");
-        link.addAttribute("(click)",
-                "navigateToComponent('" + frameworkId + "', '" + slug + "')");
+        link.addAttribute("(click)", "navigateToComponent('" + frameworkId + "', '" + slug + "')");
         link.setText(comp.className());
         link.addStyle("font-size", "var(--wa-font-size-xs)");
         link.addStyle("cursor", "pointer");
@@ -201,36 +185,44 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
         return item;
     }
 
-    private static Map<String, List<PluginEntry.ComponentInfo>> groupByCategory(List<PluginEntry.ComponentInfo> components)
-    {
+    private static Map<String, List<PluginEntry.ComponentInfo>> groupByCategory(
+            List<PluginEntry.ComponentInfo> components) {
         Map<String, List<PluginEntry.ComponentInfo>> groups = new LinkedHashMap<>();
-        for (PluginEntry.ComponentInfo comp : components)
-        {
+        for (PluginEntry.ComponentInfo comp : components) {
             String category = deriveCategoryFromPackage(comp.packageName(), comp.className());
             groups.computeIfAbsent(category, k -> new ArrayList<>()).add(comp);
         }
         return groups;
     }
 
-    private static String deriveCategoryFromPackage(String pkg, String className)
-    {
+    private static String deriveCategoryFromPackage(String pkg, String className) {
         if (pkg == null || pkg.isBlank()) return "General";
         String lastSegment = pkg.contains(".") ? pkg.substring(pkg.lastIndexOf('.') + 1) : pkg;
 
-        return switch (lastSegment)
-        {
+        return switch (lastSegment) {
             case "button", "copybutton" -> "Buttons";
             case "card", "callout", "details" -> "Cards & Containers";
             case "breadcrumb", "tabgroup", "tree", "tabs" -> "Navigation";
-            case "input", "numberinput", "textarea", "select", "checkbox", "radio", "range",
-                 "colorpicker", "rating", "waswitch", "spinner", "selectmenu",
-                 "datepicker", "timepicker", "fileupload" -> "Form Controls";
-            case "text", "tag", "badge", "icon", "avatar", "divider", "qrcode", "markdown",
-                 "tables" -> "Data Display";
-            case "carousel", "animatedimage", "imagecompare", "comparison", "zoom",
-                 "images", "figures", "media" -> "Media";
-            case "dialog", "drawer", "tooltip", "popover", "popup", "toast", "modal",
-                 "popovers", "toasts" -> "Overlays & Feedback";
+            case "input",
+                    "numberinput",
+                    "textarea",
+                    "select",
+                    "checkbox",
+                    "radio",
+                    "range",
+                    "colorpicker",
+                    "rating",
+                    "waswitch",
+                    "spinner",
+                    "selectmenu",
+                    "datepicker",
+                    "timepicker",
+                    "fileupload" -> "Form Controls";
+            case "text", "tag", "badge", "icon", "avatar", "divider", "qrcode", "markdown", "tables" -> "Data Display";
+            case "carousel", "animatedimage", "imagecompare", "comparison", "zoom", "images", "figures", "media" ->
+                "Media";
+            case "dialog", "drawer", "tooltip", "popover", "popup", "toast", "modal", "popovers", "toasts" ->
+                "Overlays & Feedback";
             case "page" -> "Page Shell";
             case "progressbar", "progress", "skeleton" -> "Progress & Loading";
             case "splitpanel", "scroller", "containers" -> "Layout";
@@ -248,21 +240,20 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
             case "draggable", "droppable", "resizable", "selectable", "sortable" -> "Interaction";
             case "slider" -> "Form Controls";
             case "checkboxradio" -> "Form Controls";
-            case "components" ->
-            {
-                if (className.startsWith("WaStack") || className.startsWith("WaCluster")
-                    || className.startsWith("WaGrid") || className.startsWith("WaSplit")
-                    || className.startsWith("WaFlank") || className.startsWith("WaFrame")
-                    || className.startsWith("WaDiv"))
-                {
+            case "components" -> {
+                if (className.startsWith("WaStack")
+                        || className.startsWith("WaCluster")
+                        || className.startsWith("WaGrid")
+                        || className.startsWith("WaSplit")
+                        || className.startsWith("WaFlank")
+                        || className.startsWith("WaFrame")
+                        || className.startsWith("WaDiv")) {
                     yield "Layout";
                 }
                 yield "General";
             }
-            default ->
-            {
-                if (pkg.contains("webawesomepro"))
-                {
+            default -> {
+                if (pkg.contains("webawesomepro")) {
                     if (className.contains("Chart") || className.contains("Sparkline")) yield "Charts";
                     if (className.contains("Combobox") || className.contains("FileInput")) yield "Form Controls";
                     if (className.contains("Icon")) yield "Icons";
@@ -273,16 +264,14 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         var f = new ArrayList<>(INgComponent.super.fields());
         f.add("private router: Router = inject(Router);");
         return f;
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         var m = new ArrayList<String>();
         m.add("""
                 navigateToFramework(frameworkId: string) {
@@ -329,10 +318,3 @@ public class FrameworksAsidePage extends DivSimple<FrameworksAsidePage> implemen
         return m;
     }
 }
-
-
-
-
-
-
-

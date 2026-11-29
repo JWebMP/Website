@@ -54,7 +54,11 @@ import java.util.List;
 @NgBootImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgBootImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgBootImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true)
-@NgImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true, wrapValueInBraces = false)
+@NgImportReference(
+        value = "localeEnZa",
+        reference = "@angular/common/locales/en-ZA",
+        direct = true,
+        wrapValueInBraces = false)
 @NgImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgImportReference(value = "signal", reference = "@angular/core")
@@ -197,7 +201,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         versionBadge.setOnColour(Variant.Brand);
         versionBadge.setFillColour(Variant.Brand);
         versionBadge.addStyle("border", "2px solid var(--wa-color-brand-light)");
-        versionBadge.addStyle("box-shadow", "0 0 6px color-mix(in srgb, var(--wa-color-brand-normal) 40%, transparent)");
+        versionBadge.addStyle(
+                "box-shadow", "0 0 6px color-mix(in srgb, var(--wa-color-brand-normal) 40%, transparent)");
         versionBadge.addStyle("cursor", "pointer");
         versionBadge.setText("2.0.0-SNAPSHOT");
         versionBadge.setID("version-badge");
@@ -272,7 +277,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         authNote.addStyle("margin-block-start", WaSpaceToken.SpaceS.var());
         authNote.setFontSize(WaTypographyToken.FontSize2XS);
         authNote.addStyle("color", "var(--wa-color-neutral-600)");
-        authNote.setText("&#x1F511; GitHub Packages requires authentication — use a personal access token with <code>read:packages</code> scope.");
+        authNote.setText(
+                "&#x1F511; GitHub Packages requires authentication — use a personal access token with <code>read:packages</code> scope.");
         popoverContent.add(authNote);
 
         snapshotPopover.add(popoverContent);
@@ -320,8 +326,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         githubBtn.addClass("pseudo-product");
         githubBtn.addClass("product-github");
         githubBtn.setID("product-github");
-        githubBtn.add(new WaIcon<>("github").addAttribute("family", "brands")
-                                            .addAttribute("label", "GitHub"));
+        githubBtn.add(new WaIcon<>("github").addAttribute("family", "brands").addAttribute("label", "GitHub"));
         secondary.add(githubBtn);
         WaTooltip<?> githubTip = new WaTooltip<>();
         githubTip.setForId("product-github");
@@ -335,7 +340,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         starBtn.addClass("pseudo-product");
         starBtn.addClass("product-star");
         starBtn.setID("product-star");
-        starBtn.add(new WaIcon<>("star").addAttribute("family", "sharp-duotone").addAttribute("label", "Star this Repository"));
+        starBtn.add(new WaIcon<>("star")
+                .addAttribute("family", "sharp-duotone")
+                .addAttribute("label", "Star this Repository"));
         secondary.add(starBtn);
         WaTooltip<?> starTip = new WaTooltip<>();
         starTip.setForId("product-star");
@@ -349,7 +356,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         docsBtn.addClass("pseudo-product");
         docsBtn.addClass("product-docs");
         docsBtn.setID("product-docs");
-        docsBtn.add(new WaIcon<>("brain-circuit").addAttribute("family", "sharp-duotone").addAttribute("label", "AI Skills Repository"));
+        docsBtn.add(new WaIcon<>("brain-circuit")
+                .addAttribute("family", "sharp-duotone")
+                .addAttribute("label", "AI Skills Repository"));
         secondary.add(docsBtn);
         WaTooltip<?> docsTip = new WaTooltip<>();
         docsTip.setForId("product-docs");
@@ -363,8 +372,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         patreonBtn.addClass("pseudo-product");
         patreonBtn.addClass("product-patreon");
         patreonBtn.setID("product-patreon");
-        patreonBtn.add(new WaIcon<>("patreon").addAttribute("family", "brands")
-                                              .addAttribute("label", "Patreon"));
+        patreonBtn.add(new WaIcon<>("patreon").addAttribute("family", "brands").addAttribute("label", "Patreon"));
         secondary.add(patreonBtn);
         WaTooltip<?> patreonTip = new WaTooltip<>();
         patreonTip.setForId("product-patreon");
@@ -602,10 +610,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         add(page);
     }
 
-    private static WaTreeItem<?> createRouterTreeItem(String path, String text, String icon)
-    {
-        if (!path.startsWith("/"))
-        {
+    private static WaTreeItem<?> createRouterTreeItem(String path, String text, String icon) {
+        if (!path.startsWith("/")) {
             path = "/" + path;
         }
 
@@ -614,27 +620,26 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         item.add(link);
         link.addAttribute("routerLink", path);
         link.setRenderTextBeforeChildren(false);
-        if (icon != null)
-        {
-            WaIcon<?> waIcon = new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
+        if (icon != null) {
+            WaIcon<?> waIcon =
+                    new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
             waIcon.setFamily("sharp-duotone");
             link.add(waIcon);
         }
-        link.setText("&nbsp;"+ text);
+        link.setText("&nbsp;" + text);
         return item;
     }
 
-    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon)
-    {
+    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon) {
         WaTreeItem<?> item = new WaTreeItem<>();
         Link<?> link = new Link<>("#");
         item.add(link);
         link.addAttribute("href", url);
         link.addAttribute("target", "jwebmp-external");
         link.setRenderTextBeforeChildren(false);
-        if (icon != null)
-        {
-            WaIcon<?> waIcon = new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
+        if (icon != null) {
+            WaIcon<?> waIcon =
+                    new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
             waIcon.setFamily("sharp-duotone");
             link.add(waIcon);
         }
@@ -698,7 +703,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                     const theme = $event?.detail?.item?.value || this.prismTheme;
                     this.prismTheme = theme;
                     localStorage.setItem('jwebmp-prism-theme', theme);
-                    
+
                     const applyThemeCss = (css: string) => {
                         let style = this.document.getElementById('prism-theme-override') as HTMLStyleElement;
                         if (!style) {
@@ -708,12 +713,12 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                         }
                         style.textContent = css;
                     };
-                    
+
                     if (this._prismThemeCache[theme]) {
                         applyThemeCss(this._prismThemeCache[theme]);
                         return;
                     }
-                    
+
                     const url = `https://cdn.jsdelivr.net/npm/prismjs@1/themes/${theme}.min.css`;
                     fetch(url)
                         .then(r => r.ok ? r.text() : Promise.reject('Failed to load theme'))
@@ -762,7 +767,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                     const asidePath = this.asideRoutes[primaryPath];
                     const currentAside = parsedUrl.root.children['aside'];
                     const currentAsidePath = currentAside?.segments?.map((s: any) => s.path).join('/') || null;
-                    
+
                     if (asidePath && currentAsidePath !== asidePath) {
                         this._asideNavigating = true;
                         const tree = this.router.createUrlTree([{outlets: {aside: [asidePath]}}], {relativeTo: null as any});
@@ -782,5 +787,4 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                 });""");
         return init;
     }
-
 }

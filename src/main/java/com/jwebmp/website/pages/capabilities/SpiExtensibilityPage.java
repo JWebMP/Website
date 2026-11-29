@@ -9,7 +9,8 @@ import com.jwebmp.website.pages.WebsitePage;
 
 @NgComponent("jwebmp-cap-spi")
 @NgRoutable(path = "capabilities/spi-extensibility")
-public class SpiExtensibilityPage extends WebsitePage<SpiExtensibilityPage> implements INgComponent<SpiExtensibilityPage> {
+public class SpiExtensibilityPage extends WebsitePage<SpiExtensibilityPage>
+        implements INgComponent<SpiExtensibilityPage> {
     public SpiExtensibilityPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
@@ -23,27 +24,30 @@ public class SpiExtensibilityPage extends WebsitePage<SpiExtensibilityPage> impl
                         + "at startup. No reflection hacks, no classpath scanning.",
                 "m"));
 
-        content.add(codeBlockWithTitle("Extend with a Page Configurator",
-                """
+        content.add(codeBlockWithTitle("Extend with a Page Configurator", """
                         public class AnalyticsConfigurator
                                 implements IPageConfigurator<AnalyticsConfigurator> {
-                        
+
                             @Override
                             public IPage<?> configure(IPage<?> page) {
                                 page.addJavaScriptReference(
                                     new JavascriptReference("analytics", 1.0, "analytics.js"));
                                 return page;
                             }
-                        
+
                             @Override
                             public Integer sortOrder() { return 500; }
                         }"""));
 
-        content.add(codeBlockWithTitle("Register in module-info.java",
-                "provides IPageConfigurator with AnalyticsConfigurator;"));
+        content.add(codeBlockWithTitle(
+                "Register in module-info.java", "provides IPageConfigurator with AnalyticsConfigurator;"));
 
-        layout.add(buildSection("EXTENSIBILITY", "SPI-Driven Extension Points", "Implement an interface. Register it. Done.", false, content));
+        layout.add(buildSection(
+                "EXTENSIBILITY",
+                "SPI-Driven Extension Points",
+                "Implement an interface. Register it. Done.",
+                false,
+                content));
         getMain().add(layout);
     }
 }
-

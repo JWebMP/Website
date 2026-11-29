@@ -10,10 +10,8 @@ import com.jwebmp.webawesome.components.WaStack;
 
 @NgComponent("jwebmp-real-time")
 @NgRoutable(path = "real-time")
-public class RealTimePage extends WebsitePage<RealTimePage> implements INgComponent<RealTimePage>
-{
-    public RealTimePage()
-    {
+public class RealTimePage extends WebsitePage<RealTimePage> implements INgComponent<RealTimePage> {
+    public RealTimePage() {
 
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
@@ -25,10 +23,10 @@ public class RealTimePage extends WebsitePage<RealTimePage> implements INgCompon
 
         content.add(bodyText(
                 "JWebMP supports multiple client-server communication patterns — from traditional REST "
-                + "endpoints and server-driven AJAX events, through typed Angular data services, to "
-                + "real-time WebSocket messaging. You choose the right tool for each interaction. "
-                + "REST and AJAX work out of the box. Real-time is there when you need it. "
-                + "Explore each pattern via the menu tree.",
+                        + "endpoints and server-driven AJAX events, through typed Angular data services, to "
+                        + "real-time WebSocket messaging. You choose the right tool for each interaction. "
+                        + "REST and AJAX work out of the box. Real-time is there when you need it. "
+                        + "Explore each pattern via the menu tree.",
                 "l"));
 
         var tags = new WaCluster<>();
@@ -40,9 +38,11 @@ public class RealTimePage extends WebsitePage<RealTimePage> implements INgCompon
         tags.add(buildTag("RabbitMQ", Variant.Danger));
         content.add(tags);
 
-        layout.add(buildSection("CLIENT-SERVER COMMUNICATION",
+        layout.add(buildSection(
+                "CLIENT-SERVER COMMUNICATION",
                 "REST, Events, Data Services, and Real-Time",
                 "Multiple patterns. Pick what fits. Layer them as you grow.",
-                false, content));
+                false,
+                content));
     }
 }

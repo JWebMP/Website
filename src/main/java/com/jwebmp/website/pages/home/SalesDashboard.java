@@ -17,8 +17,7 @@ import com.jwebmp.core.base.html.DivSimple;
 @NgRoutable(path = "dashboard")
 @NgComponentReference(SampleSalesGrid.class)
 @NgComponentReference(SampleRevenueChart.class)
-public class SalesDashboard extends DivSimple<SalesDashboard>
-        implements INgComponent<SalesDashboard> {
+public class SalesDashboard extends DivSimple<SalesDashboard> implements INgComponent<SalesDashboard> {
 
     public SalesDashboard() {
         // ── AG Grid: regional sales data ──
@@ -30,5 +29,3 @@ public class SalesDashboard extends DivSimple<SalesDashboard>
         add(chart);
     }
 }
-
-

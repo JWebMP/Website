@@ -24,12 +24,11 @@ import java.util.List;
  * Each concrete subclass has its own @NgRoutable path like
  * {@code plugins/bootstrap/bs-button}.
  */
-public abstract class PluginComponentPage<J extends PluginComponentPage<J>> extends WebsitePage<J> implements INgComponent<J>
-{
+public abstract class PluginComponentPage<J extends PluginComponentPage<J>> extends WebsitePage<J>
+        implements INgComponent<J> {
     private static final String QUIET = "quiet";
 
-    protected PluginComponentPage(String pluginId, String pluginName, PluginEntry.ComponentInfo component)
-    {
+    protected PluginComponentPage(String pluginId, String pluginName, PluginEntry.ComponentInfo component) {
         var layout = new WaStack<>();
         layout.setGap(PageSize.Large);
         getMain().add(layout);
@@ -43,14 +42,15 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         headerRow.addStyle("align-items", "center");
         headerRow.add(headingText("h1", "xl", component.className()));
 
-        boolean hasExamples = (component.examples() != null && !component.examples().isEmpty())
-                              || !additionalExamples().isEmpty();
-        if (hasExamples)
-        {
+        boolean hasExamples =
+                (component.examples() != null && !component.examples().isEmpty())
+                        || !additionalExamples().isEmpty();
+        if (hasExamples) {
             var exLink = new Link<>();
             exLink.setTag("a");
             exLink.addAttribute("href", "javascript:void(0)");
-            exLink.addAttribute("onclick", "document.getElementById('examples-section')?.scrollIntoView({behavior:'smooth'})");
+            exLink.addAttribute(
+                    "onclick", "document.getElementById('examples-section')?.scrollIntoView({behavior:'smooth'})");
             exLink.setText("Examples ↓");
             exLink.addStyle("font-size", "var(--wa-font-size-s)");
             exLink.addStyle("color", "var(--wa-color-brand-normal)");
@@ -65,12 +65,14 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         layout.add(desc);
 
         // ── Import / Implements / Constructors in a single collapsed WaDetails ──
-        boolean hasImport = component.packageName() != null && !component.packageName().isBlank();
-        boolean hasIfaces = component.implementsInterfaces() != null && !component.implementsInterfaces().isEmpty();
-        boolean hasCtors = component.constructors() != null && !component.constructors().isEmpty();
+        boolean hasImport =
+                component.packageName() != null && !component.packageName().isBlank();
+        boolean hasIfaces = component.implementsInterfaces() != null
+                && !component.implementsInterfaces().isEmpty();
+        boolean hasCtors =
+                component.constructors() != null && !component.constructors().isEmpty();
 
-        if (hasImport || hasIfaces || hasCtors)
-        {
+        if (hasImport || hasIfaces || hasCtors) {
             var metaDetails = new WaDetails<>();
             metaDetails.setSummary("Import, Interfaces & Constructors");
             metaDetails.setAppearance("outlined");
@@ -78,32 +80,27 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
             var metaStack = new WaStack<>();
             metaStack.setGap(PageSize.Medium);
 
-            if (hasImport)
-            {
+            if (hasImport) {
                 metaStack.add(captionText("IMPORT"));
-                metaStack.add(codeBlock("import " + component.packageName() + "." + component.className() + ";", "java"));
+                metaStack.add(
+                        codeBlock("import " + component.packageName() + "." + component.className() + ";", "java"));
             }
 
-            if (hasIfaces)
-            {
+            if (hasIfaces) {
                 metaStack.add(captionText("IMPLEMENTS"));
                 var cluster = new WaCluster<>();
                 cluster.setGap(PageSize.ExtraSmall);
-                for (String iface : component.implementsInterfaces())
-                {
+                for (String iface : component.implementsInterfaces()) {
                     cluster.add(buildTag(iface, Variant.Neutral));
                 }
                 metaStack.add(cluster);
             }
 
-            if (hasCtors)
-            {
+            if (hasCtors) {
                 metaStack.add(captionText("CONSTRUCTORS"));
-                for (PluginEntry.ConstructorInfo ctor : component.constructors())
-                {
+                for (PluginEntry.ConstructorInfo ctor : component.constructors()) {
                     metaStack.add(codeBlock(ctor.signature(), "java"));
-                    if (ctor.description() != null && !ctor.description().isBlank())
-                    {
+                    if (ctor.description() != null && !ctor.description().isBlank()) {
                         var ctorDesc = bodyText(ctor.description(), "s");
                         ctorDesc.setWaColorText(QUIET);
                         metaStack.add(ctorDesc);
@@ -116,8 +113,7 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         }
 
         // ── Properties (WaDetails, open by default) ──
-        if (component.properties() != null && !component.properties().isEmpty())
-        {
+        if (component.properties() != null && !component.properties().isEmpty()) {
             var propsDetails = new WaDetails<>();
             propsDetails.setSummary("Properties (" + component.properties().size() + ")");
             propsDetails.setOpen(true);
@@ -127,72 +123,70 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         }
 
         // ── Methods (WaDetails, open by default, as table) ──
-        if (component.methods() != null && !component.methods().isEmpty())
-        {
+        if (component.methods() != null && !component.methods().isEmpty()) {
             var methodDetails = new WaDetails<>();
             methodDetails.setSummary("Methods (" + component.methods().size() + ")");
             methodDetails.setOpen(true);
 
-            methodDetails.add(buildTwoColumnTable("Signature", "Description",
+            methodDetails.add(buildTwoColumnTable(
+                    "Signature",
+                    "Description",
                     component.methods().stream()
-                            .map(m -> new String[]{m.signature(), m.description() != null ? m.description() : ""})
+                            .map(m -> new String[] {m.signature(), m.description() != null ? m.description() : ""})
                             .toList()));
             layout.add(methodDetails);
         }
 
         // ── Events (WaDetails, open by default) ──
-        if (component.events() != null && !component.events().isEmpty())
-        {
+        if (component.events() != null && !component.events().isEmpty()) {
             var eventDetails = new WaDetails<>();
             eventDetails.setSummary("Events (" + component.events().size() + ")");
             eventDetails.setOpen(true);
 
-            eventDetails.add(buildTwoColumnTable("Event", "Description",
+            eventDetails.add(buildTwoColumnTable(
+                    "Event",
+                    "Description",
                     component.events().stream()
-                            .map(e -> new String[]{e.name(), e.description() != null ? e.description() : ""})
+                            .map(e -> new String[] {e.name(), e.description() != null ? e.description() : ""})
                             .toList()));
             layout.add(eventDetails);
         }
 
         // ── Slots (WaDetails, open by default) ──
-        if (component.slots() != null && !component.slots().isEmpty())
-        {
+        if (component.slots() != null && !component.slots().isEmpty()) {
             var slotDetails = new WaDetails<>();
             slotDetails.setSummary("Slots (" + component.slots().size() + ")");
             slotDetails.setOpen(true);
 
-            slotDetails.add(buildTwoColumnTable("Slot", "Description",
+            slotDetails.add(buildTwoColumnTable(
+                    "Slot",
+                    "Description",
                     component.slots().stream()
-                            .map(s -> new String[]{s.name(), s.description() != null ? s.description() : ""})
+                            .map(s -> new String[] {s.name(), s.description() != null ? s.description() : ""})
                             .toList()));
             layout.add(slotDetails);
         }
 
         // ── Examples ──
-        if (hasExamples)
-        {
+        if (hasExamples) {
             var exSection = new WaStack<>();
             exSection.setGap(PageSize.Medium);
             exSection.setID("examples-section");
             exSection.add(headingText("h2", "l", "Examples"));
 
-            if (component.examples() != null)
-            {
-                for (PluginEntry.ExampleSnippet example : component.examples())
-                {
+            if (component.examples() != null) {
+                for (PluginEntry.ExampleSnippet example : component.examples()) {
                     exSection.add(buildExampleBlock(example));
                 }
             }
-            for (PluginEntry.ExampleSnippet example : additionalExamples())
-            {
+            for (PluginEntry.ExampleSnippet example : additionalExamples()) {
                 exSection.add(buildExampleBlock(example));
             }
             layout.add(exSection);
         }
     }
 
-    protected List<PluginEntry.ExampleSnippet> additionalExamples()
-    {
+    protected List<PluginEntry.ExampleSnippet> additionalExamples() {
         return List.of();
     }
 
@@ -200,8 +194,7 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
     //  Table builders
     // ══════════════════════════════════════════════════
 
-    private Table<?> buildPropsTable(List<PluginEntry.PropertyInfo> properties)
-    {
+    private Table<?> buildPropsTable(List<PluginEntry.PropertyInfo> properties) {
         var table = new Table<>();
         table.addStyle("width", "100%");
         table.addStyle("border-collapse", "collapse");
@@ -209,21 +202,22 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         var thead = new TableHeaderGroup<>();
         var headerRow = new TableRow<>();
         headerRow.addStyle("border-bottom", "2px solid var(--wa-color-neutral-200)");
-        for (String col : new String[]{"Property", "Type", "Default", "Description"})
-        {
+        for (String col : new String[] {"Property", "Type", "Default", "Description"}) {
             headerRow.add(buildHeaderCell(col));
         }
         thead.add(headerRow);
         table.add(thead);
 
         var tbody = new TableBodyGroup<>();
-        for (PluginEntry.PropertyInfo prop : properties)
-        {
+        for (PluginEntry.PropertyInfo prop : properties) {
             var row = new TableRow<>();
             row.addStyle("border-bottom", "1px solid var(--wa-color-neutral-100)");
             row.add(buildMonoCell(prop.name(), "var(--wa-color-brand-normal)", true));
             row.add(buildMonoCell(prop.type() != null ? prop.type() : "–", null, false));
-            row.add(buildMonoCell(prop.defaultValue() != null && !prop.defaultValue().isBlank() ? prop.defaultValue() : "–", null, false));
+            row.add(buildMonoCell(
+                    prop.defaultValue() != null && !prop.defaultValue().isBlank() ? prop.defaultValue() : "–",
+                    null,
+                    false));
             row.add(buildTextCell(prop.description() != null ? prop.description() : ""));
             tbody.add(row);
         }
@@ -231,8 +225,7 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         return table;
     }
 
-    private Table<?> buildTwoColumnTable(String col1, String col2, List<String[]> rows)
-    {
+    private Table<?> buildTwoColumnTable(String col1, String col2, List<String[]> rows) {
         var table = new Table<>();
         table.addStyle("width", "100%");
         table.addStyle("border-collapse", "collapse");
@@ -246,8 +239,7 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         table.add(thead);
 
         var tbody = new TableBodyGroup<>();
-        for (String[] pair : rows)
-        {
+        for (String[] pair : rows) {
             var row = new TableRow<>();
             row.addStyle("border-bottom", "1px solid var(--wa-color-neutral-100)");
             row.add(buildMonoCell(pair[0], null, true));
@@ -258,8 +250,7 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         return table;
     }
 
-    private TableHeaderCell<?> buildHeaderCell(String text)
-    {
+    private TableHeaderCell<?> buildHeaderCell(String text) {
         var th = new TableHeaderCell<>();
         th.setText(text);
         th.addStyle("text-align", "left");
@@ -270,8 +261,7 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         return th;
     }
 
-    private TableCell<?> buildMonoCell(String text, String color, boolean bold)
-    {
+    private TableCell<?> buildMonoCell(String text, String color, boolean bold) {
         var cell = new TableCell<>();
         cell.addStyle("padding", "var(--wa-spacing-small)");
         cell.addStyle("font-family", "var(--wa-font-mono)");
@@ -283,8 +273,7 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         return cell;
     }
 
-    private TableCell<?> buildTextCell(String text)
-    {
+    private TableCell<?> buildTextCell(String text) {
         var cell = new TableCell<>();
         cell.addStyle("padding", "var(--wa-spacing-small)");
         cell.addStyle("font-size", "var(--wa-font-size-s)");
@@ -292,13 +281,11 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         return cell;
     }
 
-    private WaStack<?> buildExampleBlock(PluginEntry.ExampleSnippet example)
-    {
+    private WaStack<?> buildExampleBlock(PluginEntry.ExampleSnippet example) {
         var exStack = new WaStack<>();
         exStack.setGap(PageSize.ExtraSmall);
         exStack.add(headingText("h4", "s", example.title()));
-        if (example.description() != null && !example.description().isBlank())
-        {
+        if (example.description() != null && !example.description().isBlank()) {
             var exDesc = bodyText(example.description(), "s");
             exDesc.setWaColorText(QUIET);
             exStack.add(exDesc);
@@ -307,4 +294,3 @@ public abstract class PluginComponentPage<J extends PluginComponentPage<J>> exte
         return exStack;
     }
 }
-

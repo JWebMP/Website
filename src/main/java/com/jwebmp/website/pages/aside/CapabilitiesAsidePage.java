@@ -19,10 +19,9 @@ import java.util.List;
 @NgRoutable(path = "capabilities", outlet = "aside")
 @NgImportReference(value = "Router", reference = "@angular/router")
 @NgImportReference(value = "inject", reference = "@angular/core")
-public class CapabilitiesAsidePage extends DivSimple<CapabilitiesAsidePage> implements INgComponent<CapabilitiesAsidePage>
-{
-    public CapabilitiesAsidePage()
-    {
+public class CapabilitiesAsidePage extends DivSimple<CapabilitiesAsidePage>
+        implements INgComponent<CapabilitiesAsidePage> {
+    public CapabilitiesAsidePage() {
         setTag("aside");
         addClass("page-aside");
         addStyle("position:sticky");
@@ -58,8 +57,7 @@ public class CapabilitiesAsidePage extends DivSimple<CapabilitiesAsidePage> impl
         add(list);
     }
 
-    private DivSimple<?> asideLink(String route, String label)
-    {
+    private DivSimple<?> asideLink(String route, String label) {
         var li = new DivSimple<>();
         li.setTag("li");
 
@@ -75,16 +73,14 @@ public class CapabilitiesAsidePage extends DivSimple<CapabilitiesAsidePage> impl
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         var f = new ArrayList<>(INgComponent.super.fields());
         f.add("private router: Router = inject(Router);");
         return f;
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         var m = new ArrayList<String>();
         m.add("""
                 navigateTo(route: string) {
@@ -94,4 +90,3 @@ public class CapabilitiesAsidePage extends DivSimple<CapabilitiesAsidePage> impl
         return m;
     }
 }
-

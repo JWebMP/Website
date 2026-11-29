@@ -22,8 +22,7 @@ public class ApplicationPage extends WebsitePage<ApplicationPage> implements INg
                         + "Vert.x server discovers pages and components via SPI automatically.",
                 "m"));
 
-        content.add(codeBlockWithTitle("MyApplication.java — Angular mode only",
-                """
+        content.add(codeBlockWithTitle("MyApplication.java — Angular mode only", """
                         @NgApp(value = "my-app", bootComponent = MyHomePage.class)
                         public class MyApplication extends NGApplication<MyApplication> {
                             public MyApplication() {
@@ -31,11 +30,12 @@ public class ApplicationPage extends WebsitePage<ApplicationPage> implements INg
                             }
                         }"""));
 
-        layout.add(buildSection("STEP 4",
+        layout.add(buildSection(
+                "STEP 4",
                 "Define the Application",
                 "@NgApp names your app and sets the root component. Angular mode only.",
-                true, content));
+                true,
+                content));
         getMain().add(layout);
     }
 }
-

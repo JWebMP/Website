@@ -42,10 +42,8 @@ import com.jwebmp.webawesome.components.tag.WaTag;
             window.removeEventListener('storage', this._storageListener);
             window.removeEventListener('jwebmp-build-tool-change', this._customListener);
         }""")
-public class GettingStartedPage extends WebsitePage<GettingStartedPage> implements INgComponent<GettingStartedPage>
-{
-    public GettingStartedPage()
-    {
+public class GettingStartedPage extends WebsitePage<GettingStartedPage> implements INgComponent<GettingStartedPage> {
+    public GettingStartedPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -55,7 +53,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         content.add(bodyText(
                 "This guide walks you through creating a JWebMP application from scratch. "
-                + "JWebMP supports two running modes — choose the one that fits your project:",
+                        + "JWebMP supports two running modes — choose the one that fits your project:",
                 "m"));
 
         // ── Prerequisites (Maven) ──
@@ -98,12 +96,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var angularContent = new WaStack<>();
         angularContent.add(bodyText(
                 "Include the Angular plugin and the build plugin generates "
-                + "a complete Angular 21 single-page application. "
-                + "Node.js is required at build time for the Angular CLI. The resulting SPA is static "
-                + "and can be served from any host or CDN — the JWebMP server is entirely optional.",
+                        + "a complete Angular 21 single-page application. "
+                        + "Node.js is required at build time for the Angular CLI. The resulting SPA is static "
+                        + "and can be served from any host or CDN — the JWebMP server is entirely optional.",
                 "m"));
-        angularContent.add(codeBlock(
-                """
+        angularContent.add(codeBlock("""
                         @NgApp(value = "my-app", bootComponent = MyHomePage.class)
                         public class MyApplication extends NGApplication<MyApplication> {
                             public MyApplication() {
@@ -117,12 +114,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var ssrContent = new WaStack<>();
         ssrContent.add(bodyText(
                 "JWebMP hosts the application on a Vert.x 5 endpoint alongside your Guiced backend. "
-                + "REST APIs, WebSockets, authentication, and persistence all run on the same process. "
-                + "Add the Angular plugin to serve a compiled SPA from the same endpoint, "
-                + "or render pages server-side.",
+                        + "REST APIs, WebSockets, authentication, and persistence all run on the same process. "
+                        + "Add the Angular plugin to serve a compiled SPA from the same endpoint, "
+                        + "or render pages server-side.",
                 "m"));
-        ssrContent.add(codeBlock(
-                """
+        ssrContent.add(codeBlock("""
                         public class MyHomePage extends Page<MyHomePage> {
                             public MyHomePage() {
                                 add("Hello World");
@@ -138,10 +134,12 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         content.add(entryStack);
 
-        layout.add(buildSection("QUICK START",
+        layout.add(buildSection(
+                "QUICK START",
                 "Getting Started with JWebMP",
                 "Choose your mode. Follow the steps. Ship your app.",
-                false, content));
+                false,
+                content));
 
         // ── Bootstrap: Build Plugin (Angular) / Boot.java (Hosted) ──
         var bootstrapContent = new WaStack<>();
@@ -149,12 +147,11 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
 
         bootstrapContent.add(bodyText(
                 "Angular mode uses a build plugin that generates the entire Angular project during your build. "
-                + "Hosted mode starts the Guiced runtime with a Vert.x HTTP server.",
+                        + "Hosted mode starts the Guiced runtime with a Vert.x HTTP server.",
                 "m"));
 
         // Maven plugin
-        var mavenPlugin = codeBlockWithTitle("Angular mode — Maven plugin (pom.xml)",
-                """
+        var mavenPlugin = codeBlockWithTitle("Angular mode — Maven plugin (pom.xml)", """
                         <plugin>
                             <groupId>com.jwebmp.plugins</groupId>
                             <artifactId>angular-maven-plugin</artifactId>
@@ -174,45 +171,44 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         bootstrapContent.add(mavenPluginIf);
 
         // Gradle plugin
-        var gradlePlugin = codeBlockWithTitle("Angular mode — Gradle plugin (build.gradle.kts)",
-                """
+        var gradlePlugin = codeBlockWithTitle("Angular mode — Gradle plugin (build.gradle.kts)", """
                         plugins {
                             id("com.jwebmp.angular") version jwebmpVersion
                         }
-                        
+
                         jwebmpAngular {
                             // runs during the build task
-                        }""","groovy");
+                        }""", "groovy");
         var gradlePluginIf = new NgIf("useGradle");
         gradlePluginIf.add(gradlePlugin);
         bootstrapContent.add(gradlePluginIf);
 
-        var pluginNote = captionText(
-                "The plugin discovers your annotated classes, generates TypeScript, "
+        var pluginNote = captionText("The plugin discovers your annotated classes, generates TypeScript, "
                 + "installs npm dependencies, and runs the Angular CLI — all in one build step.");
         pluginNote.setWaColorText("quiet");
         bootstrapContent.add(pluginNote);
 
         // Hosted mode Boot.java
-        bootstrapContent.add(codeBlockWithTitle("Hosted mode — Boot.java (Vert.x server)",
-                """
+        bootstrapContent.add(codeBlockWithTitle("Hosted mode — Boot.java (Vert.x server)", """
                         public final class Boot {
                             public static void main(String[] args) {
                                 System.setProperty("HTTP_ENABLED", "true");
                                 System.setProperty("HTTP_PORT", "8080");
                                 IGuiceContext.instance().inject();
                             }
-                        }""","java"));
+                        }""", "java"));
 
-        layout.add(buildSection("BOOTSTRAP",
+        layout.add(buildSection(
+                "BOOTSTRAP",
                 "Configure the Build Plugin",
                 "Let the build plugin handle everything — or start the server manually.",
-                false, bootstrapContent));
+                false,
+                bootstrapContent));
 
         // ── Closing note ──
         var closingNote = bodyText(
                 "The module descriptor and your first component are identical for both modes. "
-                + "Use the menu tree to navigate each remaining step.",
+                        + "Use the menu tree to navigate each remaining step.",
                 "m");
 
         var closingSection = new WaStack<>();
@@ -221,8 +217,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         layout.add(closingSection);
     }
 
-    private Link<?> prereqPill(String label, String url, Variant variant)
-    {
+    private Link<?> prereqPill(String label, String url, Variant variant) {
         var link = new Link<>();
         link.setTag("a");
         link.addAttribute("href", url);

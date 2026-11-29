@@ -14,11 +14,11 @@ import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 @NgStyleSheet(value = "public/components.css", name = "JWebMPComponents", sortOrder = 202)
 @NgStyleSheet(value = "public/features.css", name = "JWebMPFeatures", sortOrder = 203)
 @NgStyleSheet(value = "public/code.css", name = "JWebMPCode", sortOrder = 204)
-public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageConfigurator>, TypescriptIndexPageConfigurator<WebsitePageConfigurator>
-{
+public class WebsitePageConfigurator
+        implements IPageConfigurator<WebsitePageConfigurator>,
+                TypescriptIndexPageConfigurator<WebsitePageConfigurator> {
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         WebAwesomePageConfigurator.setWaKitCode("fad4033d8cb94cc4");
         FontAwesome5ProPageConfigurator.setKitCode("cf4534f35c");
         page.addCssReference(new CSSReference("JWebMPBase", 1.0, "/base.css"));
@@ -38,15 +38,12 @@ public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageCon
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return 200;
     }
 }
-

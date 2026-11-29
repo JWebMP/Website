@@ -31,13 +31,11 @@ import java.util.Map;
 @NgRoutable(path = "plugins", outlet = "aside")
 @NgImportReference(value = "Router", reference = "@angular/router")
 @NgImportReference(value = "inject", reference = "@angular/core")
-public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INgComponent<PluginsAsidePage>
-{
+public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INgComponent<PluginsAsidePage> {
     /** Maps plugin IDs to their component lists. */
     private static final Map<String, List<PluginEntry.ComponentInfo>> PLUGIN_COMPONENTS = new LinkedHashMap<>();
 
-    static
-    {
+    static {
         PLUGIN_COMPONENTS.put("angular", AngularPluginPage.COMPONENTS);
         PLUGIN_COMPONENTS.put("core", CorePluginPage.COMPONENTS);
         PLUGIN_COMPONENTS.put("client", ClientPluginPage.COMPONENTS);
@@ -67,8 +65,7 @@ public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INg
         PLUGIN_COMPONENTS.put("glyphicons", GlyphiconsPluginPage.COMPONENTS);
     }
 
-    public PluginsAsidePage()
-    {
+    public PluginsAsidePage() {
         setTag("aside");
         addClass("page-aside");
         addStyle("position:sticky");
@@ -107,8 +104,7 @@ public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INg
         tree.setIndentGuideColor("var(--wa-color-neutral-300)");
 
         // Category → plugins → components
-        for (String category : PluginCatalog.getNonFrameworkCategories())
-        {
+        for (String category : PluginCatalog.getNonFrameworkCategories()) {
             var catItem = new WaTreeItem<>();
 
             // Category label
@@ -119,16 +115,14 @@ public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INg
             catItem.add(catLabel);
 
             // Plugins in this category
-            for (PluginEntry plugin : PluginCatalog.getNonFrameworkByCategory(category))
-            {
+            for (PluginEntry plugin : PluginCatalog.getNonFrameworkByCategory(category)) {
                 var pluginItem = new WaTreeItem<>();
 
                 // Plugin link — navigates to detail page
                 var pluginLink = new Link<>();
                 pluginLink.setTag("a");
                 pluginLink.addAttribute("href", "javascript:void(0)");
-                pluginLink.addAttribute("(click)",
-                        "navigateToPlugin('" + plugin.getId() + "')");
+                pluginLink.addAttribute("(click)", "navigateToPlugin('" + plugin.getId() + "')");
                 pluginLink.setText(plugin.getName());
                 pluginLink.addStyle("font-size", "var(--wa-font-size-xs)");
                 pluginLink.addStyle("cursor", "pointer");
@@ -136,8 +130,7 @@ public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INg
 
                 // Nest components under the plugin
                 List<PluginEntry.ComponentInfo> components = PLUGIN_COMPONENTS.getOrDefault(plugin.getId(), List.of());
-                for (PluginEntry.ComponentInfo comp : components)
-                {
+                for (PluginEntry.ComponentInfo comp : components) {
                     pluginItem.add(createComponentTreeItem(plugin.getId(), comp));
                 }
 
@@ -156,8 +149,7 @@ public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INg
         fwLabel.addStyle("color", "var(--wa-color-brand-normal)");
         fwItem.add(fwLabel);
 
-        for (PluginEntry fw : PluginCatalog.getFrameworks())
-        {
+        for (PluginEntry fw : PluginCatalog.getFrameworks()) {
             var frameworkItem = new WaTreeItem<>();
             var frameworkLink = new Link<>();
             frameworkLink.setTag("a");
@@ -176,16 +168,14 @@ public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INg
         add(tree);
     }
 
-    private WaTreeItem<?> createComponentTreeItem(String pluginId, PluginEntry.ComponentInfo comp)
-    {
+    private WaTreeItem<?> createComponentTreeItem(String pluginId, PluginEntry.ComponentInfo comp) {
         var item = new WaTreeItem<>();
         String slug = comp.className().replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase();
 
         var link = new Link<>();
         link.setTag("a");
         link.addAttribute("href", "javascript:void(0)");
-        link.addAttribute("(click)",
-                "navigateToComponent('" + pluginId + "', '" + slug + "')");
+        link.addAttribute("(click)", "navigateToComponent('" + pluginId + "', '" + slug + "')");
         link.setText(comp.className());
         link.addStyle("font-size", "var(--wa-font-size-2xs)");
         link.addStyle("color", "var(--wa-color-text-quiet)");
@@ -195,16 +185,14 @@ public class PluginsAsidePage extends DivSimple<PluginsAsidePage> implements INg
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         var f = new ArrayList<>(INgComponent.super.fields());
         f.add("private router: Router = inject(Router);");
         return f;
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         var m = new ArrayList<String>();
         m.add("""
                 navigateToPlugin(pluginId: string) {

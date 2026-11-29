@@ -16,8 +16,7 @@ public class DataFlowPage extends WebsitePage<DataFlowPage> implements INgCompon
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(mermaidDiagramWithTitle("Request-Response Flow",
-                """
+        content.add(mermaidDiagramWithTitle("Request-Response Flow", """
                         sequenceDiagram
                           participant B as 🌐 Browser
                           participant V as ⚡ Vert.x Server
@@ -46,8 +45,12 @@ public class DataFlowPage extends WebsitePage<DataFlowPage> implements INgCompon
                           end
                         """));
 
-        layout.add(buildSection("DATA FLOW", "Request, Event, and Message Paths",
-                "HTTP for pages, AJAX for events, WebSocket for real-time.", false, content));
+        layout.add(buildSection(
+                "DATA FLOW",
+                "Request, Event, and Message Paths",
+                "HTTP for pages, AJAX for events, WebSocket for real-time.",
+                false,
+                content));
         getMain().add(layout);
     }
 }

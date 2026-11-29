@@ -11,10 +11,8 @@ import com.jwebmp.webawesome.components.button.Appearance;
 
 @NgComponent("jwebmp-architecture")
 @NgRoutable(path = "architecture")
-public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements INgComponent<ArchitecturePage>
-{
-    public ArchitecturePage()
-    {
+public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements INgComponent<ArchitecturePage> {
+    public ArchitecturePage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -41,20 +39,18 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
         layout.add(buildCallToAction());
     }
 
-    private WaStack<?> buildOverview()
-    {
+    private WaStack<?> buildOverview() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
         content.add(bodyText(
                 "JWebMP is a layered architecture where each layer has a single responsibility. "
-                + "The foundation is Guiced (dependency injection, SPI discovery, Vert.x lifecycle). "
-                + "JWebMP Core adds the HTML/CSS/JS component model. Plugins extend it with specific "
-                + "component libraries. The Angular layer generates the frontend. At runtime, Vert.x "
-                + "serves everything reactively.",
+                        + "The foundation is Guiced (dependency injection, SPI discovery, Vert.x lifecycle). "
+                        + "JWebMP Core adds the HTML/CSS/JS component model. Plugins extend it with specific "
+                        + "component libraries. The Angular layer generates the frontend. At runtime, Vert.x "
+                        + "serves everything reactively.",
                 "m"));
 
-        content.add(mermaidDiagram(
-                """
+        content.add(mermaidDiagram("""
                         graph LR
                           APP["🚀 Your App<br/><i>@NgComponent, @NgRoutable</i>"]
                           PLUGINS["🧩 Plugins<br/><i>WebAwesome, AG Grid, Charts</i>"]
@@ -69,26 +65,26 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                           style FOUNDATION fill:#3b1a1a,stroke:#f87171,stroke-width:2px,color:#e2e8f0
                         """));
 
-        var section = buildSection("ARCHITECTURE",
+        var section = buildSection(
+                "ARCHITECTURE",
                 "How JWebMP Works",
                 "A layered, modular architecture — each layer does one thing well.",
-                false, content);
+                false,
+                content);
         section.setID("architecture");
         return section;
     }
 
-    private WaStack<?> buildStackDiagram()
-    {
+    private WaStack<?> buildStackDiagram() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(bodyText(
                 "The JWebMP stack is four layers deep. Your application sits at the top; everything "
-                + "below is framework infrastructure.",
+                        + "below is framework infrastructure.",
                 "m"));
 
-        content.add(mermaidDiagramWithTitle("The JWebMP Stack",
-                """
+        content.add(mermaidDiagramWithTitle("The JWebMP Stack", """
                         graph LR
                           subgraph APP["YOUR APPLICATION"]
                             a1["@NgComponent<br/>@NgRoutable<br/>@NgDataService"]
@@ -110,29 +106,29 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                           style FOUNDATION fill:#3b1a1a,stroke:#f87171,stroke-width:2px,color:#e2e8f0
                         """));
 
-        var section = buildSection("STACK",
+        var section = buildSection(
+                "STACK",
                 "Four-Layer Architecture",
                 "Your app → Plugins → JWebMP Core → Guiced Foundation.",
-                true, content);
+                true,
+                content);
         section.setID("stack");
         return section;
     }
 
-    private WaStack<?> buildBuildPipeline()
-    {
+    private WaStack<?> buildBuildPipeline() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(richText(
                 "At build time, the Angular Maven Plugin scans your classpath for `@NgApp`-annotated classes. "
-                + "It invokes the TypeScript Compiler which walks every `@NgComponent`, `@NgDirective`, "
-                + "`@NgDataService`, and `@NgRoutable` class. For each, it generates a `.ts` file, registers "
-                + "it in the Angular module, and adds its route to the router config. The result is a complete "
-                + "Angular 21 project that the Angular CLI builds into a production `dist/` directory.",
+                        + "It invokes the TypeScript Compiler which walks every `@NgComponent`, `@NgDirective`, "
+                        + "`@NgDataService`, and `@NgRoutable` class. For each, it generates a `.ts` file, registers "
+                        + "it in the Angular module, and adds its route to the router config. The result is a complete "
+                        + "Angular 21 project that the Angular CLI builds into a production `dist/` directory.",
                 "m"));
 
-        content.add(mermaidDiagramWithTitle("Build Flow",
-                """
+        content.add(mermaidDiagramWithTitle("Build Flow", """
                         graph LR
                           MVN["mvn install"] --> COMPILE["javac"]
                           COMPILE --> PLUGIN["Angular Maven Plugin"]
@@ -163,57 +159,66 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                           style PACKAGE fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#e2e8f0
                         """));
 
-        var section = buildSection("BUILD",
+        var section = buildSection(
+                "BUILD",
                 "Build-Time Code Generation",
                 "Java compiles → TypeScript generates → Angular builds → JAR packages.",
-                false, content);
+                false,
+                content);
         section.setID("build-pipeline");
         return section;
     }
 
-    private WaStack<?> buildRuntime()
-    {
+    private WaStack<?> buildRuntime() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
         var grid = grid(2);
 
-        grid.add(featureCard("Boot → Inject → Serve",
+        grid.add(featureCard(
+                "Boot → Inject → Serve",
                 "Boot.main() sets system properties and calls IGuiceContext.inject(). "
-                + "Guice scans modules, discovers SPI implementations, binds services, "
-                + "and starts the Vert.x HTTP server — all from a single line.", null));
-        grid.add(featureCard("Vert.x Routes",
+                        + "Guice scans modules, discovers SPI implementations, binds services, "
+                        + "and starts the Vert.x HTTP server — all from a single line.",
+                null));
+        grid.add(featureCard(
+                "Vert.x Routes",
                 "JWebMPVertx registers routes automatically: GET / for pages, POST /jwajax "
-                + "for AJAX events, GET /jwdata for data components, GET /jwcss for CSS, "
-                + "and /eventbus for STOMP WebSocket.", null));
-        grid.add(featureCard("Call Scopes",
+                        + "for AJAX events, GET /jwdata for data components, GET /jwcss for CSS, "
+                        + "and /eventbus for STOMP WebSocket.",
+                null));
+        grid.add(featureCard(
+                "Call Scopes",
                 "Every HTTP request enters a Guice CallScope. RoutingContext, request, response, "
-                + "and session data are available via injection anywhere in the call chain.", null));
-        grid.add(featureCard("SPA Fallback",
+                        + "and session data are available via injection anywhere in the call chain.",
+                null));
+        grid.add(featureCard(
+                "SPA Fallback",
                 "Static assets are served from the Angular dist/ directory. Unmatched routes "
-                + "fall back to index.html for Angular Router client-side navigation.", null));
+                        + "fall back to index.html for Angular Router client-side navigation.",
+                null));
 
         content.add(grid);
-        var section = buildSection("RUNTIME",
+        var section = buildSection(
+                "RUNTIME",
                 "Reactive Server Architecture",
                 "Vert.x event loop, Guice DI, call scopes, and SPA hosting.",
-                true, content);
+                true,
+                content);
         section.setID("runtime");
         return section;
     }
 
-    private WaStack<?> buildDataFlow()
-    {
+    private WaStack<?> buildDataFlow() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(bodyText(
                 "JWebMP supports three communication patterns: HTTP for page delivery, "
-                + "AJAX for event-driven DOM updates, and WebSocket (STOMP) for real-time "
-                + "push messaging via Vert.x Event Bus and RabbitMQ.",
+                        + "AJAX for event-driven DOM updates, and WebSocket (STOMP) for real-time "
+                        + "push messaging via Vert.x Event Bus and RabbitMQ.",
                 "m"));
 
-        content.add(mermaidDiagramWithTitle("Request-Response Flow",
-                """
+        content.add(mermaidDiagramWithTitle("Request-Response Flow", """
                         sequenceDiagram
                           participant B as 🌐 Browser
                           participant V as ⚡ Vert.x Server
@@ -242,27 +247,27 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                           end
                         """));
 
-        var section = buildSection("DATA FLOW",
+        var section = buildSection(
+                "DATA FLOW",
                 "Request, Event, and Message Paths",
                 "HTTP for pages, AJAX for events, WebSocket for real-time.",
-                false, content);
+                false,
+                content);
         section.setID("data-flow");
         return section;
     }
 
-    private WaStack<?> buildModuleGraph()
-    {
+    private WaStack<?> buildModuleGraph() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(richText(
                 "Every JWebMP module declares its dependencies explicitly in `module-info.java`. "
-                + "The JPMS module graph ensures clean boundaries — no classpath hell, no hidden "
-                + "dependencies, no runtime surprises.",
+                        + "The JPMS module graph ensures clean boundaries — no classpath hell, no hidden "
+                        + "dependencies, no runtime surprises.",
                 "m"));
 
-        content.add(mermaidDiagramWithTitle("Core Module Dependencies",
-                """
+        content.add(mermaidDiagramWithTitle("Core Module Dependencies", """
                         graph LR
                           CORE["com.jwebmp.core"]
 
@@ -309,10 +314,8 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
         ctas.add(buildCta("View Capabilities", "/capabilities", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        var section = buildSection("MODULES",
-                "JPMS Module Graph",
-                "Explicit requires, explicit exports — no surprises.",
-                true, content);
+        var section = buildSection(
+                "MODULES", "JPMS Module Graph", "Explicit requires, explicit exports — no surprises.", true, content);
         section.setID("module-graph");
         return section;
     }

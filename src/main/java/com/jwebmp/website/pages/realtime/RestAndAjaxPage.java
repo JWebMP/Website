@@ -18,48 +18,52 @@ public class RestAndAjaxPage extends WebsitePage<RestAndAjaxPage> implements INg
 
         content.add(richText(
                 "Define a Java class, annotate it with `@NgRestClient`, and the framework generates a fully typed Angular "
-                + "service backed by `HttpClient` and Angular signals. One annotation per endpoint — GET, POST, PUT, DELETE, "
-                + "or PATCH — with built-in polling, caching, deduplication, retry, deep-merge, and authentication. "
-                + "No handwritten TypeScript. No boilerplate fetch calls.",
+                        + "service backed by `HttpClient` and Angular signals. One annotation per endpoint — GET, POST, PUT, DELETE, "
+                        + "or PATCH — with built-in polling, caching, deduplication, retry, deep-merge, and authentication. "
+                        + "No handwritten TypeScript. No boilerplate fetch calls.",
                 "m"));
 
         var grid = grid(2);
-        grid.add(featureCard("@NgRestClient",
+        grid.add(featureCard(
+                "@NgRestClient",
                 "Annotate a Java class with @NgRestClient to generate an @Injectable Angular service. "
-                + "Specify the URL, HTTP method, response type, and behaviour flags — the TypeScript code is "
-                + "produced at build time by the Angular Maven Plugin.",
+                        + "Specify the URL, HTTP method, response type, and behaviour flags — the TypeScript code is "
+                        + "produced at build time by the Angular Maven Plugin.",
                 null));
-        grid.add(featureCard("Signal-Based State",
+        grid.add(featureCard(
+                "Signal-Based State",
                 "Every generated service exposes data(), loading(), error(), and success() as Angular WritableSignals. "
-                + "Components read them reactively — no manual subscribe/unsubscribe.",
+                        + "Components read them reactively — no manual subscribe/unsubscribe.",
                 null));
-        grid.add(featureCard("Polling & Caching",
+        grid.add(featureCard(
+                "Polling & Caching",
                 "Enable pollingEnabled with a configurable interval to re-fetch automatically. "
-                + "Enable cachingEnabled with a TTL to skip the network call when data is still fresh.",
+                        + "Enable cachingEnabled with a TTL to skip the network call when data is still fresh.",
                 null));
-        grid.add(featureCard("Deduplication & Retry",
+        grid.add(featureCard(
+                "Deduplication & Retry",
                 "In-flight request deduplication prevents duplicate HTTP calls. "
-                + "Configurable retryCount and retryDelayMs handle transient failures automatically.",
+                        + "Configurable retryCount and retryDelayMs handle transient failures automatically.",
                 null));
-        grid.add(featureCard("Authentication",
+        grid.add(featureCard(
+                "Authentication",
                 "Built-in auth support — Bearer, Basic, or Custom header. "
-                + "Set authType and authTokenField to inject the token into every request.",
+                        + "Set authType and authTokenField to inject the token into every request.",
                 null));
-        grid.add(featureCard("Headers & Query Params",
+        grid.add(featureCard(
+                "Headers & Query Params",
                 "@NgRestClientHeader and @NgRestClientQueryParam add static headers and query parameters "
-                + "to every request from the generated service.",
+                        + "to every request from the generated service.",
                 null));
         content.add(grid);
 
-        content.add(codeBlockWithTitle("Simple GET client",
-                """
+        content.add(codeBlockWithTitle("Simple GET client", """
                         @NgRestClient(value = "usersRestClient", url = "/api/users")
                         public class UsersClient
                                 implements INgRestClient<UsersClient> {
                         }"""));
 
-        content.add(codeBlockWithTitle("POST with caching, retry, and deduplication",
-                """
+        content.add(codeBlockWithTitle("POST with caching, retry, and deduplication", """
                         @NgRestClient(
                             value = "orderRestClient",
                             url = "/api/orders",
@@ -75,8 +79,7 @@ public class RestAndAjaxPage extends WebsitePage<RestAndAjaxPage> implements INg
                                 implements INgRestClient<OrderClient> {
                         }"""));
 
-        content.add(codeBlockWithTitle("Polling with deep merge",
-                """
+        content.add(codeBlockWithTitle("Polling with deep merge", """
                         @NgRestClient(
                             value = "notificationsRestClient",
                             url = "/api/notifications",
@@ -90,8 +93,7 @@ public class RestAndAjaxPage extends WebsitePage<RestAndAjaxPage> implements INg
                                 implements INgRestClient<NotificationsClient> {
                         }"""));
 
-        content.add(codeBlockWithTitle("Bearer auth with custom headers and query params",
-                """
+        content.add(codeBlockWithTitle("Bearer auth with custom headers and query params", """
                         @NgRestClient(
                             value = "combinedRestClient",
                             url = "/api/combined",
@@ -107,10 +109,12 @@ public class RestAndAjaxPage extends WebsitePage<RestAndAjaxPage> implements INg
                                 implements INgRestClient<CombinedClient> {
                         }"""));
 
-        layout.add(buildSection("REST & AJAX", "@NgRestClient — Typed Angular REST Services",
+        layout.add(buildSection(
+                "REST & AJAX",
+                "@NgRestClient — Typed Angular REST Services",
                 "One annotation per endpoint. Signals, polling, caching, auth — no handwritten TypeScript.",
-                false, content));
+                false,
+                content));
         getMain().add(layout);
     }
 }
-

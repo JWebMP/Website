@@ -14,10 +14,8 @@ import com.jwebmp.webawesome.components.text.WaText;
  */
 @NgComponent("jwebmp-about-aside")
 @NgRoutable(path = "about", outlet = "aside")
-public class AboutAsidePage extends DivSimple<AboutAsidePage> implements INgComponent<AboutAsidePage>
-{
-    public AboutAsidePage()
-    {
+public class AboutAsidePage extends DivSimple<AboutAsidePage> implements INgComponent<AboutAsidePage> {
+    public AboutAsidePage() {
         setTag("aside");
         addClass("home-aside");
         addStyle("position:sticky");
@@ -52,20 +50,17 @@ public class AboutAsidePage extends DivSimple<AboutAsidePage> implements INgComp
         add(list);
     }
 
-    private DivSimple<?> asideLink(String anchorId, String label)
-    {
+    private DivSimple<?> asideLink(String anchorId, String label) {
         var li = new DivSimple<>();
         li.setTag("li");
 
         var link = new Link<>();
         link.setTag("a");
         link.addAttribute("href", "javascript:void(0)");
-        link.addAttribute("onclick",
-                "document.getElementById('" + anchorId + "').scrollIntoView({behavior:'smooth'})");
+        link.addAttribute("onclick", "document.getElementById('" + anchorId + "').scrollIntoView({behavior:'smooth'})");
         link.setText(label);
         li.add(link);
 
         return li;
     }
 }
-

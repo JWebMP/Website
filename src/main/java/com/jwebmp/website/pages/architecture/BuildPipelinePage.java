@@ -24,8 +24,7 @@ public class BuildPipelinePage extends WebsitePage<BuildPipelinePage> implements
                         + "Angular 21 project that the Angular CLI builds into a production `dist/` directory.",
                 "m"));
 
-        content.add(mermaidDiagramWithTitle("Build Flow",
-                """
+        content.add(mermaidDiagramWithTitle("Build Flow", """
                         graph LR
                           MVN["mvn install"] --> COMPILE["javac"]
                           COMPILE --> PLUGIN["Angular Maven Plugin"]
@@ -56,10 +55,12 @@ public class BuildPipelinePage extends WebsitePage<BuildPipelinePage> implements
                           style PACKAGE fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#e2e8f0
                         """));
 
-        layout.add(buildSection("BUILD",
+        layout.add(buildSection(
+                "BUILD",
                 "Build-Time Code Generation",
                 "Java compiles → TypeScript generates → Angular builds → JAR packages.",
-                false, content));
+                false,
+                content));
         getMain().add(layout);
     }
 }

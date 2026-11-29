@@ -46,10 +46,9 @@ import com.jwebmp.webawesome.components.text.WaText;
             window.removeEventListener('storage', this._storageListener);
             window.removeEventListener('jwebmp-build-tool-change', this._customListener);
         }""")
-public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage> implements INgComponent<GettingStartedAsidePage>
-{
-    public GettingStartedAsidePage()
-    {
+public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage>
+        implements INgComponent<GettingStartedAsidePage> {
+    public GettingStartedAsidePage() {
         setTag("aside");
         addClass("getting-started-aside");
         addStyle("position:sticky");
@@ -61,8 +60,7 @@ public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage> 
         addStyle("gap:var(--wa-spacing-large)");
 
         // ── BOM Import (Maven) ──
-        add(compactSnippet("BOM Import",
-                """
+        add(compactSnippet("BOM Import", """
                         <dependencyManagement>
                             <dependencies>
                                 <dependency>
@@ -76,8 +74,7 @@ public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage> 
                         </dependencyManagement>""", "xml", "!useGradle"));
 
         // ── BOM Import (Gradle) ──
-        add(compactSnippet("BOM Import",
-                """
+        add(compactSnippet("BOM Import", """
                         dependencies {
                             implementation platform(
                                 "com.jwebmp:jwebmp-bom:$jwebmpVersion"
@@ -85,31 +82,27 @@ public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage> 
                         }""", "groovy", "useGradle"));
 
         // ── Plugin Dependency (Maven) ──
-        add(compactSnippet("Plugin Dependency",
-                """
+        add(compactSnippet("Plugin Dependency", """
                         <dependency>
                             <groupId>com.jwebmp</groupId>
                             <artifactId>jwebmp-core</artifactId>
                         </dependency>""", "xml", "!useGradle"));
 
         // ── Plugin Dependency (Gradle) ──
-        add(compactSnippet("Plugin Dependency",
-                """
+        add(compactSnippet("Plugin Dependency", """
                         dependencies {
                             implementation "com.jwebmp:jwebmp-core"
                         }""", "groovy", "useGradle"));
 
         // ── Module Descriptor (same for both) ──
-        add(compactSnippet("module-info.java",
-                """
+        add(compactSnippet("module-info.java", """
                         module my.app {
                             requires transitive com.jwebmp.core;
                             opens my.app to com.google.guice;
                         }""", "java", null));
     }
 
-    private DivSimple<?> compactSnippet(String title, String code, String language, String ngIf)
-    {
+    private DivSimple<?> compactSnippet(String title, String code, String language, String ngIf) {
         var wrapper = new DivSimple<>();
         wrapper.addClass("aside-snippet");
 
@@ -127,8 +120,7 @@ public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage> 
         md.addClass("wa-body-s");
         wrapper.add(md);
 
-        if (ngIf != null)
-        {
+        if (ngIf != null) {
             var ifWrapper = new NgIf(ngIf);
             ifWrapper.add(wrapper);
             return ifWrapper;
@@ -137,4 +129,3 @@ public class GettingStartedAsidePage extends DivSimple<GettingStartedAsidePage> 
         return wrapper;
     }
 }
-

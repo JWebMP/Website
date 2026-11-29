@@ -9,22 +9,22 @@ import com.jwebmp.website.pages.WebsitePage;
 
 @NgComponent("jwebmp-rt-layers")
 @NgRoutable(path = "real-time/communication-layers")
-public class CommunicationLayersPage extends WebsitePage<CommunicationLayersPage> implements INgComponent<CommunicationLayersPage> {
+public class CommunicationLayersPage extends WebsitePage<CommunicationLayersPage>
+        implements INgComponent<CommunicationLayersPage> {
     public CommunicationLayersPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(codeBlockWithTitle("Communication Stack",
-                """
+        content.add(codeBlockWithTitle("Communication Stack", """
                           REQUEST / RESPONSE (always available)
                           ┌─────────────────────────────────────────────┐
                           │  REST Endpoints     @Path @GET @POST        │  ← Jakarta RS on Vert.x
                           │  AJAX Events        OnClickAdapter, etc.    │  ← 50+ server-driven events
                           │  Data Services      @NgDataService           │  ← Typed Angular services
                           └─────────────────────────────────────────────┘
-                        
+
                           REAL-TIME (opt-in when you need it)
                           ┌─────────────────────────────────────────────┐
                           │  Vert.x Event Bus   Built-in STOMP/WS       │  ← Zero infrastructure
@@ -39,9 +39,12 @@ public class CommunicationLayersPage extends WebsitePage<CommunicationLayersPage
                         + "or bidirectional messaging.",
                 "m"));
 
-        layout.add(buildSection("LAYERED COMMUNICATION", "Request/Response First, Real-Time When Ready",
-                "REST and AJAX are the foundation. WebSocket is the upgrade path.", true, content));
+        layout.add(buildSection(
+                "LAYERED COMMUNICATION",
+                "Request/Response First, Real-Time When Ready",
+                "REST and AJAX are the foundation. WebSocket is the upgrade path.",
+                true,
+                content));
         getMain().add(layout);
     }
 }
-

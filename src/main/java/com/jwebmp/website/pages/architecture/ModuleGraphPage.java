@@ -25,8 +25,7 @@ public class ModuleGraphPage extends WebsitePage<ModuleGraphPage> implements INg
                         + "dependencies, no runtime surprises.",
                 "m"));
 
-        content.add(mermaidDiagramWithTitle("Core Module Dependencies",
-                """
+        content.add(mermaidDiagramWithTitle("Core Module Dependencies", """
                         graph TD
                           CORE["com.jwebmp.core"]
 
@@ -73,9 +72,8 @@ public class ModuleGraphPage extends WebsitePage<ModuleGraphPage> implements INg
         ctas.add(buildCta("View Capabilities", "/capabilities", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        layout.add(buildSection("MODULES", "JPMS Module Graph",
-                "Explicit requires, explicit exports — no surprises.", true, content));
+        layout.add(buildSection(
+                "MODULES", "JPMS Module Graph", "Explicit requires, explicit exports — no surprises.", true, content));
         getMain().add(layout);
     }
 }
-

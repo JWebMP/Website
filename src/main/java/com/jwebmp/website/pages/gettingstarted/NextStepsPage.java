@@ -33,11 +33,7 @@ public class NextStepsPage extends WebsitePage<NextStepsPage> implements INgComp
         ctas.add(buildCta("Real-Time Messaging", "/real-time", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        layout.add(buildSection(null,
-                "Next Steps",
-                "Every plugin is a Maven dependency away.",
-                true, content));
+        layout.add(buildSection(null, "Next Steps", "Every plugin is a Maven dependency away.", true, content));
         getMain().add(layout);
     }
 }
-

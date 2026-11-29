@@ -9,31 +9,28 @@ import java.util.List;
 
 @NgComponent("jwebmp-plugin-jqplot")
 @NgRoutable(path = "plugins/jqplot")
-public class JQPlotPluginPage extends PluginDetailPage<JQPlotPluginPage>
-{
-    public JQPlotPluginPage()
-    {
+public class JQPlotPluginPage extends PluginDetailPage<JQPlotPluginPage> {
+    public JQPlotPluginPage() {
         super(PluginCatalog.getById("jqplot").orElseThrow());
     }
 
     @Override
-    protected List<PluginEntry.ComponentInfo> pluginComponents() { return List.of(); }
-
-    @Override
-    protected List<PluginEntry.ExampleSnippet> pluginExamples()
-    {
-        return List.of(
-                new PluginEntry.ExampleSnippet("Create a line graph", "Use JQPlotLineGraph to create a line chart.",
-                        "var graph = new JQPlotLineGraph<>();", "java")
-        );
+    protected List<PluginEntry.ComponentInfo> pluginComponents() {
+        return List.of();
     }
 
     @Override
-    protected List<PluginEntry.SpiDetail> pluginSpiDetails()
-    {
-        return List.of(
-                new PluginEntry.SpiDetail("IPageConfigurator", "provides", "JQPlotPageConfigurator auto-registers jqPlot JS/CSS via npm")
-        );
+    protected List<PluginEntry.ExampleSnippet> pluginExamples() {
+        return List.of(new PluginEntry.ExampleSnippet(
+                "Create a line graph",
+                "Use JQPlotLineGraph to create a line chart.",
+                "var graph = new JQPlotLineGraph<>();",
+                "java"));
+    }
+
+    @Override
+    protected List<PluginEntry.SpiDetail> pluginSpiDetails() {
+        return List.of(new PluginEntry.SpiDetail(
+                "IPageConfigurator", "provides", "JQPlotPageConfigurator auto-registers jqPlot JS/CSS via npm"));
     }
 }
-

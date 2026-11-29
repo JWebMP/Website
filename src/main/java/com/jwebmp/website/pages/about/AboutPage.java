@@ -36,10 +36,8 @@ import com.jwebmp.website.pages.WebsitePage;
                 if (panel) { this.activeFile = panel; }
             }
         }""")
-public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<AboutPage>
-{
-    public AboutPage()
-    {
+public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<AboutPage> {
+    public AboutPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
 
@@ -56,20 +54,17 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
 
     // ────────────────────────────────────────────────────────
 
-    private WaStack<?> buildIntro()
-    {
+    private WaStack<?> buildIntro() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(bodyText(
                 "JWebMP lets you build complete web applications in pure Java. "
-                + "Add the Angular plugin and the build generates a full Angular 21 SPA from annotated classes "
-                + "— no hand-written TypeScript. Or run in hosted mode on Vert.x 5 with Guiced backend services.",
+                        + "Add the Angular plugin and the build generates a full Angular 21 SPA from annotated classes "
+                        + "— no hand-written TypeScript. Or run in hosted mode on Vert.x 5 with Guiced backend services.",
                 "l"));
 
-        content.add(bodyText(
-                "Either way, your component code stays the same: just Java, all the way down.",
-                "l"));
+        content.add(bodyText("Either way, your component code stays the same: just Java, all the way down.", "l"));
 
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
@@ -82,19 +77,22 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
 
         var grid = grid(3);
 
-        grid.add(featureCard("Single Language, Full Stack",
+        grid.add(featureCard(
+                "Single Language, Full Stack",
                 "Backend services, frontend components, data models, and routing — all in Java. "
-                + "No JavaScript. No HTML templates. The framework handles the rest.",
+                        + "No JavaScript. No HTML templates. The framework handles the rest.",
                 null));
 
-        grid.add(featureCard("Compile-Time Safety",
+        grid.add(featureCard(
+                "Compile-Time Safety",
                 "Every HTML element, CSS property, and event handler is a Java type. "
-                + "Catch errors in your IDE, not in the browser.",
+                        + "Catch errors in your IDE, not in the browser.",
                 null));
 
-        grid.add(featureCard("Rapid Development",
+        grid.add(featureCard(
+                "Rapid Development",
                 "Add a dependency, annotate a class, build. Components, pages, and routes appear automatically. "
-                + "One command to ship a standalone SPA or a hosted app.",
+                        + "One command to ship a standalone SPA or a hosted app.",
                 null));
 
         content.add(grid);
@@ -105,29 +103,30 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         ctas.add(buildCta("Browse Plugins", "/plugins", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        var section = buildSection("ABOUT JWEBMP",
+        var section = buildSection(
+                "ABOUT JWEBMP",
                 "One Language to Build It All",
                 "Java developers should not need to learn a second ecosystem to ship a web application.",
-                false, content);
+                false,
+                content);
         section.setID("about-intro");
         return section;
     }
 
-    private WaStack<?> buildAnnotationDriven()
-    {
+    private WaStack<?> buildAnnotationDriven() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(richText(
                 "With the **Angular plugin**, JWebMP turns annotations into a complete Angular application. "
-                + "`@NgComponent` creates a component. `@NgRoutable` assigns a route. `@NgDataService` generates a typed "
-                + "data service. The build produces `.ts` files, routing modules, and `angular.json` "
-                + "— a production-ready Angular 21 project from Java source alone.",
+                        + "`@NgComponent` creates a component. `@NgRoutable` assigns a route. `@NgDataService` generates a typed "
+                        + "data service. The build produces `.ts` files, routing modules, and `angular.json` "
+                        + "— a production-ready Angular 21 project from Java source alone.",
                 "m"));
 
         var buildNote = captionText(
                 "Node.js is required at build time for the Angular CLI. "
-                + "The resulting SPA is static and can be served from any host — the JWebMP server is entirely optional.");
+                        + "The resulting SPA is static and can be served from any host — the JWebMP server is entirely optional.");
         buildNote.setWaColorText("quiet");
         content.add(buildNote);
 
@@ -146,8 +145,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         var fileTree = new WaTree<>();
         fileTree.setSelection(TreeSelectionMode.Single);
         fileTree.setIndentSize("var(--wa-spacing-small)");
-        fileTree.addAttribute("(wa-selection-change)",
-                "onFileTreeSelect($event)");
+        fileTree.addAttribute("(wa-selection-change)", "onFileTreeSelect($event)");
 
         var srcFolder = treeFolder("src/app/sales-dashboard/", true);
 
@@ -212,60 +210,68 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
 
         var statsGrid = grid(3);
 
-        statsGrid.add(featureCard("Lines of Code",
+        statsGrid.add(featureCard(
+                "Lines of Code",
                 "3 Java files — ~80 LoC. The build generates 9 Angular files "
-                + "totalling ~330 LoC of TypeScript, HTML, and SCSS. "
-                + "That is a 4\u00D7 amplification ratio you never have to write or maintain.",
+                        + "totalling ~330 LoC of TypeScript, HTML, and SCSS. "
+                        + "That is a 4\u00D7 amplification ratio you never have to write or maintain.",
                 "80 LoC \u2192 330 LoC (4\u00D7 amplification)"));
 
-        statsGrid.add(featureCard("Estimated AI Tokens",
+        statsGrid.add(featureCard(
+                "Estimated AI Tokens",
                 "An LLM needs ~350 tokens to produce the Java source. "
-                + "Generating the equivalent TypeScript, templates, subscriptions, and "
-                + "lifecycle wiring directly would consume ~2,800 tokens — an 8\u00D7 cost multiplier.",
+                        + "Generating the equivalent TypeScript, templates, subscriptions, and "
+                        + "lifecycle wiring directly would consume ~2,800 tokens — an 8\u00D7 cost multiplier.",
                 "~350 tokens \u2192 ~2,800 tokens (8\u00D7 cost)"));
 
-        statsGrid.add(featureCard("Complexity",
+        statsGrid.add(featureCard(
+                "Complexity",
                 "The Java side is declarative: annotations, column definitions, and a data list. "
-                + "The generated TypeScript includes EventBus subscriptions, signal/computed reactivity, "
-                + "lifecycle hooks, resize handlers, and UUID-based listener management — all auto-wired.",
+                        + "The generated TypeScript includes EventBus subscriptions, signal/computed reactivity, "
+                        + "lifecycle hooks, resize handlers, and UUID-based listener management — all auto-wired.",
                 "Declarative \u2192 Imperative (auto-generated)"));
 
         statsDetails.add(statsGrid);
         content.add(statsDetails);
 
-        var section = buildSection("ANNOTATION-DRIVEN",
+        var section = buildSection(
+                "ANNOTATION-DRIVEN",
                 "Java Annotations Become Angular Applications",
                 "@NgComponent + @NgRoutable + build = production SPA.",
-                false, content);
+                false,
+                content);
         section.setID("annotation-driven");
         return section;
     }
 
-    private WaStack<?> buildReactiveStack()
-    {
+    private WaStack<?> buildReactiveStack() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         var grid = grid(2);
 
-        grid.add(featureCard("Vert.x 5 Server",
+        grid.add(featureCard(
+                "Vert.x 5 Server",
                 "Non-blocking event-loop server that renders pages, handles AJAX events, and serves resources. "
-                + "Angular SPAs can connect for push updates via event bus or RabbitMQ.",
+                        + "Angular SPAs can connect for push updates via event bus or RabbitMQ.",
                 "Event-loop I/O"));
 
-        grid.add(featureCard("Guiced Runtime",
+        grid.add(featureCard(
+                "Guiced Runtime",
                 "Google Guice dependency injection with SPI discovery, call-scoped requests, and JPMS isolation. "
-                + "Included in hosted mode; optional backend for Angular SPAs.",
+                        + "Included in hosted mode; optional backend for Angular SPAs.",
                 "DI + SPI + JPMS"));
 
-        grid.add(featureCard("AJAX Event Pipeline",
+        grid.add(featureCard(
+                "AJAX Event Pipeline",
                 "Browser events fire Java handlers on the server. 50+ event adapters "
-                + "— click, change, submit, drag, keyboard — all without writing any JavaScript.",
+                        + "— click, change, submit, drag, keyboard — all without writing any JavaScript.",
                 "50+ event adapters"));
 
-        grid.add(featureCard("Dual Rendering",
+        grid.add(featureCard(
+                "Dual Rendering",
                 "Same component tree, two output formats. HTML for server-side pages, JSON for AJAX responses. "
-                + "Angular mode adds a third: generated TypeScript.",
+                        + "Angular mode adds a third: generated TypeScript.",
                 "Hosted + SPA + AJAX"));
 
         content.add(grid);
@@ -275,76 +281,83 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         ctas.add(buildCta("Explore Architecture", "/architecture", Variant.Brand, null));
         content.add(ctas);
 
-        var section = buildSection("REACTIVE STACK",
+        var section = buildSection(
+                "REACTIVE STACK",
                 "Built on Vert.x 5 and Guiced",
                 "Non-blocking I/O, dependency injection, and SPI discovery. Optional backend for Angular SPAs.",
-                true, content);
+                true,
+                content);
         section.setID("reactive-stack");
         return section;
     }
 
-    private WaStack<?> buildRealTimeOverview()
-    {
+    private WaStack<?> buildRealTimeOverview() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(richText(
                 "**Hosted mode** gives you 50+ server-driven AJAX events, REST endpoints, and Vert.x WebSocket broadcasting "
-                + "out of the box. **Angular mode** generates typed `@NgDataService` classes and connects to the "
-                + "Vert.x STOMP event bus for live data. Need durability? Add RabbitMQ Comms for broker-backed messaging.",
+                        + "out of the box. **Angular mode** generates typed `@NgDataService` classes and connects to the "
+                        + "Vert.x STOMP event bus for live data. Need durability? Add RabbitMQ Comms for broker-backed messaging.",
                 "m"));
 
-        var commNote = captionText(
-                "Start with request/response. Layer in push updates when your application needs them.");
+        var commNote =
+                captionText("Start with request/response. Layer in push updates when your application needs them.");
         commNote.setWaColorText("quiet");
         content.add(commNote);
 
-        content.add(codeBlockWithTitle("REST endpoint — always available",
-                "@Path(\"/api/sales\") @GET\n"
-                + "public List<SalesRow> getSales() { return service.findAll(); }"));
+        content.add(codeBlockWithTitle(
+                "REST endpoint — always available",
+                "@Path(\"/api/sales\") @GET\n" + "public List<SalesRow> getSales() { return service.findAll(); }"));
 
-        content.add(codeBlockWithTitle("Push updates — opt-in when ready",
+        content.add(codeBlockWithTitle(
+                "Push updates — opt-in when ready",
                 "StompEventBusPublisher.publish(vertx, \"dashboard\", jsonPayload);\n"
-                + "// or: publisher.publish(\"user-\" + userId, payload); // RabbitMQ"));
+                        + "// or: publisher.publish(\"user-\" + userId, payload); // RabbitMQ"));
 
         var ctas = new WaCluster<>();
         ctas.setGap(PageSize.Small);
         ctas.add(buildCta("Communication Patterns", "/real-time", Variant.Brand, null));
         content.add(ctas);
 
-        var section = buildSection("CLIENT-SERVER COMMUNICATION",
+        var section = buildSection(
+                "CLIENT-SERVER COMMUNICATION",
                 "REST, AJAX, Data Services, and Real-Time",
                 "Request/response first. Push updates when you need them.",
-                false, content);
+                false,
+                content);
         section.setID("real-time-overview");
         return section;
     }
 
-    private WaStack<?> buildDeveloperExperience()
-    {
+    private WaStack<?> buildDeveloperExperience() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         var grid = grid(2);
 
-        grid.add(featureCard("Fluent API",
+        grid.add(featureCard(
+                "Fluent API",
                 "Chainable builders on every component. "
-                + "Set appearance, add children, configure options — all in one readable expression.",
+                        + "Set appearance, add children, configure options — all in one readable expression.",
                 "CRTP generics"));
 
-        grid.add(featureCard("SPI Extensibility",
+        grid.add(featureCard(
+                "SPI Extensibility",
                 "Extend the framework by implementing an interface and registering via ServiceLoader "
-                + "or module-info.java. Page configurators, event hooks, and render ordering are all pluggable.",
+                        + "or module-info.java. Page configurators, event hooks, and render ordering are all pluggable.",
                 "ServiceLoader + module-info"));
 
-        grid.add(featureCard("Maven Build Integration",
+        grid.add(featureCard(
+                "Maven Build Integration",
                 "The Maven plugin discovers components, generates TypeScript, installs npm, and runs the Angular CLI "
-                + "— all inside mvn install. Hosted mode has no frontend build step at all.",
+                        + "— all inside mvn install. Hosted mode has no frontend build step at all.",
                 "mvn install — done"));
 
-        grid.add(featureCard("IDE-Friendly",
+        grid.add(featureCard(
+                "IDE-Friendly",
                 "Concrete Java classes with full autocomplete, refactoring, find-usages, and go-to-definition. "
-                + "Works out of the box in IntelliJ, Eclipse, or VS Code.",
+                        + "Works out of the box in IntelliJ, Eclipse, or VS Code.",
                 "Zero IDE plugins"));
 
         content.add(grid);
@@ -354,34 +367,38 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         ctas.add(buildCta("Getting Started Guide", "/getting-started", Variant.Brand, null));
         content.add(ctas);
 
-        var section = buildSection("DEVELOPER EXPERIENCE",
+        var section = buildSection(
+                "DEVELOPER EXPERIENCE",
                 "Built for Java Engineers",
                 "Fluent APIs, compile-time checks, Maven integration, and full IDE support.",
-                false, content);
+                false,
+                content);
         section.setID("developer-experience");
         return section;
     }
 
-    private WaStack<?> buildProductionReady()
-    {
+    private WaStack<?> buildProductionReady() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         var grid = grid(3);
 
-        grid.add(featureCard("JPMS Modular",
+        grid.add(featureCard(
+                "JPMS Modular",
                 "Explicit module-info.java with declared exports, requires, and provides. "
-                + "JLink-ready for minimal container images.",
+                        + "JLink-ready for minimal container images.",
                 "module-info.java"));
 
-        grid.add(featureCard("Reactive Non-Blocking",
+        grid.add(featureCard(
+                "Reactive Non-Blocking",
                 "Hosted mode runs on the Vert.x 5 event loop — no thread-per-request overhead. "
-                + "Angular SPAs are static files served from any host or CDN.",
+                        + "Angular SPAs are static files served from any host or CDN.",
                 "Event-loop server"));
 
-        grid.add(featureCard("Apache 2.0 Open Source",
+        grid.add(featureCard(
+                "Apache 2.0 Open Source",
                 "Permissive licensing. Fork it, extend it, ship it. "
-                + "Active development with snapshot builds on Maven Central.",
+                        + "Active development with snapshot builds on Maven Central.",
                 "Apache-2.0 license"));
 
         content.add(grid);
@@ -391,19 +408,19 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         ctas.add(buildCta("View on GitHub", "/github", Variant.Brand, null));
         content.add(ctas);
 
-        var section = buildSection("PRODUCTION READY",
+        var section = buildSection(
+                "PRODUCTION READY",
                 "Ship with Confidence",
                 "Modular, reactive, and open source — ready for production workloads.",
-                true, content);
+                true,
+                content);
         section.setID("production-ready");
         return section;
     }
 
-
     // ── Code sample strings ──────────────────────────────
 
-    private String buildSalesDashboardHtml()
-    {
+    private String buildSalesDashboardHtml() {
         return """
                 <div>
                 \t<sample-sales-grid></sample-sales-grid>
@@ -411,8 +428,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 </div>""";
     }
 
-    private String buildSampleSalesGridHtml()
-    {
+    private String buildSampleSalesGridHtml() {
         return """
                 <ag-grid-angular #salesGrid
                   (firstDataRendered)="onFirstDataRendered()"
@@ -428,8 +444,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 </ag-grid-angular>""";
     }
 
-    private String buildSampleRevenueChartHtml()
-    {
+    private String buildSampleRevenueChartHtml() {
         return """
                 @if (chartReady() && chartOptions()) {
                 \t<ag-charts [options]="chartOptions()"
@@ -438,8 +453,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 }""";
     }
 
-    private String buildSalesDashboardTs()
-    {
+    private String buildSalesDashboardTs() {
         return """
                 import {Component} from '@angular/core';
                 import {SampleSalesGrid} from
@@ -447,7 +461,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 import {SampleRevenueChart} from
                   '../SampleRevenueChart/SampleRevenueChart';
                 import {inject} from '@angular/core';
-                
+
                 @Component({
                   selector: 'sales-dashboard',
                   templateUrl: './SalesDashboard.html',
@@ -466,26 +480,25 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 }""";
     }
 
-    private String buildSalesDashboardJava()
-    {
+    private String buildSalesDashboardJava() {
         return """
                 @NgComponent("sales-dashboard")
                 @NgRoutable(path = "dashboard")
                 public class SalesDashboard
                     extends DivSimple<SalesDashboard>
                     implements INgComponent<SalesDashboard> {
-                
+
                   public SalesDashboard() {
                     add(new SampleSalesGrid());
                     add(new SampleRevenueChart());
                   }
                 }
-                
+
                 // \u2500\u2500 Grid definition \u2500\u2500
                 @NgComponent("sample-sales-grid")
                 public class SampleSalesGrid
                     extends AgGrid<SampleSalesGrid> {
-                
+
                   public SampleSalesGrid() {
                     setID("salesGrid");
                     addColumnDef(new AgGridColumnDef<>()
@@ -509,7 +522,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                       .setHeaderName("Profit")
                       .setSortable(true));
                   }
-                
+
                   @Override
                   public Collection fetchData() {
                     return List.of();
@@ -517,8 +530,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 }""";
     }
 
-    private String buildSampleSalesGridTs()
-    {
+    private String buildSampleSalesGridTs() {
         return """
                 import {OnDestroy, AfterViewInit, ViewChild,
                   HostListener, Component} from '@angular/core';
@@ -531,7 +543,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 import {EventBusService} from
                   '\u2026/services/EventBusService/EventBusService';
                 import {inject} from '@angular/core';
-                
+
                 @Component({
                   selector: 'sample-sales-grid',
                   templateUrl: './SampleSalesGrid.html',
@@ -570,7 +582,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                   salesGrid?: AgGridAngular;
                   options: GridOptions = {};
                   readonly listenerName = 'salesGrid';
-                
+
                   constructor() {
                     this.datasetHandlerId =
                       this.generateHandlerId();
@@ -613,8 +625,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 }""";
     }
 
-    private String buildSampleRevenueChartTs()
-    {
+    private String buildSampleRevenueChartTs() {
         return """
                 import {OnDestroy, AfterViewInit, Component,
                   signal, computed} from '@angular/core';
@@ -624,7 +635,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 import {EventBusService} from
                   '\u2026/services/EventBusService/EventBusService';
                 import {inject} from '@angular/core';
-                
+
                 @Component({
                   selector: 'sample-revenue-chart',
                   templateUrl: './SampleRevenueChart.html',
@@ -648,7 +659,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                   readonly chartReady =
                     computed(() => !!this.chartOptions());
                   readonly listenerName = 'revenueChart';
-                
+
                   constructor() {
                     this.handlerId =
                       this.generateHandlerId();
@@ -684,13 +695,12 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 }""";
     }
 
-    private String buildAppRoutesTs()
-    {
+    private String buildAppRoutesTs() {
         return """
                 import {Routes} from '@angular/router';
                 import {SalesDashboard} from
                   './sales-dashboard/SalesDashboard';
-                
+
                 export const routes: Routes = [
                   {
                     path: 'dashboard',
@@ -706,20 +716,17 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
 
     // ── Tree helpers for the file explorer ──
 
-    private WaTreeItem<?> treeFolder(String label, boolean expanded)
-    {
+    private WaTreeItem<?> treeFolder(String label, boolean expanded) {
         var item = new WaTreeItem<>();
         item.setText(label);
         item.setExpanded(expanded);
         return item;
     }
 
-    private WaTreeItem<?> treeFile(String label, String panelId)
-    {
+    private WaTreeItem<?> treeFile(String label, String panelId) {
         var item = new WaTreeItem<>();
         item.setText(label);
         item.addAttribute("data-panel", panelId);
         return item;
     }
 }
-

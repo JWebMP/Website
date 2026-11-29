@@ -19,10 +19,22 @@ public class UseCasesPage extends WebsitePage<UseCasesPage> implements INgCompon
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
         var grid = grid(2);
-        grid.add(featureCard("CRUD Applications", "REST endpoints for API access. AJAX events for form submissions and interactive buttons. Standard request/response — no real-time needed.", "REST + AJAX"));
-        grid.add(featureCard("Live Data Grids & Charts", "AG Grid and Chart.js register WebSocket receivers on the Vert.x event bus. Push new data from the server — components update in real time.", "Vert.x event bus"));
-        grid.add(featureCard("Push Notifications", "Send user-specific or broadcast notifications from event handlers, scheduled tasks, or message consumers.", "Vert.x or RabbitMQ"));
-        grid.add(featureCard("Collaborative & IoT", "Multi-user editing, live presence, sensor telemetry. RabbitMQ provides durability and multi-instance fan-out.", "RabbitMQ"));
+        grid.add(featureCard(
+                "CRUD Applications",
+                "REST endpoints for API access. AJAX events for form submissions and interactive buttons. Standard request/response — no real-time needed.",
+                "REST + AJAX"));
+        grid.add(featureCard(
+                "Live Data Grids & Charts",
+                "AG Grid and Chart.js register WebSocket receivers on the Vert.x event bus. Push new data from the server — components update in real time.",
+                "Vert.x event bus"));
+        grid.add(featureCard(
+                "Push Notifications",
+                "Send user-specific or broadcast notifications from event handlers, scheduled tasks, or message consumers.",
+                "Vert.x or RabbitMQ"));
+        grid.add(featureCard(
+                "Collaborative & IoT",
+                "Multi-user editing, live presence, sensor telemetry. RabbitMQ provides durability and multi-instance fan-out.",
+                "RabbitMQ"));
         content.add(grid);
 
         var ctas = new WaCluster<>();
@@ -31,8 +43,12 @@ public class UseCasesPage extends WebsitePage<UseCasesPage> implements INgCompon
         ctas.add(buildCta("Full Plugin Catalog", "/plugins", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        layout.add(buildSection("USE CASES", "Matching Patterns to Problems", "From CRUD forms to real-time dashboards — the right tool for each job.", false, content));
+        layout.add(buildSection(
+                "USE CASES",
+                "Matching Patterns to Problems",
+                "From CRUD forms to real-time dashboards — the right tool for each job.",
+                false,
+                content));
         getMain().add(layout);
     }
 }
-

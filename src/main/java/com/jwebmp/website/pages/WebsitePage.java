@@ -26,10 +26,8 @@ import org.apache.commons.text.StringEscapeUtils;
  * {@link #getMain()} returns {@code this} so child pages can call
  * {@code getMain().add(layout)} without change.
  */
-public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J> implements INgComponent<J>
-{
-    protected WebsitePage()
-    {
+public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J> implements INgComponent<J> {
+    protected WebsitePage() {
         addClass("website-content");
         addStyle("padding:0 var(--wa-spacing-x-large) var(--wa-spacing-x-large) var(--wa-spacing-x-large)");
         addStyle("max-width:72rem");
@@ -40,21 +38,16 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
      * Keeps the {@code getMain().add(...)} API that every child page uses.
      */
     @SuppressWarnings("unchecked")
-    protected J getMain()
-    {
+    protected J getMain() {
         return (J) this;
     }
 
-    protected WaGrid<?> grid(int columns)
-    {
+    protected WaGrid<?> grid(int columns) {
         var grid = new WaGrid<>();
         grid.setGap(PageSize.Medium);
-        if (columns == 2)
-        {
+        if (columns == 2) {
             grid.setMinColumnSize("20rem");
-        }
-        else if (columns >= 3)
-        {
+        } else if (columns >= 3) {
             grid.setMinColumnSize("14rem");
         }
         return grid;
@@ -62,26 +55,23 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Text helpers ──────────────────────────────────
 
-    protected String escapeAngular(String text)
-    {
-        if (text == null)
-        {
+    protected String escapeAngular(String text) {
+        if (text == null) {
             return null;
         }
         return StringEscapeUtils.escapeHtml4(text)
-                                .replace("@", "&#64;")
-                                .replace("{", "&#123;")
-                                .replace("}", "&#125;")
-                                .replace("[", "&#91;")
-                                .replace("]", "&#93;")
-                                .replace("(", "&#40;")
-                                .replace(")", "&#41;")
-                                .replace("*", "&#42;")
-                                .replace("_", "&#95;");
+                .replace("@", "&#64;")
+                .replace("{", "&#123;")
+                .replace("}", "&#125;")
+                .replace("[", "&#91;")
+                .replace("]", "&#93;")
+                .replace("(", "&#40;")
+                .replace(")", "&#41;")
+                .replace("*", "&#42;")
+                .replace("_", "&#95;");
     }
 
-    protected WaText<?> headingText(String tag, String size, String text)
-    {
+    protected WaText<?> headingText(String tag, String size, String text) {
         var heading = new WaText<>();
         heading.setTag(tag);
         heading.setWaHeading(size);
@@ -89,8 +79,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return heading;
     }
 
-    protected WaText<?> bodyText(String text, String size)
-    {
+    protected WaText<?> bodyText(String text, String size) {
         var body = new WaText<>();
         body.setTag("p");
         body.setWaBody(size == null || size.isBlank() ? "m" : size);
@@ -103,14 +92,12 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
      * links are preserved.  Use {@code `@NgComponent`} in the source string to render
      * inline code.
      */
-    protected Markdown<?> richText(String markdownText, String size)
-    {
+    protected Markdown<?> richText(String markdownText, String size) {
         var md = new Markdown<>(markdownText);
         return md;
     }
 
-    protected WaText<?> captionText(String text)
-    {
+    protected WaText<?> captionText(String text) {
         var caption = new WaText<>();
         caption.setTag("div");
         caption.setWaCaption("s");
@@ -121,8 +108,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Component helpers ─────────────────────────────
 
-    protected WaTag<?> buildTag(String label, Variant variant)
-    {
+    protected WaTag<?> buildTag(String label, Variant variant) {
         WaTag<?> tag = new WaTag<>();
         tag.setText(escapeAngular(label));
         tag.setVariant(variant);
@@ -130,19 +116,16 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return tag;
     }
 
-    protected WaButton<?> buildCta(String label, String route, Variant variant, Appearance appearance)
-    {
+    protected WaButton<?> buildCta(String label, String route, Variant variant, Appearance appearance) {
         WaButton<?> button = new WaButton<>(escapeAngular(label), variant);
-        if (appearance != null)
-        {
+        if (appearance != null) {
             button.setAppearance(appearance);
         }
         button.addAttribute("[routerLink]", "['" + route + "']");
         return button;
     }
 
-    protected WaCard<?> featureCard(String title, String body, String note)
-    {
+    protected WaCard<?> featureCard(String title, String body, String note) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
         card.addClass("feature-card");
@@ -157,8 +140,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         var bodyCopy = bodyText(body, "m");
         bodyCopy.setWaColorText("quiet");
         stack.add(bodyCopy);
-        if (note != null && !note.isBlank())
-        {
+        if (note != null && !note.isBlank()) {
             var noteText = captionText(note);
             noteText.addClass("feature-card-note");
             noteText.setWaColorText("quiet");
@@ -170,9 +152,11 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Section helpers ───────────────────────────────
 
-    protected WaStack section(String eyebrow, String title, String subtitle,
-                              com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content)
-    {
+    protected WaStack section(
+            String eyebrow,
+            String title,
+            String subtitle,
+            com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content) {
         var section = new WaStack<>();
         section.setGap(PageSize.Medium);
         section.addClass("content-section");
@@ -181,34 +165,28 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         divider.addClass("section-divider");
         section.add(divider);
         section.add(sectionHeader(eyebrow, title, subtitle));
-        if (content != null)
-        {
+        if (content != null) {
             section.add(content);
         }
         return section;
     }
 
-    protected WaStack section(String eyebrow, String title, String subtitle)
-    {
+    protected WaStack section(String eyebrow, String title, String subtitle) {
         return section(eyebrow, title, subtitle, null);
     }
 
-    protected WaStack sectionHeader(String eyebrow, String title, String subtitle)
-    {
+    protected WaStack sectionHeader(String eyebrow, String title, String subtitle) {
         var header = new WaStack<>();
         header.setGap(PageSize.Small);
-        if (eyebrow != null && !eyebrow.isBlank())
-        {
+        if (eyebrow != null && !eyebrow.isBlank()) {
             var eyebrowText = captionText(eyebrow);
             eyebrowText.addClass("hero-eyebrow");
             header.add(eyebrowText);
         }
-        if (title != null && !title.isBlank())
-        {
+        if (title != null && !title.isBlank()) {
             header.add(headingText("h2", "l", title));
         }
-        if (subtitle != null && !subtitle.isBlank())
-        {
+        if (subtitle != null && !subtitle.isBlank()) {
             var subtitleText = bodyText(subtitle, "m");
             subtitleText.setWaColorText("quiet");
             header.add(subtitleText);
@@ -281,8 +259,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
             }}%%
             """;
 
-    protected DivSimple<?> mermaidDiagram(String mermaidCode)
-    {
+    protected DivSimple<?> mermaidDiagram(String mermaidCode) {
         var wrapper = new DivSimple<>();
         wrapper.addClass("mermaid-diagram");
         var md = new Markdown<>("```mermaid\n" + MERMAID_DARK_INIT + mermaidCode + "\n```");
@@ -291,8 +268,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return wrapper;
     }
 
-    protected DivSimple<?> mermaidDiagramWithTitle(String title, String mermaidCode)
-    {
+    protected DivSimple<?> mermaidDiagramWithTitle(String title, String mermaidCode) {
         var wrapper = new DivSimple<>();
         wrapper.addClass("mermaid-diagram-wrapper");
         var label = captionText(title);
@@ -304,13 +280,11 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Code block helpers ────────────────────────────
 
-    protected DivSimple<?> codeBlock(String code)
-    {
+    protected DivSimple<?> codeBlock(String code) {
         return codeBlock(code, "java");
     }
 
-    protected DivSimple<?> codeBlock(String code, String language)
-    {
+    protected DivSimple<?> codeBlock(String code, String language) {
         var md = new Markdown<>("```" + language + "\n" + code + "\n```");
         md.setLineNumbers(true);
         md.setClipboard(true);
@@ -319,13 +293,11 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return md;
     }
 
-    protected DivSimple<?> codeBlockWithTitle(String title, String code)
-    {
+    protected DivSimple<?> codeBlockWithTitle(String title, String code) {
         return codeBlockWithTitle(title, code, "java");
     }
 
-    protected DivSimple<?> codeBlockWithTitle(String title, String code, String language)
-    {
+    protected DivSimple<?> codeBlockWithTitle(String title, String code, String language) {
         var wrapper = new DivSimple<>();
         wrapper.addClass("code-block-wrapper");
 
@@ -344,10 +316,12 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Legacy compat — buildSection delegates to section ──
 
-    protected WaStack buildSection(String eyebrow, String title, String subtitle,
-                                   boolean alt,
-                                   com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content)
-    {
+    protected WaStack buildSection(
+            String eyebrow,
+            String title,
+            String subtitle,
+            boolean alt,
+            com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content) {
         return section(eyebrow, title, subtitle, content);
     }
 
@@ -358,14 +332,13 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
      * with radial gradient background, centered layout, and consistent copy.
      * Shared across all pages that need a closing CTA.
      */
-    protected WaStack buildCallToAction()
-    {
+    protected WaStack buildCallToAction() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(bodyText(
                 "Stop context-switching between Java and TypeScript. Build your entire web application "
-                + "in the language you already know.",
+                        + "in the language you already know.",
                 "l"));
 
         var ctas = new WaCluster<>();
@@ -376,12 +349,9 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         ctas.add(buildCta("View on GitHub", "/github", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        var section = buildSection(null,
-                "Ready to Build?",
-                "From zero to production Angular app — entirely in Java.",
-                false, content);
+        var section = buildSection(
+                null, "Ready to Build?", "From zero to production Angular app — entirely in Java.", false, content);
         section.addClass("cta-section");
         return section;
     }
 }
-

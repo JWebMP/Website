@@ -38,18 +38,14 @@ import com.jwebmp.website.pages.WebsitePage;
             window.removeEventListener('storage', this._storageListener);
             window.removeEventListener('jwebmp-build-tool-change', this._customListener);
         }""")
-public class BuildAndRunPage extends WebsitePage<BuildAndRunPage> implements INgComponent<BuildAndRunPage>
-{
-    public BuildAndRunPage()
-    {
+public class BuildAndRunPage extends WebsitePage<BuildAndRunPage> implements INgComponent<BuildAndRunPage> {
+    public BuildAndRunPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyText(
-                "Build your project. What happens next depends on your mode.",
-                "m"));
+        content.add(bodyText("Build your project. What happens next depends on your mode.", "m"));
 
         // Maven build command
         var mvnBuild = codeBlockWithTitle("Terminal — Maven", "mvn clean install");
@@ -65,32 +61,25 @@ public class BuildAndRunPage extends WebsitePage<BuildAndRunPage> implements INg
 
         content.add(bodyText(
                 "In Angular mode, the build plugin generates TypeScript, runs npm install and "
-                + "ng build automatically. The output is a static SPA in the build target — deploy it "
-                + "to any web server, CDN, or serve it locally. No JWebMP server required.",
+                        + "ng build automatically. The output is a static SPA in the build target — deploy it "
+                        + "to any web server, CDN, or serve it locally. No JWebMP server required.",
                 "m"));
 
-        content.add(codeBlockWithTitle("Angular mode — serve the static SPA (optional)",
-                """
+        content.add(codeBlockWithTitle("Angular mode — serve the static SPA (optional)", """
                         # The built SPA is in target/webroot/
                         # Serve it however you like — nginx, Apache, CDN, or:
                         npx serve target/webroot/my-app""", "bash"));
 
         content.add(bodyText(
-                "In hosted mode, the Vert.x HTTP server serves the application. Start it "
-                + "and open your browser.",
+                "In hosted mode, the Vert.x HTTP server serves the application. Start it " + "and open your browser.",
                 "m"));
 
-        content.add(codeBlockWithTitle("Hosted mode — start the server",
-                """
+        content.add(codeBlockWithTitle("Hosted mode — start the server", """
                         java -jar target/my-app.jar
-                        
+
                         # Open http://localhost:8080""", "bash"));
 
-        layout.add(buildSection("STEP 6",
-                "Build and Run",
-                "One command to build, one command to run.",
-                true, content));
+        layout.add(buildSection("STEP 6", "Build and Run", "One command to build, one command to run.", true, content));
         getMain().add(layout);
     }
 }
-

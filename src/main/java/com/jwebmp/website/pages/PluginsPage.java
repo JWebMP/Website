@@ -15,15 +15,12 @@ import com.jwebmp.website.catalog.PluginEntry;
 
 @NgComponent("jwebmp-plugins")
 @NgRoutable(path = "plugins")
-public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponent<PluginsPage>
-{
-    public PluginsPage()
-    {
+public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponent<PluginsPage> {
+    public PluginsPage() {
         buildPluginsPage();
     }
 
-    private void buildPluginsPage()
-    {
+    private void buildPluginsPage() {
 
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
@@ -34,10 +31,10 @@ public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponen
         intro.setGap(PageSize.Medium);
         intro.add(richText(
                 "Every JWebMP plugin is a proper JPMS module with an explicit `module-info.java`. "
-                + "Add the Maven dependency, and the component is immediately available as a type-safe "
-                + "Java class. The Angular Maven Plugin generates all the TypeScript, runs `npm install`, "
-                + "and invokes the Angular CLI build — all from a single `mvn install`. "
-                + "No manual toolchain setup. No hand-written Angular modules. Just Java.",
+                        + "Add the Maven dependency, and the component is immediately available as a type-safe "
+                        + "Java class. The Angular Maven Plugin generates all the TypeScript, runs `npm install`, "
+                        + "and invokes the Angular CLI build — all from a single `mvn install`. "
+                        + "No manual toolchain setup. No hand-written Angular modules. Just Java.",
                 "m"));
 
         var tags = new WaCluster<>();
@@ -54,23 +51,23 @@ public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponen
         frameworksCta.add(buildCta("UI Frameworks →", "/frameworks", Variant.Brand, Appearance.Outlined));
         intro.add(frameworksCta);
 
-        layout.add(buildSection("ECOSYSTEM",
+        layout.add(buildSection(
+                "ECOSYSTEM",
                 "Plugin & Component Catalog",
                 "Production-ready modules for every use case.",
-                false, intro));
+                false,
+                intro));
 
         // Category sections with summary plugin cards
         boolean alt = true;
-        for (String category : PluginCatalog.getNonFrameworkCategories())
-        {
+        for (String category : PluginCatalog.getNonFrameworkCategories()) {
             var plugins = PluginCatalog.getNonFrameworkByCategory(category);
 
             var categoryGrid = new WaGrid<>();
             categoryGrid.setGap(PageSize.Medium);
             categoryGrid.setMinColumnSize("20rem");
 
-            for (PluginEntry plugin : plugins)
-            {
+            for (PluginEntry plugin : plugins) {
                 categoryGrid.add(buildSummaryCard(plugin));
             }
 
@@ -83,8 +80,7 @@ public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponen
 
     // ── Summary card — name, short description, badges, CTA ──
 
-    private WaCard<?> buildSummaryCard(PluginEntry plugin)
-    {
+    private WaCard<?> buildSummaryCard(PluginEntry plugin) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
 
@@ -101,24 +97,20 @@ public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponen
         stack.add(desc);
 
         // Upstream badge
-        if (plugin.getUpstreamName() != null && plugin.getUpstreamVersion() != null)
-        {
+        if (plugin.getUpstreamName() != null && plugin.getUpstreamVersion() != null) {
             var upstream = captionText(plugin.getUpstreamName() + " " + plugin.getUpstreamVersion());
             upstream.setWaColorText("quiet");
             stack.add(upstream);
         }
 
         // Tech badges (first 4 max)
-        if (!plugin.getTechBadges().isEmpty())
-        {
+        if (!plugin.getTechBadges().isEmpty()) {
             var badgeCluster = new WaCluster<>();
             badgeCluster.setGap(PageSize.ExtraSmall);
             int count = 0;
-            for (String badge : plugin.getTechBadges())
-            {
+            for (String badge : plugin.getTechBadges()) {
                 if (count >= 4) break;
-                badgeCluster.add(buildTag(badge,
-                        "License Required".equals(badge) ? Variant.Warning : Variant.Neutral));
+                badgeCluster.add(buildTag(badge, "License Required".equals(badge) ? Variant.Warning : Variant.Neutral));
                 count++;
             }
             stack.add(badgeCluster);
@@ -131,31 +123,24 @@ public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponen
         return card;
     }
 
-    private static String toAnchorId(String category)
-    {
-        return category.toLowerCase()
-                       .replaceAll("[^a-z0-9]+", "-")
-                       .replaceAll("^-|-$", "");
+    private static String toAnchorId(String category) {
+        return category.toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
     }
 
-    private String firstSentence(String text)
-    {
+    private String firstSentence(String text) {
         if (text == null || text.isBlank()) return "";
         // Split on " — " first (em-dash separator used in descriptions)
         int dash = text.indexOf(" \u2014 ");
-        if (dash > 0 && dash < 120)
-        {
+        if (dash > 0 && dash < 120) {
             return text.substring(0, dash);
         }
         // Fallback: first sentence ending with period
         int dot = text.indexOf(". ");
-        if (dot > 0 && dot < 160)
-        {
+        if (dot > 0 && dot < 160) {
             return text.substring(0, dot + 1);
         }
         // Truncate at 150 chars
-        if (text.length() > 150)
-        {
+        if (text.length() > 150) {
             return text.substring(0, 147) + "...";
         }
         return text;

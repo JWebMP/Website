@@ -21,8 +21,6 @@ public class SampleRevenueChart extends AgBarChart<SampleRevenueChart> implement
                 Map.of("region", "North America", "revenue", 105500),
                 Map.of("region", "Europe", "revenue", 103000),
                 Map.of("region", "Asia Pacific", "revenue", 110500),
-                Map.of("region", "Latin America", "revenue", 36500)
-        ));
+                Map.of("region", "Latin America", "revenue", 36500)));
     }
 }
-

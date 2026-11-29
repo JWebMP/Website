@@ -7,8 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 @Getter
-public final class PluginEntry
-{
+public final class PluginEntry {
     // ── Identity ──────────────────────────────────────
     private final String id;
     private final String name;
@@ -78,29 +77,32 @@ public final class PluginEntry
     /**
      * A Java component class exposed by a plugin.
      */
-    public record ComponentInfo(String className, String description, String packageName,
-                                List<PropertyInfo> properties, List<ExampleSnippet> examples,
-                                List<ConstructorInfo> constructors, List<MethodInfo> methods,
-                                List<EventInfo> events, List<SlotInfo> slots,
-                                List<String> implementsInterfaces)
-    {
+    public record ComponentInfo(
+            String className,
+            String description,
+            String packageName,
+            List<PropertyInfo> properties,
+            List<ExampleSnippet> examples,
+            List<ConstructorInfo> constructors,
+            List<MethodInfo> methods,
+            List<EventInfo> events,
+            List<SlotInfo> slots,
+            List<String> implementsInterfaces) {
 
         /** Returns an anchor-safe ID like {@code comp-wa-button}. */
-        public String anchorId()
-        {
+        public String anchorId() {
             return "comp-" + className.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase();
         }
 
         /** Whether this component has rich detail beyond just a name and description. */
-        public boolean hasDetail()
-        {
+        public boolean hasDetail() {
             return (properties != null && !properties.isEmpty())
-                   || (examples != null && !examples.isEmpty())
-                   || (constructors != null && !constructors.isEmpty())
-                   || (methods != null && !methods.isEmpty())
-                   || (events != null && !events.isEmpty())
-                   || (slots != null && !slots.isEmpty())
-                   || (implementsInterfaces != null && !implementsInterfaces.isEmpty());
+                    || (examples != null && !examples.isEmpty())
+                    || (constructors != null && !constructors.isEmpty())
+                    || (methods != null && !methods.isEmpty())
+                    || (events != null && !events.isEmpty())
+                    || (slots != null && !slots.isEmpty())
+                    || (implementsInterfaces != null && !implementsInterfaces.isEmpty());
         }
     }
 
@@ -139,8 +141,7 @@ public final class PluginEntry
      */
     public record ConfigEntry(String name, String type, String defaultValue, String description) {}
 
-    private PluginEntry(Builder builder)
-    {
+    private PluginEntry(Builder builder) {
         this.id = builder.id;
         this.name = builder.name;
         this.category = builder.category;
@@ -157,8 +158,10 @@ public final class PluginEntry
         this.sourceUrl = builder.sourceUrl;
         this.features = builder.features == null ? List.of() : Collections.unmodifiableList(builder.features);
         this.techBadges = builder.techBadges == null ? List.of() : Collections.unmodifiableList(builder.techBadges);
-        this.prerequisites = builder.prerequisites == null ? List.of() : Collections.unmodifiableList(builder.prerequisites);
-        this.npmDependencies = builder.npmDependencies == null ? Map.of() : Collections.unmodifiableMap(builder.npmDependencies);
+        this.prerequisites =
+                builder.prerequisites == null ? List.of() : Collections.unmodifiableList(builder.prerequisites);
+        this.npmDependencies =
+                builder.npmDependencies == null ? Map.of() : Collections.unmodifiableMap(builder.npmDependencies);
         this.quickStartCode = builder.quickStartCode;
         this.quickStartLanguage = builder.quickStartLanguage;
         this.mavenSnippet = builder.mavenSnippet;
@@ -170,13 +173,11 @@ public final class PluginEntry
         this.framework = builder.framework;
     }
 
-    public static Builder builder(String id, String name, String category, String groupId, String artifactId)
-    {
+    public static Builder builder(String id, String name, String category, String groupId, String artifactId) {
         return new Builder(id, name, category, groupId, artifactId);
     }
 
-    public static final class Builder
-    {
+    public static final class Builder {
         private final String id;
         private final String name;
         private final String category;
@@ -206,8 +207,7 @@ public final class PluginEntry
         private List<String> spiUses;
         private boolean framework;
 
-        private Builder(String id, String name, String category, String groupId, String artifactId)
-        {
+        private Builder(String id, String name, String category, String groupId, String artifactId) {
             this.id = id;
             this.name = name;
             this.category = category;
@@ -215,31 +215,117 @@ public final class PluginEntry
             this.artifactId = artifactId;
         }
 
-        public Builder description(String val) { description = val; return this; }
-        public Builder version(String val) { version = val; return this; }
-        public Builder upstreamName(String val) { upstreamName = val; return this; }
-        public Builder upstreamVersion(String val) { upstreamVersion = val; return this; }
-        public Builder upstreamUrl(String val) { upstreamUrl = val; return this; }
-        public Builder jpmsModule(String val) { jpmsModule = val; return this; }
-        public Builder readmePath(String val) { readmePath = val; return this; }
-        public Builder docsUrl(String val) { docsUrl = val; return this; }
-        public Builder sourceUrl(String val) { sourceUrl = val; return this; }
-        public Builder features(List<String> val) { features = val; return this; }
-        public Builder techBadges(List<String> val) { techBadges = val; return this; }
-        public Builder prerequisites(List<String> val) { prerequisites = val; return this; }
-        public Builder npmDependencies(Map<String, String> val) { npmDependencies = val; return this; }
-        public Builder quickStartCode(String val) { quickStartCode = val; return this; }
-        public Builder quickStartLanguage(String val) { quickStartLanguage = val; return this; }
-        public Builder mavenSnippet(String val) { mavenSnippet = val; return this; }
-        public Builder gradleSnippet(String val) { gradleSnippet = val; return this; }
-        public Builder requiresLicense(boolean val) { requiresLicense = val; return this; }
-        public Builder licenseNote(String val) { licenseNote = val; return this; }
-        public Builder spiProvides(List<String> val) { spiProvides = val; return this; }
-        public Builder spiUses(List<String> val) { spiUses = val; return this; }
-        public Builder framework(boolean val) { framework = val; return this; }
+        public Builder description(String val) {
+            description = val;
+            return this;
+        }
 
-        public PluginEntry build()
-        {
+        public Builder version(String val) {
+            version = val;
+            return this;
+        }
+
+        public Builder upstreamName(String val) {
+            upstreamName = val;
+            return this;
+        }
+
+        public Builder upstreamVersion(String val) {
+            upstreamVersion = val;
+            return this;
+        }
+
+        public Builder upstreamUrl(String val) {
+            upstreamUrl = val;
+            return this;
+        }
+
+        public Builder jpmsModule(String val) {
+            jpmsModule = val;
+            return this;
+        }
+
+        public Builder readmePath(String val) {
+            readmePath = val;
+            return this;
+        }
+
+        public Builder docsUrl(String val) {
+            docsUrl = val;
+            return this;
+        }
+
+        public Builder sourceUrl(String val) {
+            sourceUrl = val;
+            return this;
+        }
+
+        public Builder features(List<String> val) {
+            features = val;
+            return this;
+        }
+
+        public Builder techBadges(List<String> val) {
+            techBadges = val;
+            return this;
+        }
+
+        public Builder prerequisites(List<String> val) {
+            prerequisites = val;
+            return this;
+        }
+
+        public Builder npmDependencies(Map<String, String> val) {
+            npmDependencies = val;
+            return this;
+        }
+
+        public Builder quickStartCode(String val) {
+            quickStartCode = val;
+            return this;
+        }
+
+        public Builder quickStartLanguage(String val) {
+            quickStartLanguage = val;
+            return this;
+        }
+
+        public Builder mavenSnippet(String val) {
+            mavenSnippet = val;
+            return this;
+        }
+
+        public Builder gradleSnippet(String val) {
+            gradleSnippet = val;
+            return this;
+        }
+
+        public Builder requiresLicense(boolean val) {
+            requiresLicense = val;
+            return this;
+        }
+
+        public Builder licenseNote(String val) {
+            licenseNote = val;
+            return this;
+        }
+
+        public Builder spiProvides(List<String> val) {
+            spiProvides = val;
+            return this;
+        }
+
+        public Builder spiUses(List<String> val) {
+            spiUses = val;
+            return this;
+        }
+
+        public Builder framework(boolean val) {
+            framework = val;
+            return this;
+        }
+
+        public PluginEntry build() {
             return new PluginEntry(this);
         }
     }

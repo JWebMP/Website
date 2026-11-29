@@ -13,10 +13,9 @@ import com.jwebmp.webawesome.components.text.WaText;
  */
 @NgComponent("jwebmp-architecture-aside")
 @NgRoutable(path = "architecture", outlet = "aside")
-public class ArchitectureAsidePage extends DivSimple<ArchitectureAsidePage> implements INgComponent<ArchitectureAsidePage>
-{
-    public ArchitectureAsidePage()
-    {
+public class ArchitectureAsidePage extends DivSimple<ArchitectureAsidePage>
+        implements INgComponent<ArchitectureAsidePage> {
+    public ArchitectureAsidePage() {
         setTag("aside");
         addClass("page-aside");
         addStyle("position:sticky");
@@ -51,20 +50,17 @@ public class ArchitectureAsidePage extends DivSimple<ArchitectureAsidePage> impl
         add(list);
     }
 
-    private DivSimple<?> asideLink(String anchorId, String label)
-    {
+    private DivSimple<?> asideLink(String anchorId, String label) {
         var li = new DivSimple<>();
         li.setTag("li");
 
         var link = new Link<>();
         link.setTag("a");
         link.addAttribute("href", "javascript:void(0)");
-        link.addAttribute("onclick",
-                "document.getElementById('" + anchorId + "').scrollIntoView({behavior:'smooth'})");
+        link.addAttribute("onclick", "document.getElementById('" + anchorId + "').scrollIntoView({behavior:'smooth'})");
         link.setText(label);
         li.add(link);
 
         return li;
     }
 }
-

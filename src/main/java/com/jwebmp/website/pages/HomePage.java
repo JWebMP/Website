@@ -17,10 +17,8 @@ import com.jwebmp.webawesome.components.button.Appearance;
  */
 @NgComponent("jwebmp-home")
 @NgRoutable(path = "home", isDefault = true)
-public class HomePage extends WebsitePage<HomePage> implements INgComponent<HomePage>
-{
-    public HomePage()
-    {
+public class HomePage extends WebsitePage<HomePage> implements INgComponent<HomePage> {
+    public HomePage() {
         removeClass("website-content");
 
         var layout = new WaStack<>();
@@ -36,8 +34,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
     // ────────────────────────────────────────────────────────
 
-    private WaStack<?> buildHero()
-    {
+    private WaStack<?> buildHero() {
         var hero = new WaStack<>();
         hero.setGap(PageSize.Large);
         hero.setID("hero");
@@ -56,8 +53,8 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         // Subtitle
         var subtitle = bodyText(
                 "Build complete web applications in pure Java. JWebMP generates Angular 21 SPAs "
-                + "from annotated Java classes — or hosts on Vert.x 5 with Guiced services. "
-                + "One language. Two modes. Zero TypeScript.",
+                        + "from annotated Java classes — or hosts on Vert.x 5 with Guiced services. "
+                        + "One language. Two modes. Zero TypeScript.",
                 "l");
         subtitle.setWaColorText("quiet");
         subtitle.addClass("hero-subtitle");
@@ -86,87 +83,99 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         return hero;
     }
 
-    private WaStack<?> buildHighlights()
-    {
+    private WaStack<?> buildHighlights() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         var grid = grid(3);
 
-        grid.add(featureCard("Annotation-Driven",
+        grid.add(featureCard(
+                "Annotation-Driven",
                 "Annotate your Java classes and the "
-                + "build generates a complete Angular 21 project. No hand-written TypeScript.",
+                        + "build generates a complete Angular 21 project. No hand-written TypeScript.",
                 null));
 
-        grid.add(featureCard("Compile-Time Safe",
+        grid.add(featureCard(
+                "Compile-Time Safe",
                 "Every HTML element, CSS property, and event handler is a Java type. "
-                + "Errors are caught by the compiler, not discovered in the browser.",
+                        + "Errors are caught by the compiler, not discovered in the browser.",
                 null));
 
-        grid.add(featureCard("Dual Mode",
+        grid.add(featureCard(
+                "Dual Mode",
                 "Add the Angular plugin for a generated SPA, or run without it for "
-                + "hosted mode on Vert.x 5 with Guiced services. Same component code either way.",
+                        + "hosted mode on Vert.x 5 with Guiced services. Same component code either way.",
                 null));
 
-        grid.add(featureCard("Reactive & Non-Blocking",
+        grid.add(featureCard(
+                "Reactive & Non-Blocking",
                 "Built on Vert.x 5 event-loop server and Guiced dependency injection. "
-                + "JPMS modular, JLink-ready, production-grade.",
+                        + "JPMS modular, JLink-ready, production-grade.",
                 null));
 
-        grid.add(featureCard("Real-Time Ready",
+        grid.add(featureCard(
+                "Real-Time Ready",
                 "REST, AJAX events, Vert.x event bus, and RabbitMQ — start with request/response, "
-                + "layer in push updates when you need them.",
+                        + "layer in push updates when you need them.",
                 null));
 
-        grid.add(featureCard("IDE-Friendly",
+        grid.add(featureCard(
+                "IDE-Friendly",
                 "Concrete Java classes with full autocomplete, refactoring, find-usages, "
-                + "and go-to-definition in IntelliJ, Eclipse, or VS Code.",
+                        + "and go-to-definition in IntelliJ, Eclipse, or VS Code.",
                 null));
 
         content.add(grid);
 
-        var section = buildSection("WHY JWEBMP",
+        var section = buildSection(
+                "WHY JWEBMP",
                 "Everything You Need, Nothing You Don't",
                 "A complete web framework that respects Java developers.",
-                true, content);
+                true,
+                content);
         section.setID("why-jwebmp");
         return section;
     }
 
-    private WaStack<?> buildComponentEcosystem()
-    {
+    private WaStack<?> buildComponentEcosystem() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(bodyText(
                 "Every plugin is a JPMS module. Add the Maven dependency, and the component is available as a "
-                + "type-safe Java class. Some plugins work in both modes; others — like AG Grid and AG Charts "
-                + "— require the Angular plugin.",
+                        + "type-safe Java class. Some plugins work in both modes; others — like AG Grid and AG Charts "
+                        + "— require the Angular plugin.",
                 "m"));
 
         var grid = grid(3);
 
-        grid.add(featureCard("AG Grid & AG Charts",
+        grid.add(featureCard(
+                "AG Grid & AG Charts",
                 "Enterprise data grids and 38+ chart types — configured in Java, rendered in Angular.",
                 "com.jwebmp.plugins:aggrid / agcharts"));
 
-        grid.add(featureCard("WebAwesome",
+        grid.add(featureCard(
+                "WebAwesome",
                 "Modern, accessible UI component library with dark mode, responsive layout, and 18+ components.",
                 "com.jwebmp.plugins:web-awesome"));
 
-        grid.add(featureCard("FullCalendar",
+        grid.add(featureCard(
+                "FullCalendar",
                 "Drag-and-drop scheduling, resource timelines, and multiple calendar views.",
                 "com.jwebmp.plugins:fullcalendar"));
 
-        grid.add(featureCard("RabbitMQ Comms",
+        grid.add(featureCard(
+                "RabbitMQ Comms",
                 "Bidirectional messaging with broker-backed durability. STOMP/WebSocket bridge for Angular.",
                 "com.jwebmp:jwebmp-rabbitmq"));
 
-        grid.add(featureCard("Font Awesome",
+        grid.add(featureCard(
+                "Font Awesome",
                 "6,000+ icons (Free) or 10,000+ (Pro) rendered as SVG with type-safe Java enums.",
                 "com.jwebmp.plugins:fontawesome"));
 
-        grid.add(featureCard("Chart.js",
+        grid.add(featureCard(
+                "Chart.js",
                 "Lightweight charts — bar, line, pie, doughnut, radar — for dashboards and reports.",
                 "com.jwebmp.plugins:chartjs"));
 
@@ -177,12 +186,13 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         ctas.add(buildCta("Full Plugin Catalog", "/plugins", Variant.Brand, null));
         content.add(ctas);
 
-        var section = buildSection("20+ PLUGINS",
+        var section = buildSection(
+                "20+ PLUGINS",
                 "Production-Ready Component Library",
                 "Grids, charts, calendars, icons, messaging — all type-safe, all Java, all JPMS.",
-                true, content);
+                true,
+                content);
         section.setID("component-ecosystem");
         return section;
     }
-
 }

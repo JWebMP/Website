@@ -16,10 +16,8 @@ import com.jwebmp.website.pages.WebsitePage;
 
 @NgComponent("jwebmp-frameworks")
 @NgRoutable(path = "frameworks")
-public class FrameworksPage extends WebsitePage<FrameworksPage> implements INgComponent<FrameworksPage>
-{
-    public FrameworksPage()
-    {
+public class FrameworksPage extends WebsitePage<FrameworksPage> implements INgComponent<FrameworksPage> {
+    public FrameworksPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -29,8 +27,8 @@ public class FrameworksPage extends WebsitePage<FrameworksPage> implements INgCo
         intro.setGap(PageSize.Medium);
         intro.add(richText(
                 "JWebMP wraps complete UI frameworks as type-safe Java components with CRTP fluent APIs. "
-                + "Each framework's full component set is available — buttons, cards, modals, forms, navigation, "
-                + "and layout primitives — all configured in Java, rendered via Angular.",
+                        + "Each framework's full component set is available — buttons, cards, modals, forms, navigation, "
+                        + "and layout primitives — all configured in Java, rendered via Angular.",
                 "m"));
 
         var tags = new WaCluster<>();
@@ -40,18 +38,19 @@ public class FrameworksPage extends WebsitePage<FrameworksPage> implements INgCo
         tags.add(buildTag("Zero Config", Variant.Neutral));
         intro.add(tags);
 
-        layout.add(buildSection("UI FRAMEWORKS",
+        layout.add(buildSection(
+                "UI FRAMEWORKS",
                 "Supported UI Frameworks",
                 "Production-ready component libraries — pick the one that fits your project.",
-                false, intro));
+                false,
+                intro));
 
         // Framework cards
         var grid = new WaGrid<>();
         grid.setGap(PageSize.Large);
         grid.setMinColumnSize("20rem");
 
-        for (PluginEntry fw : PluginCatalog.getFrameworks())
-        {
+        for (PluginEntry fw : PluginCatalog.getFrameworks()) {
             var card = buildFrameworkCard(fw);
             card.setID(toAnchorId(fw.getName()));
             grid.add(card);
@@ -59,15 +58,11 @@ public class FrameworksPage extends WebsitePage<FrameworksPage> implements INgCo
         layout.add(grid);
     }
 
-    private static String toAnchorId(String name)
-    {
-        return name.toLowerCase()
-                   .replaceAll("[^a-z0-9]+", "-")
-                   .replaceAll("^-|-$", "");
+    private static String toAnchorId(String name) {
+        return name.toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
     }
 
-    private WaCard<?> buildFrameworkCard(PluginEntry fw)
-    {
+    private WaCard<?> buildFrameworkCard(PluginEntry fw) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
 
@@ -78,31 +73,26 @@ public class FrameworksPage extends WebsitePage<FrameworksPage> implements INgCo
 
         String shortDesc = fw.getDescription();
         int dash = shortDesc.indexOf(" \u2014 ");
-        if (dash > 0 && dash < 120)
-        {
+        if (dash > 0 && dash < 120) {
             shortDesc = shortDesc.substring(0, dash);
         }
         var desc = bodyText(shortDesc, "m");
         desc.setWaColorText("quiet");
         stack.add(desc);
 
-        if (fw.getUpstreamName() != null && fw.getUpstreamVersion() != null)
-        {
+        if (fw.getUpstreamName() != null && fw.getUpstreamVersion() != null) {
             var upstream = captionText(fw.getUpstreamName() + " " + fw.getUpstreamVersion());
             upstream.setWaColorText("quiet");
             stack.add(upstream);
         }
 
-        if (!fw.getTechBadges().isEmpty())
-        {
+        if (!fw.getTechBadges().isEmpty()) {
             var badges = new WaCluster<>();
             badges.setGap(PageSize.ExtraSmall);
             int count = 0;
-            for (String badge : fw.getTechBadges())
-            {
+            for (String badge : fw.getTechBadges()) {
                 if (count >= 5) break;
-                badges.add(buildTag(badge,
-                        "License Required".equals(badge) ? Variant.Warning : Variant.Neutral));
+                badges.add(buildTag(badge, "License Required".equals(badge) ? Variant.Warning : Variant.Neutral));
                 count++;
             }
             stack.add(badges);
@@ -114,4 +104,3 @@ public class FrameworksPage extends WebsitePage<FrameworksPage> implements INgCo
         return card;
     }
 }
-

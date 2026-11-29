@@ -21,8 +21,7 @@ public class StackDiagramPage extends WebsitePage<StackDiagramPage> implements I
                         + "below is framework infrastructure.",
                 "m"));
 
-        content.add(mermaidDiagramWithTitle("The JWebMP Stack",
-                """
+        content.add(mermaidDiagramWithTitle("The JWebMP Stack", """
                         graph TD
                           subgraph APP["YOUR APPLICATION"]
                             direction LR
@@ -51,10 +50,12 @@ public class StackDiagramPage extends WebsitePage<StackDiagramPage> implements I
                           style FOUNDATION fill:#3b1a1a,stroke:#f87171,stroke-width:2px,color:#e2e8f0
                         """));
 
-        layout.add(buildSection("STACK",
+        layout.add(buildSection(
+                "STACK",
                 "Four-Layer Architecture",
                 "Your app → Plugins → JWebMP Core → Guiced Foundation.",
-                true, content));
+                true,
+                content));
         getMain().add(layout);
     }
 }
