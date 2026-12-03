@@ -1,5 +1,6 @@
 package com.jwebmp.website.pages;
 
+import com.jwebmp.core.base.angular.modules.services.angular.AngularRoutingModule;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.plugins.markdown.Markdown;
@@ -121,7 +122,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         if (appearance != null) {
             button.setAppearance(appearance);
         }
-        button.addAttribute("[routerLink]", "['" + route + "']");
+        AngularRoutingModule.applyRoute(button, route, "");
         return button;
     }
 
