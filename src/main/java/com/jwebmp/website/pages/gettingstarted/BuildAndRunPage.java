@@ -80,6 +80,30 @@ public class BuildAndRunPage extends WebsitePage<BuildAndRunPage> implements INg
                         # Open http://localhost:8080""", "bash"));
 
         layout.add(buildSection("STEP 6", "Build and Run", "One command to build, one command to run.", true, content));
+        var nativeExamples = new WaStack<>();
+        nativeExamples.setGap(PageSize.Medium);
+        nativeExamples.add(richText(
+                "The [JWebMP Examples checkout](https://github.com/JWebMP/Examples/tree/80de4a6a59e8b1129ac32f4aa55328fafbe13a41) "
+                        + "uses JWebMP 2.0.3-SNAPSHOT with Guiced 2.7.0-SNAPSHOT. On Linux x86-64 the same Chromium checks run against a JVM server and a GraalVM native executable. "
+                        + "The core example also checks its jlink launcher by loading the page and receiving a correlated WebSocket reply.", "m"));
+        nativeExamples.add(bodyText(
+                "Use GraalVM CE JDK 25.0.5.1, Node 24.22.1 and the Maven 4 wrapper. Run these commands from the Examples checkout. "
+                        + "The reactor check uses Docker for a disposable RabbitMQ broker. The community gallery serves its browser assets on loopback.", "m"));
+        nativeExamples.add(codeBlockWithTitle("Verify the reactor and community gallery", """
+                tools/verify-reactor.sh /tmp/jwebmp-reactor reactor
+                tools/verify-reactor.sh /tmp/jwebmp-community community""", "bash"));
+        nativeExamples.add(headingText("h3", "m", "Licensed grid, chart and calendar"));
+        nativeExamples.add(bodyText(
+                "The Java wrappers generate the order model at build time. The packaged server supplies the model and vendor scripts locally. "
+                        + "In Chromium, expand the South group to find Field notebook and Pencil, export the heatmap as a PNG, and select the delivery on the Dispatch bay timeline.", "m"));
+        nativeExamples.add(codeBlockWithTitle("Verify the licensed examples with your runtime keys", """
+                LICENSED_EXAMPLE_ENV=/path/to/private/entitled.env tools/verify-reactor.sh /tmp/jwebmp-licensed licensed-data""", "bash"));
+        nativeExamples.add(richText(
+                "Use the [licensed fixture guide](https://github.com/JWebMP/Examples/blob/80de4a6a59e8b1129ac32f4aa55328fafbe13a41/docs/licensed-browser.md) "
+                        + "for the required environment variables and the separate Font Awesome Pro and Web Awesome Pro kit checks. "
+                        + "The [acceptance results](https://github.com/JWebMP/Examples/issues/9#issuecomment-7394509401) list the artifact hashes and browser observations.", "m"));
+        layout.add(buildSection("NATIVE IMAGE", "Run the native examples",
+                "Build a native server and exercise it from a browser.", false, nativeExamples));
         getMain().add(layout);
     }
 }

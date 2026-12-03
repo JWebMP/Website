@@ -49,6 +49,7 @@ public class PluginsPage extends WebsitePage<PluginsPage> implements INgComponen
         var frameworksCta = new WaCluster<>();
         frameworksCta.setGap(PageSize.Small);
         frameworksCta.add(buildCta("UI Frameworks →", "/frameworks", Variant.Brand, Appearance.Outlined));
+        frameworksCta.add(buildCta("Run the native examples", "/getting-started/build-and-run", Variant.Neutral, Appearance.Outlined));
         intro.add(frameworksCta);
 
         layout.add(buildSection(
