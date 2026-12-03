@@ -24,6 +24,7 @@ public class CapabilitiesPage extends WebsitePage<CapabilitiesPage> implements I
                         + "the frontend (Angular 21 SPA) from a single Java codebase. Explore each capability "
                         + "in detail via the menu tree.",
                 "m"));
+        content.add(richText("[WebAssembly examples](/capabilities/webassembly) cover a Bootstrap badge and collapse panel rendered from Java and a generated Angular component that calls Wasm.", "m"));
         layout.add(buildSection(
                 "OVERVIEW",
                 "What JWebMP Can Do",

@@ -3,7 +3,6 @@ package com.jwebmp.website.pages.capabilities;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
-import com.jwebmp.core.base.html.Link;
 import com.jwebmp.webawesome.components.PageSize;
 import com.jwebmp.webawesome.components.WaStack;
 import com.jwebmp.website.pages.WebsitePage;
@@ -39,11 +38,8 @@ public class AngularGenerationPage extends WebsitePage<AngularGenerationPage>
                 "JWebMP renders TypeScript imports, fields and methods from Java annotations. The build host compiles the standalone component with Angular 22.2.6, CLI 22.2.7 and TypeScript 6.0.3. Two button clicks double the displayed value through a browser-loaded Wasm export.",
                 "Verified in Chrome for Testing 159.0.8154.6 and Firefox 159.0 on Linux."));
         content.add(grid);
-        var fixtureLink = new Link<>();
-        fixtureLink.setTag("a");
-        fixtureLink.addAttribute("href", "https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md");
-        fixtureLink.setText("Run the JWebMP browser fixture");
-        content.add(fixtureLink);
+        content.add(richText("[Run the Angular WebAssembly example](/examples/webassembly/angular.html) and click **Double** twice to display 1, 2 and 4. "
+                + "The [WebAssembly guide](/capabilities/webassembly) links to the Java generator, pinned fixture and hosted checks.", "m"));
         layout.add(buildSection(
                 "ANGULAR",
                 "Java-to-Angular Code Generation",

@@ -33,6 +33,7 @@ public class RenderingPage extends WebsitePage<RenderingPage> implements INgComp
                 "11-layer CRTP chain from ComponentBase to Component — each layer adds capabilities: hierarchy, HTML, attributes, options, styles, themes, data-binding, dependencies, features, events. Zero runtime overhead.",
                 null));
         content.add(grid);
+        content.add(richText("The [WebAssembly renderer example](/capabilities/webassembly) compares JWebMP fragments across the JVM, Wasmtime and two browsers.", "m"));
         layout.add(buildSection(
                 "RENDERING",
                 "Type-Safe HTML, CSS, and JavaScript",

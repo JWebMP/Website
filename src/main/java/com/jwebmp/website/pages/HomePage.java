@@ -127,6 +127,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         content.add(grid);
 
+        content.add(richText("Try the [WebAssembly examples](/capabilities/webassembly) to see a Java renderer produce Bootstrap markup and a generated Angular button call Wasm.", "m"));
         var section = buildSection(
                 "WHY JWEBMP",
                 "Everything You Need, Nothing You Don't",

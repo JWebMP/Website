@@ -49,6 +49,7 @@ public class CapabilitiesAsidePage extends DivSimple<CapabilitiesAsidePage>
         list.add(asideLink("capabilities", "Overview"));
         list.add(asideLink("capabilities/angular-generation", "Angular Generation"));
         list.add(asideLink("capabilities/rendering", "Rendering"));
+        list.add(asideLink("capabilities/webassembly", "WebAssembly"));
         list.add(asideLink("capabilities/event-system", "Event System"));
         list.add(asideLink("capabilities/plugin-model", "Plugin Model"));
         list.add(asideLink("capabilities/real-time-messaging", "Real-Time Messaging"));

@@ -1434,6 +1434,8 @@ public class BootstrapFrameworkPage extends FrameworkDetailPage<BootstrapFramewo
 
     public BootstrapFrameworkPage() {
         super(PluginCatalog.getById("bootstrap").orElseThrow());
+        getMain().add(richText("[Try the Bootstrap WebAssembly example](/examples/webassembly/bootstrap.html) to see the adapted badge and toggle its detail panel. "
+                + "See the [verified renderer and browser versions](/capabilities/webassembly).", "m"));
     }
 
     @Override

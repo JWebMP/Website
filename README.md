@@ -8,6 +8,12 @@ This repository powers the **public JWebMP website**, presenting the JWebMP fram
 
 The website imports `guiced.net:bom:2.7.0-SNAPSHOT`. Build with the Guiced and JWebMP snapshots installed locally or with snapshot access to both GitHub Packages repositories.
 
+## Browser WebAssembly examples
+
+The [WebAssembly guide](https://jwebmp.com/capabilities/webassembly) links to runnable Bootstrap and Angular examples. Their Wasm binary, TeaVM loader and Angular bundle are copied unchanged from the [hosted browser run](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222369029), artifact `15781219524` (SHA-256 `3cef9ec30ddbade8abbf8588aff4c13dd8efffa9e807683829bd4e2ad6877649`). The generated Angular bundle loads `/fixture.wasm` from the site root. Both examples load their own assets and can be opened directly.
+
+The Bootstrap page uses the CSS and bundled JavaScript from `bootstrap@5.3.8`. Its Java renderer supplies the markup. The Angular page hosts the generated `guiced-fixture` component with its original Wasm-backed click handler. [Tested sources and reproduction steps](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/README.md).
+
 ## ✨ Site Vision
 - Surface every JWebMP plugin alongside its capabilities so users can discover, inspect, and compose them into applications.
 - Provide a **Plugin Catalog** that lists every available JWebMP plugin with descriptions and Maven coordinates.

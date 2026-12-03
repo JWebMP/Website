@@ -10,5 +10,7 @@ import com.jwebmp.website.pages.frameworks.BootstrapFrameworkPage;
 public class BSBadgePage extends FrameworkComponentPage<BSBadgePage> {
     public BSBadgePage() {
         super("bootstrap", "Bootstrap", BootstrapFrameworkPage.COMPONENTS.get(2));
+        getMain().add(richText("[Try the Bootstrap WebAssembly example](/examples/webassembly/bootstrap.html) to see the adapted badge and toggle its detail panel. "
+                + "See the [verified renderer and browser versions](/capabilities/webassembly).", "m"));
     }
 }
