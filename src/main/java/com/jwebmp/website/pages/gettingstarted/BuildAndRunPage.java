@@ -100,8 +100,8 @@ public class BuildAndRunPage extends WebsitePage<BuildAndRunPage> implements INg
                 LICENSED_EXAMPLE_ENV=/path/to/private/entitled.env tools/verify-reactor.sh /tmp/jwebmp-licensed licensed-data""", "bash"));
         nativeExamples.add(richText(
                 "Use the [licensed fixture guide](https://github.com/JWebMP/Examples/blob/80de4a6a59e8b1129ac32f4aa55328fafbe13a41/docs/licensed-browser.md) "
-                        + "for the required environment variables and the separate Font Awesome Pro and Web Awesome Pro kit checks. "
-                        + "The [acceptance results](https://github.com/JWebMP/Examples/issues/9#issuecomment-7394509401) list the artifact hashes and browser observations.", "m"));
+                        + "for the required environment variables and the Font Awesome Pro and Web Awesome Pro kit checks. "
+                        + "The [cross-product verification report](https://github.com/GuicedEE/DevelopmentSuite/blob/master/docs/native-image/verification/cross-product.json) lists the pinned Examples revision, artifact hashes, browser assertions and cleanup for the verified JVM, native and core jlink launches.", "m"));
         layout.add(buildSection("NATIVE IMAGE", "Run the native examples",
                 "Build a native server and exercise it from a browser.", false, nativeExamples));
         getMain().add(layout);
