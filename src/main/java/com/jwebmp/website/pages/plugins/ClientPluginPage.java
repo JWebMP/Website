@@ -14,7 +14,7 @@ public class ClientPluginPage extends PluginDetailPage<ClientPluginPage> {
             new PluginEntry.ComponentInfo(
                     "AjaxCall",
                     "Request DTO carrying event data, component ID, and parameters from browser to server",
-                    "com.jwebmp.client",
+                    "com.jwebmp.core.base.ajax",
                     List.of(
                             new PluginEntry.PropertyInfo(
                                     "componentId",
@@ -22,19 +22,28 @@ public class ClientPluginPage extends PluginDetailPage<ClientPluginPage> {
                                     "null",
                                     "The ID of the component that triggered the event"),
                             new PluginEntry.PropertyInfo(
-                                    "eventType", "String", "null", "The type of event (click, change, keyup, etc.)"),
+                                    "eventType", "IEventTypes&lt;?&gt;", "null", "The type of event (click, change, keyup, etc.)"),
                             new PluginEntry.PropertyInfo(
                                     "parameters",
                                     "Map&lt;String, String&gt;",
                                     "empty",
                                     "Key-value parameters sent with the call"),
-                            new PluginEntry.PropertyInfo("datetime", "Date", "null", "Timestamp of the event"),
                             new PluginEntry.PropertyInfo(
-                                    "value", "String", "null", "The input value at the time of the event")),
+                                    "attributes", "Map&lt;String, Object&gt;", "empty", "Attributes supplied by the browser"),
+                            new PluginEntry.PropertyInfo(
+                                    "route", "String", "null", "Route supplied by the browser")),
                     List.of(new PluginEntry.ExampleSnippet(
                             "Access AjaxCall Data",
-                            "Read event data in an event handler",
-                            "button.addEvent(new OnClickAdapter(button) {\n    @Override\n    public void onClick(AjaxCall&lt;?&gt; call, AjaxResponse&lt;?&gt; response) {\n        String id = call.getComponentId();\n        String value = call.getValue();\n    }\n});",
+                            "Read the reported route, element ID and quantity from a copy of the incoming event.",
+                            """
+                            import com.jwebmp.core.base.ajax.AjaxCall;
+
+                            // In your event handler, where incoming is an AjaxCall<?>:
+                            AjaxCall<?> call = new AjaxCall<>().fromCall(incoming);
+                            String route = call.getRoute();
+                            String elementId = call.getAttribute("id");
+                            String quantity = call.getParameters().get("quantity");
+                            """,
                             "java")),
                     List.of(new PluginEntry.ConstructorInfo("AjaxCall()", "Creates an empty AjaxCall DTO")),
                     List.of(
@@ -44,53 +53,59 @@ public class ClientPluginPage extends PluginDetailPage<ClientPluginPage> {
                                     "getComponentId()",
                                     "Returns the triggering component ID"),
                             new PluginEntry.MethodInfo(
-                                    "getEventType", "String", "getEventType()", "Returns the event type"),
+                                    "getEventType", "IEventTypes&lt;?&gt;", "getEventType()", "Returns the event type"),
                             new PluginEntry.MethodInfo(
                                     "getParameters", "Map", "getParameters()", "Returns the call parameters"),
-                            new PluginEntry.MethodInfo("getValue", "String", "getValue()", "Returns the input value")),
+                            new PluginEntry.MethodInfo(
+                                    "getAttribute", "String", "getAttribute(String name)", "Returns the submitted attribute as a string, or null"),
+                            new PluginEntry.MethodInfo("getRoute", "String", "getRoute()", "Returns the submitted route, or null")),
                     List.of(),
                     List.of(),
                     List.of("IJsonRepresentation")),
             new PluginEntry.ComponentInfo(
                     "AjaxResponse",
-                    "Response DTO carrying DOM updates, reactions, and component additions from server to browser",
-                    "com.jwebmp.client",
+                    "Response DTO carrying listener data, browser storage changes, and reactions",
+                    "com.jwebmp.core.base.ajax",
                     List.of(
                             new PluginEntry.PropertyInfo(
-                                    "components",
-                                    "List&lt;IComponentHierarchyBase&gt;",
+                                    "dataReturns",
+                                    "Map&lt;String, Object&gt;",
                                     "empty",
-                                    "Components to add/update in the DOM"),
+                                    "Response data keyed by listener name"),
                             new PluginEntry.PropertyInfo(
                                     "reactions",
-                                    "List&lt;AjaxResponseReaction&gt;",
+                                    "Set&lt;AjaxResponseReaction&lt;?&gt;&gt;",
                                     "empty",
                                     "Client-side reactions (redirect, alert, etc.)"),
                             new PluginEntry.PropertyInfo(
-                                    "events", "List&lt;Event&gt;", "empty", "Events to register on the client"),
-                            new PluginEntry.PropertyInfo(
-                                    "features", "List&lt;Feature&gt;", "empty", "JavaScript features to execute")),
+                                    "sessionStorage", "Map&lt;String, String&gt;", "empty", "Browser session storage entries")),
                     List.of(new PluginEntry.ExampleSnippet(
                             "Build AjaxResponse",
-                            "Add components and reactions to a response",
-                            "@Override\npublic void onClick(AjaxCall&lt;?&gt; call, AjaxResponse&lt;?&gt; response) {\n    response.addComponent(new Paragraph&lt;&gt;().setText(\"Updated!\"));\n    response.addReaction(new AjaxResponseReaction(\"alert\", \"Done!\"));\n}",
+                            "Add a value for the quantity listener and record a session storage entry.",
+                            """
+                            import com.jwebmp.core.base.ajax.AjaxResponse;
+
+                            // In your event handler, where response is an AjaxResponse<?>:
+                            response.addDataResponse("quantity", "2");
+                            response.getSessionStorage().put("lastQuantity", "2");
+                            """,
                             "java")),
                     List.of(new PluginEntry.ConstructorInfo("AjaxResponse()", "Creates an empty AjaxResponse DTO")),
                     List.of(
                             new PluginEntry.MethodInfo(
-                                    "addComponent",
+                                    "addDataResponse",
                                     "AjaxResponse",
-                                    "addComponent(IComponentHierarchyBase component)",
-                                    "Adds a component to the response"),
+                                    "addDataResponse(String listener, String result)",
+                                    "Associates a value with a named listener"),
                             new PluginEntry.MethodInfo(
                                     "addReaction",
                                     "AjaxResponse",
-                                    "addReaction(AjaxResponseReaction reaction)",
+                                    "addReaction(AjaxResponseReaction&lt;?&gt; reaction)",
                                     "Adds a client-side reaction"),
                             new PluginEntry.MethodInfo(
-                                    "getComponents", "List", "getComponents()", "Returns the response components"),
+                                    "getDataReturns", "Map", "getDataReturns()", "Returns response data by listener name"),
                             new PluginEntry.MethodInfo(
-                                    "getReactions", "List", "getReactions()", "Returns the response reactions")),
+                                    "getReactions", "Set", "getReactions()", "Returns the response reactions")),
                     List.of(),
                     List.of(),
                     List.of("IJsonRepresentation")),

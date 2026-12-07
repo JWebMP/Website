@@ -142,45 +142,42 @@ public final class PluginCatalog {
     // ── Rendering & UI ────────────────────────────────
 
     private static PluginEntry buildCore() {
-        return PluginEntry.builder("core", "JWebMP Core", CAT_RENDERING, "com.jwebmp.core", "core")
+        return PluginEntry.builder("core", "JWebMP Core", CAT_RENDERING, "com.jwebmp", "jwebmp-core")
                 .description(
-                        "Strongly-typed HTML/CSS/JS component model — the entire HTML5 element set as Java classes with CRTP fluent APIs, "
-                                + "50+ server-driven event adapters, typed CSS builder, dual-mode rendering (HTML and JSON), and SPI-driven extensibility. "
-                                + "Every component serves dual purposes: toString(true) renders as full HTML with all CSS/JS, toString() renders as JSON for AJAX/API payloads.")
+                        "Typed Java components for server-rendered HTML, CSS and JavaScript, with page and event lifecycles and Guice and ServiceLoader integration.")
                 .upstreamName("JWebMP")
-                .upstreamVersion("2.0.0-SNAPSHOT")
+                .upstreamVersion("2.0.3-SNAPSHOT")
                 .upstreamUrl("https://jwebmp.com/")
                 .jpmsModule("com.jwebmp.core")
                 .readmePath("core/README.md")
                 .sourceUrl("https://github.com/JWebMP/Core")
                 .techBadges(List.of("Java 25+", "Guice 7", "Vert.x 5", "Maven 4", "JPMS Modular"))
-                .prerequisites(List.of("Java 25 LTS", "Maven 3.9+"))
+                .prerequisites(List.of("Java 25 LTS", "Maven 4"))
                 .features(List.of(
-                        "Complete HTML5 element library — every element (Div, Span, Table, Form, Input, Select, Canvas, Video, Article, Section, ...) as typed Java class with CRTP fluent API",
-                        "Dual rendering modes — toString(true) for full HTML with CSS/JS, toString() for JSON serialization",
+                        "Typed HTML elements including Div, Span, Table, Form, and Input, with fluent component APIs",
+                        "Render markup with toString(true) or serialize a component with toJson()",
                         "Typed input elements — InputTextType, InputEmailType, InputNumberType, InputDateType, InputFileType, InputCheckBoxType, InputRadioType, and 15 more",
                         "Typed CSS builder — annotation-driven CSS via @CSS across 14 sub-packages: backgrounds, borders, colours, fonts, margins, padding, displays, lists, tables, text, outline, measurement, height/width, image",
-                        "50+ server-driven event adapters — OnClickAdapter, OnChangeAdapter, OnSubmitAdapter, OnDragAdapter, OnKeyDownAdapter, OnMouseEnterAdapter, and more",
+                        "Server-driven event handling through adapters such as ClickAdapter",
                         "Page configurators — IPageConfigurator SPI for injecting CSS links, JS references, dynamic scripts before rendering",
-                        "AJAX pipeline — AjaxCall/AjaxResponse carry event payloads and DOM update instructions between browser and server",
+                        "AJAX event handling with AjaxCall request data and AjaxResponse listener data",
                         "Feature system — Feature wraps JavaScript libraries with typed options, CSS/JS references, and automatic dependency ordering",
                         "Content Security Policy builder for CSP headers",
                         "11-layer deep CRTP component hierarchy: ComponentBase through ComponentEventBase",
                         "SPI-driven extension via ServiceLoader"))
                 .mavenSnippet("""
                                           <dependency>
-                                            <groupId>com.jwebmp.core</groupId>
-                                            <artifactId>core</artifactId>
+                                            <groupId>com.jwebmp</groupId>
+                                            <artifactId>jwebmp-core</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.core:jwebmp-core:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp:jwebmp-core:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
-                                          Page<?> page = new Page<>();
-                                          Div<?, ?, ?> container = new Div<>();
-                                          container.add(new Paragraph<>().setText("Welcome to JWebMP"));
+                                          Page<?> page = new Page<>("Welcome");
+                                          DivSimple<?> container = new DivSimple<>();
+                                          container.add(new Paragraph<>("Welcome to JWebMP"));
                                           page.getBody().add(container);
 
-                                          String html = page.toString(true);  // full HTML + queued CSS/JS
-                                          String json = page.toString();      // JSON representation""")
+                                          String html = page.toString(true);""")
                 .spiProvides(List.of(
                         "IGuiceScanModuleInclusions",
                         "IGuiceModule",
@@ -200,17 +197,15 @@ public final class PluginCatalog {
     private static PluginEntry buildClient() {
         return PluginEntry.builder("client", "JWebMP Client", CAT_RENDERING, "com.jwebmp", "jwebmp-client")
                 .description(
-                        "Client SPI contracts — AjaxCall/AjaxResponse pipeline, IPage/IPageConfigurator contracts, "
-                                + "component model interfaces, call interceptor SPIs, and render-ordering hooks that all modules build on. "
-                                + "Every interface serves dual purposes: compile-time contracts for type safety and runtime SPI discovery via ServiceLoader.")
+                        "JWebMP contracts for AJAX requests and responses, page configuration, and browser resource references.")
                 .upstreamName("JWebMP")
-                .upstreamVersion("2.0.0-SNAPSHOT")
+                .upstreamVersion("2.0.3-SNAPSHOT")
                 .upstreamUrl("https://jwebmp.com/")
                 .jpmsModule("com.jwebmp.client")
                 .readmePath("client/README.md")
                 .sourceUrl("https://github.com/JWebMP/Client")
                 .techBadges(List.of("Java 25+", "Guice 7", "Vert.x 5", "Maven 4", "JPMS Modular"))
-                .prerequisites(List.of("Java 25 LTS", "Maven 3.9+"))
+                .prerequisites(List.of("Java 25 LTS", "Maven 4"))
                 .features(
                         List.of(
                                 "AJAX pipeline DTOs — AjaxCall and AjaxResponse are CallScope-scoped, JSON-serializable objects",
@@ -228,7 +223,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp</groupId>
                                             <artifactId>jwebmp-client</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp:jwebmp-client:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp:jwebmp-client:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           public class MyPageConfigurator
                                                   implements IPageConfigurator<MyPageConfigurator> {
