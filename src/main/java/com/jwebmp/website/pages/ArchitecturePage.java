@@ -182,9 +182,9 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                 null));
         grid.add(featureCard(
                 "Vert.x Routes",
-                "JWebMPVertx registers routes automatically: GET / for pages, POST /jwajax "
-                        + "for AJAX events, GET /jwdata for data components, GET /jwcss for CSS, "
-                        + "and /eventbus for STOMP WebSocket.",
+                "JWebMP Vert.x registers the GET paths declared by @PageConfiguration. "
+                        + "Applications can add routes through VertxRouterConfigurator. "
+                        + "JWebMP Angular supplies the /eventbus STOMP WebSocket endpoint.",
                 null));
         grid.add(featureCard(
                 "Call Scopes",
