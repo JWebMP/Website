@@ -118,22 +118,40 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
                     "Table",
                     "HTML table with typed header, body, and footer sections",
                     "com.jwebmp.core.base.html",
-                    List.of(new PluginEntry.PropertyInfo("caption", "String", "null", "The table caption text")),
+                    List.of(),
                     List.of(new PluginEntry.ExampleSnippet(
                             "HTML Table",
-                            "Create a table with header and data rows",
-                            "Table&lt;?&gt; table = new Table&lt;&gt;();\nTableHeaderGroup&lt;?&gt; head = table.addHeader();\nhead.addHeaderRow(\"Name\", \"Email\");\nTableBodyGroup&lt;?&gt; body = table.addBody();\nbody.addRow(\"Alice\", \"alice@ex.com\");",
+                            "Create a table with a caption, column header and data row.",
+                            """
+                            import com.jwebmp.core.base.html.Table;
+                            import com.jwebmp.core.base.html.TableBodyGroup;
+                            import com.jwebmp.core.base.html.TableCaption;
+                            import com.jwebmp.core.base.html.TableCell;
+                            import com.jwebmp.core.base.html.TableHeaderCell;
+                            import com.jwebmp.core.base.html.TableHeaderGroup;
+                            import com.jwebmp.core.base.html.TableRow;
+
+                            // In your component builder
+                            Table<?> table = new Table<>();
+                            table.add(new TableCaption<>("Contacts"));
+
+                            var header = new TableHeaderGroup<>();
+                            var headerRow = new TableRow<>();
+                            headerRow.add(new TableHeaderCell<>("Name"));
+                            header.add(headerRow);
+                            table.add(header);
+
+                            var body = new TableBodyGroup<>();
+                            var row = new TableRow<>();
+                            row.add(new TableCell<>("Alice"));
+                            body.add(row);
+                            table.add(body);
+                            """,
                             "java")),
                     List.of(new PluginEntry.ConstructorInfo("Table()", "Creates an empty table element")),
                     List.of(
                             new PluginEntry.MethodInfo(
-                                    "addHeader", "TableHeaderGroup", "addHeader()", "Adds and returns a thead section"),
-                            new PluginEntry.MethodInfo(
-                                    "addBody", "TableBodyGroup", "addBody()", "Adds and returns a tbody section"),
-                            new PluginEntry.MethodInfo(
-                                    "addFooter", "TableFooterGroup", "addFooter()", "Adds and returns a tfoot section"),
-                            new PluginEntry.MethodInfo(
-                                    "setCaption", "Table", "setCaption(String caption)", "Sets the table caption")),
+                                    "add", "Table", "add(TableChildren child)", "Adds a caption, section or row to the table")),
                     List.of(),
                     List.of(),
                     List.of("IComponentHierarchyBase")),
@@ -143,21 +161,38 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
                     "com.jwebmp.core.base.html",
                     List.of(
                             new PluginEntry.PropertyInfo("action", "String", "null", "The form submission URL"),
-                            new PluginEntry.PropertyInfo("method", "String", "POST", "The HTTP method: GET or POST"),
-                            new PluginEntry.PropertyInfo("enctype", "String", "null", "The form encoding type")),
+                            new PluginEntry.PropertyInfo("method", "String", "get", "Submission method, such as get or post"),
+                            new PluginEntry.PropertyInfo(
+                                    "enctype", "String", "application/x-www-form-urlencoded", "Encoding for POST submissions")),
                     List.of(new PluginEntry.ExampleSnippet(
                             "HTML Form",
-                            "Create a form with inputs",
-                            "Form&lt;?&gt; form = new Form&lt;&gt;();\nform.setAction(\"/submit\");\nform.setMethod(\"POST\");\nform.add(new InputTextType&lt;&gt;().setPlaceholder(\"Name\"));\nform.add(new Button&lt;&gt;().setText(\"Submit\"));",
+                            "Configure a form to submit a named input.",
+                            """
+                            import com.jwebmp.core.base.html.Button;
+                            import com.jwebmp.core.base.html.Form;
+                            import com.jwebmp.core.base.html.attributes.FormAttributes;
+                            import com.jwebmp.core.base.html.inputs.InputTextType;
+
+                            // In your component builder
+                            Form<?> form = new Form<>();
+                            form.addAttribute(FormAttributes.Action, "/submit");
+                            form.addAttribute(FormAttributes.Method, "post");
+                            var name = new InputTextType<>().setName("name").setRequired();
+                            name.addAttribute("aria-label", "Name");
+                            form.add(name);
+                            var submit = new Button<>("Submit");
+                            submit.addAttribute("type", "submit");
+                            form.add(submit);
+                            """,
                             "java")),
                     List.of(new PluginEntry.ConstructorInfo("Form()", "Creates an empty form element")),
                     List.of(
                             new PluginEntry.MethodInfo(
-                                    "setAction", "Form", "setAction(String action)", "Sets the submission URL"),
+                                    "addAttribute", "Form", "addAttribute(FormAttributes attribute, String value)",
+                                    "Configures the action, method or encoding through typed HTML attributes"),
                             new PluginEntry.MethodInfo(
-                                    "setMethod", "Form", "setMethod(String method)", "Sets the HTTP method"),
-                            new PluginEntry.MethodInfo(
-                                    "setEnctype", "Form", "setEnctype(String enctype)", "Sets the encoding type"),
+                                    "setNoValidate", "Form", "setNoValidate(boolean noValidate)",
+                                    "Controls browser validation on form submission"),
                             new PluginEntry.MethodInfo(
                                     "add", "Form", "add(IComponentHierarchyBase child)", "Adds a form child element")),
                     List.of(new PluginEntry.EventInfo("submit", "Fired when the form is submitted")),
@@ -173,14 +208,22 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
                             new PluginEntry.PropertyInfo("value", "String", "null", "The input value"),
                             new PluginEntry.PropertyInfo(
                                     "required", "boolean", "false", "Whether the field is required"),
-                            new PluginEntry.PropertyInfo("maxLength", "int", "0", "Maximum character length"),
+                            new PluginEntry.PropertyInfo("maxlength", "int", "unset", "Maximum character length"),
                             new PluginEntry.PropertyInfo("pattern", "String", "null", "Regex validation pattern"),
                             new PluginEntry.PropertyInfo(
-                                    "readOnly", "boolean", "false", "Whether the input is read-only")),
+                                    "readonly", "boolean", "false", "Whether the input is read-only")),
                     List.of(new PluginEntry.ExampleSnippet(
                             "Text Input",
                             "Create a required text input",
-                            "InputTextType&lt;?&gt; input = new InputTextType&lt;&gt;();\ninput.setPlaceholder(\"Enter your name\");\ninput.setRequired(true);\ninput.setMaxLength(100);",
+                            """
+                            import com.jwebmp.core.base.html.inputs.InputTextType;
+
+                            // In your component builder
+                            InputTextType<?> input = new InputTextType<>();
+                            input.setPlaceholder("Enter your name");
+                            input.setRequired();
+                            input.setMaximumLength(100);
+                            """,
                             "java")),
                     List.of(new PluginEntry.ConstructorInfo("InputTextType()", "Creates a text input element")),
                     List.of(
@@ -194,23 +237,18 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
                             new PluginEntry.MethodInfo(
                                     "setRequired",
                                     "InputTextType",
-                                    "setRequired(boolean required)",
+                                    "setRequired()",
                                     "Makes the field required"),
                             new PluginEntry.MethodInfo(
-                                    "setMaxLength",
+                                    "setMaximumLength",
                                     "InputTextType",
-                                    "setMaxLength(int maxLength)",
+                                    "setMaximumLength(int maximumLength)",
                                     "Sets the max character length"),
                             new PluginEntry.MethodInfo(
                                     "setPattern",
                                     "InputTextType",
                                     "setPattern(String pattern)",
-                                    "Sets a regex validation pattern"),
-                            new PluginEntry.MethodInfo(
-                                    "setReadOnly",
-                                    "InputTextType",
-                                    "setReadOnly(boolean readOnly)",
-                                    "Makes the input read-only")),
+                                    "Sets a regex validation pattern")),
                     List.of(
                             new PluginEntry.EventInfo("input", "Fired on every keystroke"),
                             new PluginEntry.EventInfo("change", "Fired when the value changes and focus is lost")),
