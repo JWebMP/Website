@@ -14,35 +14,38 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
             new PluginEntry.ComponentInfo(
                     "Page",
                     "Top-level HTML page container with head, body, CSS/JS queues, and rendering pipeline",
-                    "com.jwebmp.core.base.html",
+                    "com.jwebmp.core",
                     List.of(
                             new PluginEntry.PropertyInfo(
                                     "title", "String", "null", "The page title shown in the browser tab"),
                             new PluginEntry.PropertyInfo(
                                     "tiny", "boolean", "false", "Minifies HTML output, removing whitespace"),
-                            new PluginEntry.PropertyInfo(
-                                    "runningLocalhost", "boolean", "true", "Whether serving from localhost or remote"),
                             new PluginEntry.PropertyInfo("author", "String", "null", "The page author meta tag")),
                     List.of(new PluginEntry.ExampleSnippet(
                             "Build a Page",
                             "Create an HTML page with components",
-                            "Page&lt;?&gt; page = new Page&lt;&gt;();\npage.setTitle(\"My App\");\npage.getBody().add(new H1&lt;&gt;().setText(\"Hello\"));\npage.getBody().add(new Paragraph&lt;&gt;().setText(\"Welcome\"));\nString html = page.toString(true);",
+                            """
+                            import com.jwebmp.core.Page;
+                            import com.jwebmp.core.base.html.H1;
+                            import com.jwebmp.core.base.html.Paragraph;
+
+                            // In your page builder
+                            Page<?> page = new Page<>("My App");
+                            page.getBody().add(new H1<>().setText("Hello"));
+                            page.getBody().add(new Paragraph<>("Welcome"));
+                            String html = page.toString(true);
+                            """,
                             "java")),
                     List.of(new PluginEntry.ConstructorInfo("Page()", "Creates an empty HTML page with head and body")),
                     List.of(
                             new PluginEntry.MethodInfo("getBody", "Body", "getBody()", "Returns the page body element"),
                             new PluginEntry.MethodInfo("getHead", "Head", "getHead()", "Returns the page head element"),
                             new PluginEntry.MethodInfo(
-                                    "setTitle", "Page", "setTitle(String title)", "Sets the page title"),
+                                    "getOptions", "PageOptions", "getOptions()", "Returns title and document metadata settings"),
                             new PluginEntry.MethodInfo(
                                     "setTiny", "Page", "setTiny(boolean tiny)", "Enables minified HTML output"),
                             new PluginEntry.MethodInfo(
-                                    "toString", "String", "toString(boolean tiny)", "Renders the full page as HTML"),
-                            new PluginEntry.MethodInfo(
-                                    "setRunningLocalhost",
-                                    "Page",
-                                    "setRunningLocalhost(boolean localhost)",
-                                    "Controls localhost vs remote serving")),
+                                    "toString", "String", "toString(boolean outputHtml)", "Renders the page as HTML")),
                     List.of(),
                     List.of(),
                     List.of("IPage", "IComponentHierarchyBase")),
@@ -78,28 +81,36 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
                     List.of("IComponentHierarchyBase", "GlobalChildren")),
             new PluginEntry.ComponentInfo(
                     "Paragraph",
-                    "HTML paragraph element with text alignment and styling",
+                    "HTML paragraph element with CSS styling and phrasing content",
                     "com.jwebmp.core.base.html",
                     List.of(
-                            new PluginEntry.PropertyInfo("text", "String", "null", "The paragraph text content"),
+                            new PluginEntry.PropertyInfo("text", "String", "empty", "HTML content inside the paragraph"),
                             new PluginEntry.PropertyInfo(
-                                    "textAlign", "String", "null", "Text alignment: left, center, right, justify")),
+                                    "textOnly", "boolean", "false", "Render the content directly without the paragraph tag")),
                     List.of(new PluginEntry.ExampleSnippet(
                             "Paragraph",
-                            "Create a centred paragraph",
-                            "Paragraph&lt;?&gt; p = new Paragraph&lt;&gt;();\np.setText(\"This is centred text.\");\np.setTextAlign(\"center\");",
+                            "Centre a paragraph with CSS and escape external plain text before rendering it.",
+                            """
+                            import com.jwebmp.core.base.html.Paragraph;
+                            import com.jwebmp.core.utilities.EscapeChars;
+
+                            // In your component builder
+                            String plainText = "Orders < 10";
+                            Paragraph<?> paragraph = new Paragraph<>(EscapeChars.forHTML(plainText));
+                            paragraph.addStyle("text-align", "center");
+                            """,
                             "java")),
                     List.of(
                             new PluginEntry.ConstructorInfo("Paragraph()", "Creates an empty paragraph"),
                             new PluginEntry.ConstructorInfo("Paragraph(String text)", "Creates a paragraph with text")),
                     List.of(
                             new PluginEntry.MethodInfo(
-                                    "setText", "Paragraph", "setText(String text)", "Sets the text content"),
+                                    "setText", "Paragraph", "setText(String text)", "Sets the HTML content"),
                             new PluginEntry.MethodInfo(
-                                    "setTextAlign",
+                                    "addStyle",
                                     "Paragraph",
-                                    "setTextAlign(String alignment)",
-                                    "Sets the text alignment")),
+                                    "addStyle(String property, String value)",
+                                    "Sets an inline CSS property such as text-align")),
                     List.of(),
                     List.of(),
                     List.of("IComponentHierarchyBase", "GlobalChildren")),
@@ -272,12 +283,28 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
                 new PluginEntry.ExampleSnippet(
                         "Create a Page with Components",
                         "Build a full HTML page with nested div, heading, and paragraph.",
-                        "Page<?> page = new Page<>();\nDiv<?, ?, ?> container = new Div<>();\ncontainer.add(new H1<>().setText(\"Hello\"));\ncontainer.add(new Paragraph<>().setText(\"Welcome to JWebMP\"));\npage.getBody().add(container);\nString html = page.toString(true);",
+                        "Page<?> page = new Page<>(\"Welcome\");\nDivSimple<?> container = new DivSimple<>();\ncontainer.add(new H1<>().setText(\"Hello\"));\ncontainer.add(new Paragraph<>(\"Welcome to JWebMP\"));\npage.getBody().add(container);\nString html = page.toString(true);",
                         "java"),
                 new PluginEntry.ExampleSnippet(
                         "Server-Driven Click Event",
                         "Attach a server-side click handler that runs Java code when the button is clicked.",
-                        "var button = new Button<>().setText(\"Click Me\");\nbutton.addEvent(new OnClickAdapter(button) {\n    @Override\n    public void onClick(AjaxCall<?> call, AjaxResponse<?> response) {\n        response.addComponent(new Paragraph<>()\n            .setText(\"Button was clicked!\"));\n    }\n});",
+                        """
+                        import com.jwebmp.core.base.ajax.AjaxCall;
+                        import com.jwebmp.core.base.ajax.AjaxResponse;
+                        import com.jwebmp.core.events.click.ClickAdapter;
+                        import io.smallrye.mutiny.Uni;
+
+                        public final class SaveClick extends ClickAdapter<SaveClick> {
+                            @Override
+                            public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
+                                response.addDataResponse("save-status", "Received");
+                                return Uni.createFrom().voidItem();
+                            }
+                        }
+
+                        // In your component builder, after constructing a Button
+                        // button.addEvent(new SaveClick());
+                        """,
                         "java"));
     }
 
@@ -313,11 +340,6 @@ public class CorePluginPage extends PluginDetailPage<CorePluginPage> {
                         "Page.setTiny(boolean)",
                         "boolean",
                         "false",
-                        "Enable minified HTML output — removes whitespace and comments"),
-                new PluginEntry.ConfigEntry(
-                        "Page.setRunningLocalhost(boolean)",
-                        "boolean",
-                        "true",
-                        "Controls whether to serve from localhost or remote address"));
+                        "Enable compact HTML rendering"));
     }
 }
