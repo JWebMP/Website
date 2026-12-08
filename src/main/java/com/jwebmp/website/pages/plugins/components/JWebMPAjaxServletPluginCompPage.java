@@ -9,6 +9,6 @@ import com.jwebmp.website.pages.plugins.VertxPluginPage;
 @NgRoutable(path = "plugins/vertx/jweb-mpajax-servlet")
 public class JWebMPAjaxServletPluginCompPage extends PluginComponentPage<JWebMPAjaxServletPluginCompPage> {
     public JWebMPAjaxServletPluginCompPage() {
-        super("vertx", "Vert.x", VertxPluginPage.COMPONENTS.get(1));
+        super("vertx", "Vert.x", VertxPluginPage.legacyEndpoint("/jwajax"));
     }
 }

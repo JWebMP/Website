@@ -12,8 +12,8 @@ import java.util.List;
 public class VertxPluginPage extends PluginDetailPage<VertxPluginPage> {
     public static final List<PluginEntry.ComponentInfo> COMPONENTS = List.of(
             new PluginEntry.ComponentInfo(
-                    "JWebMPVertx.PageRoutes",
-                    "Registers GET routes for pages annotated with @PageConfiguration.",
+                    "PageRoutes",
+                    "JWebMPVertx.PageRoutes registers GET routes for pages annotated with @PageConfiguration.",
                     "com.jwebmp.vertx",
                     List.of(),
                     List.of(new PluginEntry.ExampleSnippet(
@@ -38,6 +38,21 @@ public class VertxPluginPage extends PluginDetailPage<VertxPluginPage> {
 
     public VertxPluginPage() {
         super(PluginCatalog.getById("vertx").orElseThrow());
+    }
+
+    public static PluginEntry.ComponentInfo legacyEndpoint(String path) {
+        return new PluginEntry.ComponentInfo(
+                path,
+                "This legacy HTTP endpoint is unregistered in the current connector. "
+                        + "JWebMP Angular handles its event traffic through the STOMP endpoint.",
+                null,
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of(),
+                List.of());
     }
 
     @Override
