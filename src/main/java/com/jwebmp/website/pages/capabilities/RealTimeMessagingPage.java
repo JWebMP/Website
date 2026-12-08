@@ -19,7 +19,7 @@ public class RealTimeMessagingPage extends WebsitePage<RealTimeMessagingPage>
         var grid = grid(2);
         grid.add(featureCard(
                 "RabbitMQ WebSocket Bridge",
-                "STOMP over WebSocket connects Angular clients directly to RabbitMQ exchanges. Server publishes via AMQP; browsers receive via STOMP. Automatic reconnection, heartbeat monitoring, and SockJS fallback.",
+                "The server publishes to RabbitMQ fanout exchanges over AMQP. Browsers subscribe through the broker's Web STOMP plugin. Configure the browser and publisher to use the same broker virtual host.",
                 null));
         grid.add(featureCard(
                 "Group-Based Pub/Sub",

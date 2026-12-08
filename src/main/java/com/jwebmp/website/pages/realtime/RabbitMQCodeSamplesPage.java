@@ -19,19 +19,32 @@ public class RabbitMQCodeSamplesPage extends WebsitePage<RabbitMQCodeSamplesPage
         content.add(
                 codeBlockWithTitle(
                         "Server: publish to a RabbitMQ group",
-                        "@Inject\nprivate RabbitPublishToGroup publisher;\n\npublisher.publish(\"dashboard-updates\", jsonPayload);\npublisher.publish(\"user-\" + userId, notification);"));
+                        """
+                        var publisher = ServiceLoader.load(GuicedWebSocketOnPublish.class).stream()
+                                .map(ServiceLoader.Provider::type)
+                                .filter(type -> "com.jwebmp.rabbit".equals(type.getModule().getName()))
+                                .findFirst()
+                                .map(IGuiceContext::get)
+                                .orElseThrow();
+                        boolean sent = publisher.publish("live-feed", jsonPayload);
+                        """));
         content.add(
                 codeBlockWithTitle(
                         "Client: declarative subscription (Java component)",
-                        "var dashboard = new DivSimple<>();\ndashboard.addAttribute(\"[data-rabbit-groups]\", \"'live-feed'\");\nadd(dashboard);"));
+                        """
+                        var dashboard = new DivSimple<>();
+                        dashboard.addAttribute("data-rabbit-groups", "live-feed");
+                        dashboard.addConfiguration(AnnotationUtils.getNgComponentReference(RabbitMQDirective.class));
+                        add(dashboard);
+                        """));
         content.add(codeBlockWithTitle(
                 "Setup: Maven + environment + module-info",
-                "<!-- pom.xml -->\n<dependency>\n    <groupId>com.jwebmp</groupId>\n    <artifactId>jwebmp-rabbitmq</artifactId>\n</dependency>\n\n# Environment\nRABBITMQ_HOST=localhost\nRABBITMQ_PORT=5672\nRABBITMQ_WEB_STOMP_PORT=15674\n\n// module-info.java\nrequires com.jwebmp.rabbit;\nrequires com.guicedee.rabbit;",
+                "<!-- pom.xml -->\n<dependency>\n    <groupId>com.jwebmp</groupId>\n    <artifactId>jwebmp-rabbitmq</artifactId>\n</dependency>\n\n# Server AMQP connection\nRABBITMQ_HOST=localhost\nRABBITMQ_PORT=5672\n\n// module-info.java\nrequires com.jwebmp.rabbit;\nrequires com.guicedee.rabbit;\nuses com.guicedee.client.services.websocket.GuicedWebSocketOnPublish;",
                 "xml"));
         layout.add(buildSection(
                 null,
                 "RabbitMQ Comms — Code",
-                "@Inject, .publish(), done. Or use the Angular directive.",
+                "Declare the group before publishing. The publisher reports whether it could send to the broker. Enable the Web STOMP plugin and use the same virtual host for the publisher and the browser.",
                 true,
                 content));
         getMain().add(layout);

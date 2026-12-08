@@ -23,7 +23,7 @@ public class RuntimePage extends WebsitePage<RuntimePage> implements INgComponen
                 null));
         grid.add(featureCard(
                 "Vert.x Routes",
-                "JWebMPVertx registers routes automatically: GET / for pages, POST /jwajax for AJAX events, GET /jwdata for data components, GET /jwcss for CSS, and /eventbus for STOMP WebSocket.",
+                "JWebMP Vert.x registers GET routes declared by @PageConfiguration. JWebMP Angular supplies the /eventbus STOMP WebSocket endpoint.",
                 null));
         grid.add(featureCard(
                 "Call Scopes",

@@ -9,6 +9,6 @@ import com.jwebmp.website.pages.plugins.VertxPluginPage;
 @NgRoutable(path = "plugins/vertx/jweb-mpcssservlet")
 public class JWebMPCSSServletPluginCompPage extends PluginComponentPage<JWebMPCSSServletPluginCompPage> {
     public JWebMPCSSServletPluginCompPage() {
-        super("vertx", "Vert.x", VertxPluginPage.COMPONENTS.get(3));
+        super("vertx", "Vert.x", VertxPluginPage.legacyEndpoint("/jwcss"));
     }
 }
