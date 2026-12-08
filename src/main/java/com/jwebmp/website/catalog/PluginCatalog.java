@@ -403,22 +403,24 @@ public final class PluginCatalog {
                         "angular-material", "Angular Material", CAT_RENDERING, "com.jwebmp.plugins", "angular-material")
                 .framework(true)
                 .description(
-                        "Angular Material 19.1.4 — Google's official Material Design component library for Angular with 30+ type-safe Java wrappers. "
+                        "Java wrappers for Angular Material 22.3.2, Google's Material Design component library for Angular. "
                                 + "Accordion, autocomplete, buttons, checkboxes, chips, dialogs, form fields, icons, progress bars, selects, and tables "
                                 + "with CRTP fluent APIs, Roboto font injection, Material Icons, and prebuilt Azure Blue theme.")
                 .upstreamName("Angular Material")
-                .upstreamVersion("19.1.4")
-                .upstreamUrl("https://material.angular.io/")
-                .jpmsModule("com.jwebmp.core.angular.angular")
+                .upstreamVersion("22.3.2")
+                .upstreamUrl("https://material.angular.dev/")
+                .jpmsModule("com.jwebmp.plugins.angular.material")
+                .version("2.0.3-SNAPSHOT")
                 .readmePath("plugins/angular-material/README.md")
-                .docsUrl("https://material.angular.io/components/categories")
+                .docsUrl("https://material.angular.dev/components/categories")
                 .sourceUrl("https://github.com/JWebMP/AngularMaterial")
                 .techBadges(
-                        List.of("Java 25+", "Angular Material 19.1.4", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                        List.of("Java 25+", "Angular Material 22.3.2", "Angular 22.3.2", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
-                        "@angular/material", "^19.1.4",
-                        "@angular/animations", "^19.0.1"))
+                        "@angular/material", "22.3.2",
+                        "@angular/cdk", "22.3.2",
+                        "@angular/animations", "^22.0.0"))
                 .features(List.of(
                         "30+ Material Design components — Accordion, Autocomplete, Button, Checkbox, Chips, Dialog, Form Field, Icon, Progress Bar, Select, Table",
                         "Prebuilt themes — Azure Blue theme auto-loaded via @NgStyleSheet",
@@ -439,20 +441,15 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>angular-material</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular-material:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular-material:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
-                                          // Accordion with expansion panels
-                                          var accordion = new MatAccordion<>();
-                                          var panel = new MatAccordionPanel<>();
-                                          panel.getHeader().getTitle().setText("Section 1");
-                                          panel.getContent().add(new Paragraph<>().setText("Content"));
-                                          accordion.add(panel);
-
-                                          // Button with icon
-                                          var button = new MatButton<>();
-                                          button.add(new MatIcon<>("home"));
-                                          button.setText("Home");""")
-                .spiProvides(List.of("IPageConfigurator"))
+                                          var select = new MatSelect<>("warehouse");
+                                          select.setPlaceHolder("Choose warehouse").setRequired(true);
+                                          var option = new MatOption("Cape Town");
+                                          option.setValue("'cape-town'");
+                                          select.add(option);
+                                          select.bind("warehouse");""")
+                .spiProvides(List.of("IGuiceScanModuleInclusions"))
                 .build();
     }
 

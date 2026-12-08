@@ -407,48 +407,52 @@ public class AngularMaterialFrameworkPage extends FrameworkDetailPage<AngularMat
                     List.of("INgComponent")),
             new PluginEntry.ComponentInfo(
                     "MatSelect",
-                    "Dropdown select with option groups, multiple selection, and search",
+                    "Dropdown select for single or multiple selection",
                     "com.jwebmp.plugins.angular.material.select",
                     List.of(
                             new PluginEntry.PropertyInfo("multiple", "boolean", "false", "Enables multi-select"),
-                            new PluginEntry.PropertyInfo("placeholder", "String", "null", "Placeholder text"),
+                            new PluginEntry.PropertyInfo("placeHolder", "String", "null", "Renders the Angular Material placeholder input"),
+                            new PluginEntry.PropertyInfo("name", "String", "null", "Optional form control name"),
                             new PluginEntry.PropertyInfo(
                                     "disabled", "boolean", "false", "Whether the select is disabled"),
                             new PluginEntry.PropertyInfo(
-                                    "panelClass", "String", "null", "CSS class for the select panel"),
+                                    "required", "boolean", "false", "Marks the select as required"),
                             new PluginEntry.PropertyInfo(
                                     "disableRipple", "boolean", "false", "Disables the ripple effect")),
                     List.of(new PluginEntry.ExampleSnippet(
                             "Material Select",
-                            "Create a multi-select dropdown",
-                            "MatSelect&lt;?&gt; select = new MatSelect&lt;&gt;();\nselect.setPlaceholder(\"Choose colours\");\nselect.setMultiple(true);\nselect.addOption(\"Red\", \"red\");\nselect.addOption(\"Green\", \"green\");\nselect.addOption(\"Blue\", \"blue\");",
+                            "Bind a warehouse dropdown to an Angular component property",
+                            """
+                            var select = new MatSelect<>("warehouse");
+                            select.setPlaceHolder("Choose warehouse").setRequired(true);
+                            var option = new MatOption("Cape Town");
+                            option.setValue("'cape-town'");
+                            select.add(option);
+                            select.bind("warehouse");""",
                             "java")),
-                    List.of(new PluginEntry.ConstructorInfo("MatSelect()", "Creates a mat-select element")),
+                    List.of(
+                            new PluginEntry.ConstructorInfo("MatSelect()", "Creates a mat-select element"),
+                            new PluginEntry.ConstructorInfo("MatSelect(String name)", "Creates a named mat-select element")),
                     List.of(
                             new PluginEntry.MethodInfo(
-                                    "addOption",
+                                    "bind",
                                     "MatSelect",
-                                    "addOption(String label, String value)",
-                                    "Adds a select option"),
-                            new PluginEntry.MethodInfo(
-                                    "addOptGroup",
-                                    "MatSelect",
-                                    "addOptGroup(String label, List options)",
-                                    "Adds an option group"),
+                                    "bind(String variableName)",
+                                    "Binds the selected value to an Angular component expression"),
                             new PluginEntry.MethodInfo(
                                     "setMultiple",
                                     "MatSelect",
-                                    "setMultiple(boolean multiple)",
+                                    "setMultiple(Boolean multiple)",
                                     "Enables multi-select"),
                             new PluginEntry.MethodInfo(
-                                    "setPlaceholder",
+                                    "setPlaceHolder",
                                     "MatSelect",
-                                    "setPlaceholder(String placeholder)",
+                                    "setPlaceHolder(String placeHolder)",
                                     "Sets the placeholder"),
                             new PluginEntry.MethodInfo(
                                     "setDisabled",
                                     "MatSelect",
-                                    "setDisabled(boolean disabled)",
+                                    "setDisabled(Boolean disabled)",
                                     "Disables the select")),
                     List.of(
                             new PluginEntry.EventInfo("selectionChange", "Fired when the selection changes"),
