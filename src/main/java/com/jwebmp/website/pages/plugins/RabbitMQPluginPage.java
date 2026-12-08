@@ -20,12 +20,12 @@ public class RabbitMQPluginPage extends PluginDetailPage<RabbitMQPluginPage> {
                 new PluginEntry.ExampleSnippet(
                         "Module Setup",
                         "Configure RabbitMQ in your module-info.java.",
-                        "// module-info.java\nmodule com.myapp {\n    requires com.jwebmp.rabbit;\n    requires com.guicedee.rabbit;\n}\n\n// Environment variables:\n// RABBITMQ_HOST=localhost\n// RABBITMQ_PORT=5672\n// RABBITMQ_WEB_STOMP_PORT=15674",
+                        "// module-info.java\nmodule com.myapp {\n    requires com.jwebmp.rabbit;\n    requires com.guicedee.rabbit;\n}",
                         "java"),
                 new PluginEntry.ExampleSnippet(
                         "Angular Directive Usage",
-                        "Subscribe to RabbitMQ groups from Angular templates.",
-                        "<!-- Auto-subscribe to groups when component is rendered -->\n<div [data-rabbit-groups]=\"['notifications', 'updates']\">\n  Real-time content here\n</div>",
+                        "Import the RabbitMQ directive into the Angular component and pass one group name per directive.",
+                        "<div data-rabbit-groups=\"notifications\">\n  Real-time content here\n</div>",
                         "html"));
     }
 
@@ -33,13 +33,13 @@ public class RabbitMQPluginPage extends PluginDetailPage<RabbitMQPluginPage> {
     protected List<PluginEntry.SpiDetail> pluginSpiDetails() {
         return List.of(
                 new PluginEntry.SpiDetail(
-                        "IPageConfigurator",
+                        "GuicedWebSocketOnPublish",
                         "provides",
-                        "RabbitMQPageConfigurator registers STOMP client scripts and Angular directive"),
+                        "Publishes group messages through the injected Vert.x RabbitMQ client"),
                 new PluginEntry.SpiDetail(
-                        "IGuiceModule",
+                        "WebSocketGroupAdd",
                         "provides",
-                        "Registers RabbitMQ Vert.x client and exchange management bindings"),
+                        "Adds the group subscription directive to a JWebMP component"),
                 new PluginEntry.SpiDetail(
                         "IGuiceScanModuleInclusions",
                         "provides",
@@ -49,12 +49,8 @@ public class RabbitMQPluginPage extends PluginDetailPage<RabbitMQPluginPage> {
     @Override
     protected List<PluginEntry.ConfigEntry> pluginConfigurations() {
         return List.of(
-                new PluginEntry.ConfigEntry("RABBITMQ_HOST", "String", "localhost", "RabbitMQ server hostname"),
-                new PluginEntry.ConfigEntry("RABBITMQ_PORT", "int", "5672", "RabbitMQ AMQP port"),
+                new PluginEntry.ConfigEntry("AMQP listener", "port", "5672", "Broker listener for the server publisher."),
                 new PluginEntry.ConfigEntry(
-                        "RABBITMQ_WEB_STOMP_PORT", "int", "15674", "RabbitMQ Web STOMP port for browser connections"),
-                new PluginEntry.ConfigEntry("RABBITMQ_USERNAME", "String", "guest", "RabbitMQ authentication username"),
-                new PluginEntry.ConfigEntry(
-                        "RABBITMQ_PASSWORD", "String", "guest", "RabbitMQ authentication password"));
+                        "Web STOMP listener", "port", "15674", "Default broker port for browser connections to /ws."));
     }
 }

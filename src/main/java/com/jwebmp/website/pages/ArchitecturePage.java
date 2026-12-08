@@ -223,6 +223,7 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
                           participant B as 🌐 Browser
                           participant V as ⚡ Vert.x Server
                           participant H as ☕ Java Handler
+                          participant R as RabbitMQ broker
 
                           rect rgba(99, 102, 241, 0.1)
                           Note over B,V: Page Delivery
@@ -232,7 +233,7 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
 
                           rect rgba(52, 211, 153, 0.1)
                           Note over B,H: AJAX Event Cycle
-                          B->>V: POST /jwajax
+                          B->>V: STOMP event over /eventbus
                           V->>H: deserialize AjaxCall
                           H->>H: intercept → fireEvent()
                           H-->>V: AjaxResponse
@@ -241,16 +242,16 @@ public class ArchitecturePage extends WebsitePage<ArchitecturePage> implements I
 
                           rect rgba(248, 113, 113, 0.1)
                           Note over B,H: Real-Time Push
-                          B->>V: WS /eventbus STOMP
-                          V->>H: RabbitMQ exchange
-                          V-->>B: STOMP message push
+                          B->>R: Web STOMP subscribe
+                          H->>R: Publish to fanout exchange over AMQP
+                          R-->>B: Deliver group message
                           end
                         """));
 
         var section = buildSection(
                 "DATA FLOW",
                 "Request, Event, and Message Paths",
-                "HTTP for pages, AJAX for events, WebSocket for real-time.",
+                "HTTP serves pages. JWebMP Angular uses STOMP for server events and real-time updates.",
                 false,
                 content);
         section.setID("data-flow");

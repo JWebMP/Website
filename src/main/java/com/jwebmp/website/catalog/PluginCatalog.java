@@ -1832,35 +1832,33 @@ public final class PluginCatalog {
     private static PluginEntry buildRabbitMQ() {
         return PluginEntry.builder("rabbitmq", "RabbitMQ Comms", CAT_MESSAGING, "com.jwebmp", "jwebmp-rabbitmq")
                 .description(
-                        "Bidirectional browser-to-server messaging via RabbitMQ — WebSocket/STOMP bridge, group-based pub/sub, "
-                                + "Angular directive integration, session-aware channels, automatic reconnection, and SockJS fallback. "
-                                + "Connects Angular browser clients to RabbitMQ message broker for real-time push notifications and live updates.")
-                .upstreamName("RabbitMQ / STOMP.js / SockJS")
-                .upstreamVersion("3.x")
-                .upstreamUrl("https://www.rabbitmq.com/")
+                        "Publishes JWebMP group messages to RabbitMQ fanout exchanges over AMQP. "
+                                + "Browsers subscribe through the broker's Web STOMP plugin.")
+                .upstreamName("RabbitMQ / STOMP.js")
+                .upstreamVersion("4.4 (qualified broker)")
+                .upstreamUrl("https://www.rabbitmq.com/docs/web-stomp")
                 .jpmsModule("com.jwebmp.rabbit")
                 .readmePath("rabbitcomms/README.md")
-                .sourceUrl("https://github.com/JWebMP/RabbitMQ")
+                .sourceUrl("https://github.com/JWebMP/RabbitMQ-Comms")
                 .techBadges(List.of(
-                        "Java 25+", "RabbitMQ 3.x", "Vert.x 5", "STOMP", "WebSocket", "Angular 21", "JPMS Modular"))
-                .prerequisites(List.of("Java 25 LTS", "Maven 3.9+", "Node.js 18+", "Angular 21+", "RabbitMQ Server"))
+                        "Java 25+", "RabbitMQ", "Vert.x 5", "STOMP", "WebSocket", "Angular", "JPMS Modular"))
+                .prerequisites(List.of("Java 25 LTS", "Maven 4", "RabbitMQ with Web STOMP enabled"))
                 .features(List.of(
                         "Real-time browser communication — WebSocket-based bidirectional messaging",
-                        "STOMP protocol — industry-standard STOMP over WebSocket with heartbeat support",
+                        "STOMP over WebSocket for browser subscriptions",
                         "Group-based pub/sub — dynamic subscription management with RabbitMQ fanout exchanges",
                         "Angular directive integration — [data-rabbit-groups] attribute for automatic group subscription",
                         "Automatic exchange management — server-side declaration and lifecycle via Vert.x RabbitMQ client",
                         "Session-aware messaging — automatic subscription to session-specific groups",
                         "Connection resilience — automatic reconnection with configurable delays and state observables",
                         "Server-side WebSocket hooks — onAddToGroup, onRemoveFromGroup, onPublish lifecycle events",
-                        "TypeScript client generation — fully typed Angular provider and directive",
-                        "SockJS fallback — graceful degradation for proxies without native WebSocket"))
+                        "TypeScript client generation — Angular provider and directive"))
                 .mavenSnippet("""
                                           <dependency>
                                             <groupId>com.jwebmp</groupId>
                                             <artifactId>jwebmp-rabbitmq</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp:jwebmp-rabbitmq:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp:jwebmp-rabbitmq:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // module-info.java
                                           module com.myapp {
@@ -1871,11 +1869,12 @@ public final class PluginCatalog {
                                           // Environment variables:
                                           // RABBITMQ_HOST=localhost
                                           // RABBITMQ_PORT=5672
-                                          // RABBITMQ_WEB_STOMP_PORT=15674
 
                                           // Enable RabbitMQ Web STOMP plugin:
-                                          // rabbitmq-plugins enable rabbitmq_web_stomp""")
-                .spiProvides(List.of("IPageConfigurator", "IGuiceModule", "IGuiceScanModuleInclusions"))
+                                          // rabbitmq-plugins enable rabbitmq_web_stomp
+                                          // Use the same vhost for AMQP and Web STOMP.""")
+                .spiProvides(List.of("GuicedWebSocketOnAddToGroup", "GuicedWebSocketOnPublish",
+                        "GuicedWebSocketOnRemoveFromGroup", "WebSocketGroupAdd", "IGuiceScanModuleInclusions"))
                 .build();
     }
 
@@ -1884,10 +1883,8 @@ public final class PluginCatalog {
     private static PluginEntry buildVertx() {
         return PluginEntry.builder("vertx", "JWebMP Vert.x", CAT_RUNTIME, "com.jwebmp", "jwebmp-vertx")
                 .description(
-                        "Vert.x 5 HTTP connector — automatic page routing, reactive AJAX pipeline, CSS/JS endpoints, "
-                                + "WebSocket broadcasting via event bus, user-agent detection, and call-scope integration. "
-                                + "Registers HTTP routes for page rendering, CSS delivery, AJAX event handling, data components, "
-                                + "and internal scripts — all inside the Guiced call-scope model.")
+                        "Renders annotated JWebMP pages on the Guiced Vert.x Web router. "
+                                + "Publishes group broadcasts to the Vert.x event bus for STOMP consumers.")
                 .upstreamName("Eclipse Vert.x")
                 .upstreamVersion("5")
                 .upstreamUrl("https://vertx.io/")
@@ -1895,23 +1892,18 @@ public final class PluginCatalog {
                 .readmePath("vertx/README.md")
                 .sourceUrl("https://github.com/JWebMP/VertX")
                 .techBadges(List.of("Java 25+", "Vert.x 5", "Guice 7", "Maven 4", "JPMS Modular"))
-                .prerequisites(List.of("Java 25 LTS", "Maven 3.9+"))
+                .prerequisites(List.of("Java 25 LTS", "Maven 4"))
                 .features(List.of(
                         "Automatic page routing — @PageConfiguration classes discovered at startup and served as Vert.x routes",
-                        "Reactive AJAX pipeline — request, deserialize, intercept, fireEvent(), JSON response with 10s timeout",
-                        "Data component servlet — serves IDataComponent.renderData() as JSON",
-                        "CSS endpoint — renders page-level CSS on demand at /jwcss",
-                        "Site-loader script — template-driven JS bootstrap with server address, page class, user-agent placeholders",
                         "WebSocket broadcasting — IGuicedWebSocket bridged to Vert.x event bus (direct or STOMP prefix)",
                         "User-agent detection — ReadableUserAgent per call-scope via UADetector",
-                        "Call-scope integration — every handler enters CallScope with RoutingContext, request, response, streamId",
-                        "Jackson configuration — DatabindCodec aligned with Guiced JSON conventions"))
+                        "Page call scopes expose the routing context, request, response and stream ID"))
                 .mavenSnippet("""
                                           <dependency>
                                             <groupId>com.jwebmp</groupId>
                                             <artifactId>jwebmp-vertx</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp:jwebmp-vertx:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp:jwebmp-vertx:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           @PageConfiguration(url = "/")
                                           public class HomePage extends Page<HomePage> {
@@ -1924,12 +1916,8 @@ public final class PluginCatalog {
 
                                           // Start the server
                                           IGuiceContext.instance().inject();
-                                          // Routes auto-registered:
-                                          // GET /      → HomePage
-                                          // POST /jwajax → AJAX events
-                                          // GET /jwdata  → data components
-                                          // GET /jwcss   → page CSS""")
-                .spiProvides(List.of("IGuiceModule", "VertxHttpServerConfigurator"))
+                                          // GET / renders HomePage""")
+                .spiProvides(List.of("IGuiceModule", "VertxRouterConfigurator", "VertxHttpServerConfigurator"))
                 .build();
     }
 

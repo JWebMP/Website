@@ -31,7 +31,12 @@ public class RabbitMQCodeSamplesPage extends WebsitePage<RabbitMQCodeSamplesPage
         content.add(
                 codeBlockWithTitle(
                         "Client: declarative subscription (Java component)",
-                        "var dashboard = new DivSimple<>();\ndashboard.addAttribute(\"[data-rabbit-groups]\", \"'live-feed'\");\nadd(dashboard);"));
+                        """
+                        var dashboard = new DivSimple<>();
+                        dashboard.addAttribute("data-rabbit-groups", "live-feed");
+                        dashboard.addConfiguration(AnnotationUtils.getNgComponentReference(RabbitMQDirective.class));
+                        add(dashboard);
+                        """));
         content.add(codeBlockWithTitle(
                 "Setup: Maven + environment + module-info",
                 "<!-- pom.xml -->\n<dependency>\n    <groupId>com.jwebmp</groupId>\n    <artifactId>jwebmp-rabbitmq</artifactId>\n</dependency>\n\n# Server AMQP connection\nRABBITMQ_HOST=localhost\nRABBITMQ_PORT=5672\n\n// module-info.java\nrequires com.jwebmp.rabbit;\nrequires com.guicedee.rabbit;\nuses com.guicedee.client.services.websocket.GuicedWebSocketOnPublish;",
