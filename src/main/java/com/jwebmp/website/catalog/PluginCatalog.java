@@ -92,7 +92,6 @@ public final class PluginCatalog {
         plugins.add(buildAgCharts());
         plugins.add(buildAgChartsEnterprise());
         plugins.add(buildChartJs());
-        plugins.add(buildC3());
         plugins.add(buildD3());
         plugins.add(buildJQPlot());
         plugins.add(buildEasyPieChart());
@@ -1021,35 +1020,6 @@ public final class PluginCatalog {
     }
 
     // ── Scheduling ────────────────────────────────────
-
-    private static PluginEntry buildC3() {
-        return PluginEntry.builder("c3", "C3.js", CAT_CHARTS, "com.jwebmp.plugins", "c3")
-                .description(
-                        "C3 makes it easy to generate D3-based charts by wrapping the code required to construct the entire chart. Supports line, bar, area, pie, donut, gauge, and scatter charts.")
-                .upstreamName("C3.js")
-                .upstreamVersion("0.7.20")
-                .upstreamUrl("https://c3js.org/")
-                .jpmsModule("com.jwebmp.plugins.c3")
-                .sourceUrl("https://github.com/JWebMP/JWebMP")
-                .techBadges(List.of("Java 25+", "C3 0.7.20", "D3-based", "JPMS Modular"))
-                .prerequisites(COMMON_PREREQS)
-                .features(List.of(
-                        "D3-based charting — line, bar, area, step, pie, donut, gauge, scatter",
-                        "Type-safe Java API — C3Options, C3Data, C3Series with fluent methods",
-                        "Auto npm integration — @TsDependency + @NgScript + @NgStyleSheet",
-                        "Zero configuration — auto-registered via ServiceLoader SPI"))
-                .mavenSnippet("""
-                                          <dependency>
-                                            <groupId>com.jwebmp.plugins</groupId>
-                                            <artifactId>c3</artifactId>
-                                          </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:c3\")")
-                .quickStartCode("""
-                                          var chart = new C3<>();
-                                          chart.getOptions().getData().getColumns().add(new C3ColumnData());""")
-                .spiProvides(List.of("IPageConfigurator"))
-                .build();
-    }
 
     private static PluginEntry buildD3() {
         return PluginEntry.builder("d3", "D3.js", CAT_CHARTS, "com.jwebmp.plugins", "d3")
