@@ -52,7 +52,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
 
         // Subtitle
         var subtitle = bodyText(
-                "Build complete web applications in pure Java. JWebMP generates Angular 21 SPAs "
+                "Build complete web applications in pure Java. JWebMP generates Angular 22 SPAs "
                         + "from annotated Java classes — or hosts on Vert.x 5 with Guiced services. "
                         + "One language. Two modes. Zero TypeScript.",
                 "l");
@@ -65,7 +65,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         tags.setGap(PageSize.Small);
         tags.addClass("hero-tags");
         tags.add(buildTag("Java 25+", Variant.Brand));
-        tags.add(buildTag("Angular 21", Variant.Danger));
+        tags.add(buildTag("Angular 22", Variant.Danger));
         tags.add(buildTag("Vert.x 5", Variant.Warning));
         tags.add(buildTag("JPMS", Variant.Success));
         tags.add(buildTag("20+ Plugins", Variant.Neutral));
@@ -92,7 +92,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         grid.add(featureCard(
                 "Annotation-Driven",
                 "Annotate your Java classes and the "
-                        + "build generates a complete Angular 21 project. No hand-written TypeScript.",
+                        + "build generates a complete Angular 22 project. No hand-written TypeScript.",
                 null));
 
         grid.add(featureCard(

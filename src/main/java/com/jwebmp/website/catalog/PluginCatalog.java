@@ -16,9 +16,9 @@ public final class PluginCatalog {
     public static final String CAT_NOTIFICATIONS = "Notifications";
 
     private static final List<String> COMMON_PREREQS =
-            List.of("Java 25 LTS", "Maven 3.9+", "Node.js 18+", "Angular 21+");
+            List.of("Java 25 LTS", "Maven 3.9+", "Node.js 22.22+ / 24.15+", "Angular 22+");
 
-    private static final List<String> COMMON_BADGES = List.of("Java 25+", "JPMS Modular", "Angular 21", "TypeScript 5");
+    private static final List<String> COMMON_BADGES = List.of("Java 25+", "JPMS Modular", "Angular 22", "TypeScript 6");
 
     private static final List<PluginEntry> PLUGINS = Collections.unmodifiableList(buildStaticPlugins());
 
@@ -104,7 +104,6 @@ public final class PluginCatalog {
         // ── Icons ─────────────────────────────────────
         plugins.add(buildFontAwesome());
         plugins.add(buildFontAwesomePro());
-        plugins.add(buildThemifyIcons());
         plugins.add(buildMaterialIcons());
         plugins.add(buildMaterialDesignIcons());
         plugins.add(buildWeatherIcons());
@@ -130,6 +129,21 @@ public final class PluginCatalog {
 
         // ── Runtime & Server ──────────────────────────
         plugins.add(buildVertx());
+        plugins.add(buildColorpickerPlugin());
+        plugins.add(buildFileUploadPlugin());
+        plugins.add(buildGraphqlPlugin());
+        plugins.add(buildIonRangeSliderPlugin());
+        plugins.add(buildIoniconsPlugin());
+        plugins.add(buildJqLayoutPlugin());
+        plugins.add(buildJstreePlugin());
+        plugins.add(buildLeafletPlugin());
+        plugins.add(buildNgSelectPlugin());
+        plugins.add(buildPacePlugin());
+        plugins.add(buildQuickFormsPlugin());
+        plugins.add(buildQuickFormsAnnotationsPlugin());
+        plugins.add(buildSimpleBarPlugin());
+        plugins.add(buildJavaGeneratorPlugin());
+        plugins.add(buildJavaGeneratorClientPlugin());
         plugins.add(buildLocalStorage());
         plugins.add(buildSessionStorage());
 
@@ -275,7 +289,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>web-awesome</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:web-awesome:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:web-awesome:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           var card = new WaCard<>();
                                           card.setAppearance(Appearance.Outlined);
@@ -322,7 +336,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>web-awesome-pro</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:web-awesome-pro:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:web-awesome-pro:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           var page = new WaPage();
                                           page.getHeader().add(new WaText<>().setText("My App"));
@@ -348,7 +362,7 @@ public final class PluginCatalog {
                 .docsUrl("https://getbootstrap.com/docs/")
                 .sourceUrl("https://github.com/JWebMP/JWebMP")
                 .techBadges(List.of(
-                        "Java 25+", "Bootstrap 5.3.8", "ng-bootstrap 20", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                        "Java 25+", "Bootstrap 5.3.8", "ng-bootstrap 20", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "bootstrap", "^5.3.8",
@@ -376,7 +390,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>bootstrap</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:bootstrap:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:bootstrap:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Card component
                                           BSCard<?> card = new BSCard<>();
@@ -458,7 +472,7 @@ public final class PluginCatalog {
     private static PluginEntry buildAngular() {
         return PluginEntry.builder("angular", "Angular Plugin", CAT_ANGULAR, "com.jwebmp.plugins", "angular")
                 .description(
-                        "Generates complete Angular 21 TypeScript projects from Java annotations — components, routing, modules, "
+                        "Generates complete Angular 22 TypeScript projects from Java annotations — components, routing, modules, "
                                 + "environment config, STOMP/WebSocket bridge — and serves the SPA via Vert.x with fallback routing. "
                                 + "Annotate your Java classes with @NgApp, @NgComponent, @NgRoutable, @NgDataService — the compiler produces "
                                 + ".ts files, angular.json, package.json, tsconfig.json, routing modules, and environment config.")
@@ -469,7 +483,7 @@ public final class PluginCatalog {
                 .readmePath("plugins/angular/README.md")
                 .sourceUrl("https://github.com/JWebMP/Angular")
                 .techBadges(List.of(
-                        "Java 25+", "Angular 21", "Vert.x 5", "STOMP/WebSocket", "TypeScript 5", "JPMS Modular"))
+                        "Java 25+", "Angular 22", "Vert.x 5", "STOMP/WebSocket", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of())
                 .features(List.of(
@@ -490,7 +504,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>angular</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           @NgApp(value = "my-app", bootComponent = AppComponent.class)
                                           public class MyApp extends NGApplication<MyApp> { }
@@ -625,7 +639,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>typescript-client</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:typescript-client:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:typescript-client:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           @NgComponent("my-widget")
                                           public class MyWidget extends DivSimple<MyWidget>
@@ -666,7 +680,7 @@ public final class PluginCatalog {
                 .readmePath("plugins/aggrid/README.md")
                 .docsUrl("https://www.ag-grid.com/documentation/")
                 .sourceUrl("https://github.com/JWebMP/AgGrid")
-                .techBadges(List.of("Java 25+", "AG Grid 35.0.0", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "AG Grid 35.0.0", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "ag-grid-community", "^35.0.0",
@@ -681,7 +695,7 @@ public final class PluginCatalog {
                         "Event handling — row selection, cell clicks, custom events with type-safe handlers",
                         "Real-time updates — WebSocket integration for live data streaming",
                         "Module registry — AllCommunityModule auto-registered via PageConfigurator",
-                        "Angular 21 integration — auto-generated components with change detection",
+                        "Angular 22 integration — auto-generated components with change detection",
                         "Reactive data binding — built on Vert.x 5 for non-blocking operations",
                         "JSON serialization — automatic Jackson serialization for Angular binding"))
                 .mavenSnippet("""
@@ -689,7 +703,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>aggrid</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:aggrid:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:aggrid:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           public class OrderGrid extends AgGrid<OrderGrid> {
                                               public OrderGrid() {
@@ -730,7 +744,7 @@ public final class PluginCatalog {
                         "Java 25+",
                         "AG Grid Enterprise 35.0.0",
                         "AG Charts 13.0.0",
-                        "Angular 21",
+                        "Angular 22",
                         "JPMS Modular",
                         "License Required"))
                 .prerequisites(COMMON_PREREQS)
@@ -758,7 +772,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>aggrid-enterprise</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:aggrid-enterprise:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:aggrid-enterprise:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Set license key at startup
                                           AgGridEnterprisePageConfigurator
@@ -790,7 +804,7 @@ public final class PluginCatalog {
                 .docsUrl("https://datatables.net/manual/")
                 .sourceUrl("https://github.com/JWebMP/JWebMP")
                 .techBadges(List.of(
-                        "Java 25+", "DataTables 2.3.8", "jQuery 4.0.0", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                        "Java 25+", "DataTables 2.3.8", "jQuery 4.0.0", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "datatables.net", "^2.3.8",
@@ -820,7 +834,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>data-tables</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:data-tables:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:data-tables:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           DataTable<?> table = new DataTable<>("myTable");
                                           table.getOptions()
@@ -843,7 +857,7 @@ public final class PluginCatalog {
         return PluginEntry.builder("agcharts", "AG Charts", CAT_CHARTS, "com.jwebmp.plugins", "agcharts")
                 .description(
                         "Enterprise charting (AG Charts 13.1.0) — 38 chart types with CRTP fluent API, reactive data binding, "
-                                + "server-side configuration, and full TypeScript generation for Angular 21. "
+                                + "server-side configuration, and full TypeScript generation for Angular 22. "
                                 + "Covers line, bar, area, scatter, bubble, pie, donut, histogram, and all cartesian/polar variants.")
                 .upstreamName("AG Charts")
                 .upstreamVersion("13.1.0")
@@ -852,7 +866,7 @@ public final class PluginCatalog {
                 .readmePath("plugins/agcharts/README.md")
                 .docsUrl("https://charts.ag-grid.com/javascript/")
                 .sourceUrl("https://github.com/JWebMP/AgCharts")
-                .techBadges(List.of("Java 25+", "AG Charts 13.1.0", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "AG Charts 13.1.0", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "ag-charts-community", "^13.1.0",
@@ -875,7 +889,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>agcharts</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:agcharts:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:agcharts:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           @NgComponent
                                           public class SalesChart implements INgComponent<SalesChart> {
@@ -918,7 +932,7 @@ public final class PluginCatalog {
                 .docsUrl("https://charts.ag-grid.com/javascript/")
                 .sourceUrl("https://github.com/JWebMP/AgChartsEnterprise")
                 .techBadges(List.of(
-                        "Java 25+", "AG Charts Enterprise 13.1.0", "Angular 21", "JPMS Modular", "License Required"))
+                        "Java 25+", "AG Charts Enterprise 13.1.0", "Angular 22", "JPMS Modular", "License Required"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("ag-charts-enterprise", "^13.1.0"))
                 .requiresLicense(true)
@@ -939,7 +953,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>agcharts-enterprise</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:agcharts-enterprise:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:agcharts-enterprise:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Set license key
                                           AgChartsEnterprisePageConfigurator
@@ -988,7 +1002,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>chartjs</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:chartjs:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:chartjs:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           BarDataset dataset = new BarDataset()
                                               .setLabel("Monthly Sales")
@@ -1121,7 +1135,7 @@ public final class PluginCatalog {
     }
 
     private static PluginEntry buildFullCalendar() {
-        return PluginEntry.builder("fullcalendar", "FullCalendar", CAT_SCHEDULING, "com.jwebmp.plugins", "fullcalendar")
+        return PluginEntry.builder("fullcalendar", "FullCalendar", CAT_SCHEDULING, "com.jwebmp.plugins", "full-calendar")
                 .description("Full-featured calendar (FullCalendar 6.1.19) — drag-and-drop scheduling, multiple views, "
                         + "timezone support, and server-driven event management with Angular integration. "
                         + "Supports DayGrid, TimeGrid, List views, recurring events, localization for 50+ locales, "
@@ -1133,7 +1147,7 @@ public final class PluginCatalog {
                 .readmePath("plugins/fullcalendar/README.md")
                 .docsUrl("https://fullcalendar.io/docs")
                 .sourceUrl("https://github.com/JWebMP/FullCalendar")
-                .techBadges(List.of("Java 25+", "FullCalendar 6.1.19", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "FullCalendar 6.1.19", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "@fullcalendar/angular", "^6.1.19",
@@ -1162,7 +1176,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>full-calendar</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:full-calendar:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:full-calendar:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           FullCalendarOptions options = new FullCalendarOptions()
                                               .setInitialView("dayGridMonth")
@@ -1187,7 +1201,7 @@ public final class PluginCatalog {
                         "FullCalendar Pro",
                         CAT_SCHEDULING,
                         "com.jwebmp.plugins",
-                        "fullcalendar-pro")
+                        "full-calendar-pro")
                 .description(
                         "Premium calendar features — resource timeline, resource day/time grids, adaptive mobile views, "
                                 + "and enterprise scheduling extending the community FullCalendar plugin. "
@@ -1200,9 +1214,9 @@ public final class PluginCatalog {
                 .docsUrl("https://fullcalendar.io/docs/premium")
                 .sourceUrl("https://github.com/JWebMP/FullCalendarPro")
                 .techBadges(List.of(
-                        "Java 25+", "FullCalendar Pro 6.1.19", "Angular 21", "JPMS Modular", "License Required"))
+                        "Java 25+", "FullCalendar Pro 6.1.19", "Angular 22", "JPMS Modular", "License Required"))
                 .prerequisites(
-                        List.of("Java 25 LTS", "Maven 3.9+", "Node.js 18+", "Angular 21+", "FullCalendar Pro License"))
+                        List.of("Java 25 LTS", "Maven 3.9+", "Node.js 22.22+ / 24.15+", "Angular 22+", "FullCalendar Pro License"))
                 .npmDependencies(Map.of(
                         "@fullcalendar/resource-timegrid", "^6.1.19",
                         "@fullcalendar/resource-timeline", "^6.1.19",
@@ -1225,7 +1239,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>full-calendar-pro</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:full-calendar-pro:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:full-calendar-pro:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           FullCalendarOptions options = new FullCalendarOptions()
                                               .setInitialView("resourceTimelineDay")
@@ -1246,7 +1260,7 @@ public final class PluginCatalog {
     // ── Icons ─────────────────────────────────────────
 
     private static PluginEntry buildFontAwesome() {
-        return PluginEntry.builder("fontawesome", "Font Awesome", CAT_ICONS, "com.jwebmp.plugins", "fontawesome")
+        return PluginEntry.builder("fontawesome", "Font Awesome", CAT_ICONS, "com.jwebmp.plugins", "font-awesome")
                 .description("Font Awesome Free 7.2.0 — scalable vector icons (Solid and Brands sets) rendered via SVG "
                         + "with Angular FontAwesome integration and type-safe Java enum API. "
                         + "2,000+ free icons with transformations, layering, masking, and animation effects.")
@@ -1257,7 +1271,7 @@ public final class PluginCatalog {
                 .readmePath("plugins/fontawesome/README.md")
                 .docsUrl("https://fontawesome.com/docs")
                 .sourceUrl("https://github.com/JWebMP/FontAwesome")
-                .techBadges(List.of("Java 25+", "Font Awesome 7.2.0", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "Font Awesome 7.2.0", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "@fortawesome/fontawesome-svg-core", "^7.2.0",
@@ -1281,7 +1295,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>font-awesome</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:font-awesome:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:font-awesome:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Solid icon
                                           FontAwesome icon = new FontAwesome(
@@ -1301,7 +1315,7 @@ public final class PluginCatalog {
 
     private static PluginEntry buildFontAwesomePro() {
         return PluginEntry.builder(
-                        "fontawesome-pro", "Font Awesome Pro", CAT_ICONS, "com.jwebmp.plugins", "fontawesome-pro")
+                        "fontawesome-pro", "Font Awesome Pro", CAT_ICONS, "com.jwebmp.plugins", "font-awesome-pro")
                 .description(
                         "Font Awesome Pro 7.2.0 — 10,000+ premium icons across Regular, Light, Duotone, and Thin styles "
                                 + "extending the community Font Awesome plugin. Requires an active Font Awesome Pro subscription.")
@@ -1313,9 +1327,9 @@ public final class PluginCatalog {
                 .docsUrl("https://fontawesome.com/docs")
                 .sourceUrl("https://github.com/JWebMP/FontAwesomePro")
                 .techBadges(
-                        List.of("Java 25+", "Font Awesome Pro 7.2.0", "Angular 21", "JPMS Modular", "License Required"))
+                        List.of("Java 25+", "Font Awesome Pro 7.2.0", "Angular 22", "JPMS Modular", "License Required"))
                 .prerequisites(
-                        List.of("Java 25 LTS", "Maven 3.9+", "Node.js 18+", "Angular 21+", "Font Awesome Pro License"))
+                        List.of("Java 25 LTS", "Maven 3.9+", "Node.js 22.22+ / 24.15+", "Angular 22+", "Font Awesome Pro License"))
                 .npmDependencies(Map.of(
                         "@fortawesome/pro-solid-svg-icons", "^7.2.0",
                         "@fortawesome/pro-regular-svg-icons", "^7.2.0",
@@ -1343,7 +1357,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>font-awesome-pro</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:font-awesome-pro:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:font-awesome-pro:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Pro Regular icon
                                           FontAwesome icon = IFontAwesome.createIcon(
@@ -1359,43 +1373,6 @@ public final class PluginCatalog {
                                           FontAwesome duo = IFontAwesome.createIcon(
                                               FontAwesomeIcons.bell,
                                               FontAwesomeStyles.Duotone);""")
-                .spiProvides(List.of("IPageConfigurator"))
-                .build();
-    }
-
-    private static PluginEntry buildThemifyIcons() {
-        return PluginEntry.builder("themify-icons", "Themify Icons", CAT_ICONS, "com.jwebmp.plugins", "themify-icons")
-                .description("Themify Icons — 320+ pixel-perfect, hand-crafted icons inspired by Apple iOS 7. "
-                        + "100% free for personal and commercial use. CSS web font rendering with ti- class prefix.")
-                .upstreamName("Themify Icons")
-                .upstreamVersion("3.4")
-                .upstreamUrl("https://themify.me/themify-icons")
-                .jpmsModule("com.jwebmp.plugins.themify.icons")
-                .sourceUrl("https://github.com/JWebMP/JWebMP")
-                .techBadges(List.of("Java 25+", "Themify Icons 3.4", "JPMS Modular"))
-                .prerequisites(COMMON_PREREQS)
-                .features(List.of(
-                        "320+ pixel-perfect icons — arrows, UI, media, text, layout, social, and branding categories",
-                        "Type-safe Java enum API — ThemifyIcons with compile-time safety and IDE autocomplete",
-                        "CSS web font rendering — lightweight ti- prefixed CSS classes",
-                        "ThemifyIcon component — span-based icon element with IIcon interface",
-                        "Zero configuration — auto-registered via ServiceLoader SPI",
-                        "JPMS module — proper Java module with explicit dependencies"))
-                .mavenSnippet("""
-                                          <dependency>
-                                            <groupId>com.jwebmp.plugins</groupId>
-                                            <artifactId>themify-icons</artifactId>
-                                          </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:themify-icons\")")
-                .quickStartCode("""
-                                          // Create a Themify icon
-                                          var icon = new ThemifyIcon<>(ThemifyIcons.home);
-
-                                          // Arrow icons
-                                          var arrow = new ThemifyIcon<>(ThemifyIcons.arrow_right);
-
-                                          // Social icons
-                                          var github = new ThemifyIcon<>(ThemifyIcons.github);""")
                 .spiProvides(List.of("IPageConfigurator"))
                 .build();
     }
@@ -1598,7 +1575,7 @@ public final class PluginCatalog {
                 .readmePath("plugins/jquery/README.md")
                 .docsUrl("https://api.jquery.com/")
                 .sourceUrl("https://github.com/JWebMP/JWebMP")
-                .techBadges(List.of("Java 25+", "jQuery 4.0.0", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "jQuery 4.0.0", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "jquery", "^4.0.0",
@@ -1617,7 +1594,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>jquery</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:jquery:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:jquery:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // module-info.java
                                           module com.myapp {
@@ -1646,7 +1623,7 @@ public final class PluginCatalog {
                 .docsUrl("https://api.jqueryui.com/")
                 .sourceUrl("https://github.com/JWebMP/JWebMP")
                 .techBadges(List.of(
-                        "Java 25+", "jQuery UI 1.14.2", "jQuery 4.0.0", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                        "Java 25+", "jQuery UI 1.14.2", "jQuery 4.0.0", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("jquery-ui", "^1.14.2"))
                 .features(List.of(
@@ -1676,7 +1653,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>jquery-ui</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:jquery-ui:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:jquery-ui:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Accordion with animation
                                           JQUIAccordion accordion = new JQUIAccordion();
@@ -1706,7 +1683,7 @@ public final class PluginCatalog {
                 .docsUrl("https://github.com/globalizejs/globalize/wiki")
                 .sourceUrl("https://github.com/JWebMP/JWebMP")
                 .techBadges(List.of(
-                        "Java 25+", "Globalize 1.2.2", "Unicode CLDR", "Angular 21", "TypeScript 5", "JPMS Modular"))
+                        "Java 25+", "Globalize 1.2.2", "Unicode CLDR", "Angular 22", "TypeScript 6", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("globalize", "*"))
                 .features(List.of(
@@ -1726,7 +1703,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>globalize</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:globalize:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:globalize:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Automatically loaded as a jQuery UI dependency.
                                           // To reference a culture programmatically:
@@ -1749,7 +1726,7 @@ public final class PluginCatalog {
                 .jpmsModule("com.jwebmp.plugins.easingeffects")
                 .readmePath("plugins/easing/README.md")
                 .sourceUrl("https://github.com/JWebMP/Easing")
-                .techBadges(List.of("Java 25+", "Easing 1.4.1", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "Easing 1.4.1", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("easing", "*"))
                 .features(List.of(
@@ -1758,7 +1735,7 @@ public final class PluginCatalog {
                         "Animation categories — Quad, Cubic, Quart, Quint, Expo, Sine, Circ, Elastic, Back, Bounce",
                         "In/Out/InOut variants — each timing function includes ease-in, ease-out, and ease-in-out",
                         "Linear and Swing — classic timing functions for simple animations",
-                        "Angular 21 integration — auto-loaded via PageConfigurator with browser-easing.js",
+                        "Angular 22 integration — auto-loaded via PageConfigurator with browser-easing.js",
                         "Zero configuration — auto-registered via ServiceLoader SPI",
                         "CRTP fluent API for animation configuration"))
                 .mavenSnippet("""
@@ -1766,7 +1743,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>easing-effects</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:easing-effects:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:easing-effects:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Use easing effect enum
                                           String easing = JQEasingEffects.easeInOutQuad.toString();
@@ -1794,7 +1771,7 @@ public final class PluginCatalog {
                 .readmePath("plugins/waves-effect/README.md")
                 .docsUrl("https://fians.github.io/Waves/")
                 .sourceUrl("https://github.com/JWebMP/JWebMP")
-                .techBadges(List.of("Java 25+", "Waves 0.7.6", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "Waves 0.7.6", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("node-waves", "^0.7.6"))
                 .features(List.of(
@@ -1810,7 +1787,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>waveseffect</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:waveseffect:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:waveseffect:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Attach waves to a component
                                           var button = new WaButton<>("Click Me");
@@ -1931,7 +1908,7 @@ public final class PluginCatalog {
                 .upstreamUrl("http://codeseven.github.io/toastr/")
                 .jpmsModule("com.jwebmp.plugins.toastr")
                 .sourceUrl("https://github.com/JWebMP/Toastr")
-                .techBadges(List.of("Java 25+", "Toastr 2.1.4", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "Toastr 2.1.4", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("toastr", "^2.1.4"))
                 .features(List.of(
@@ -1952,7 +1929,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>toastr</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:toastr:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:toastr:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Simple info toast
                                           addFeature(new ToastrFeature<>("Hello World"));
@@ -1985,7 +1962,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://github.com/googlearchive/code-prettify")
                 .jpmsModule("com.jwebmp.plugins.prettify")
                 .sourceUrl("https://github.com/JWebMP/Prettify")
-                .techBadges(List.of("Java 25+", "Code Prettify 0.1.0", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "Code Prettify 0.1.0", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("code-prettify", "^0.1.0"))
                 .features(List.of(
@@ -2000,7 +1977,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>prettify</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:prettify:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:prettify:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           Prettify<?> codeBlock = new Prettify<>();
                                           codeBlock.setSourceCodeLanguage(SourceCodeLanguages.Java);
@@ -2022,7 +1999,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://github.com/imakewebthings/waypoints")
                 .jpmsModule("com.jwebmp.plugins.waypoints")
                 .sourceUrl("https://github.com/JWebMP/WayPoints")
-                .techBadges(List.of("Java 25+", "Waypoints 4.0.1", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "Waypoints 4.0.1", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("waypoints", "^4.0.1"))
                 .features(List.of(
@@ -2036,7 +2013,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>waypoints</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:waypoints:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:waypoints:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Waypoints JS is auto-included via @TsDependency.
                                           // Use in your Angular/JS code to trigger on scroll.""")
@@ -2055,7 +2032,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://github.com/joelpurra/plusastab")
                 .jpmsModule("com.jwebmp.plugins.plusastab")
                 .sourceUrl("https://github.com/JWebMP/PlusAsTab")
-                .techBadges(List.of("Java 25+", "PlusAsTab 0.2.2", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "PlusAsTab 0.2.2", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "jquery-emulatetab", "^0.2.9",
@@ -2071,7 +2048,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>plus-as-tab</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:plus-as-tab:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:plus-as-tab:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Enable plus-as-tab on a component
                                           PlusAsTabPageConfigurator.setOnComponent(myForm);
@@ -2098,7 +2075,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://github.com/JWebMP/LocalStorage")
                 .jpmsModule("com.jwebmp.plugins.security.localstorage")
                 .sourceUrl("https://github.com/JWebMP/LocalStorage")
-                .techBadges(List.of("Java 25+", "Angular 21", "JPMS Modular", "WebSocket"))
+                .techBadges(List.of("Java 25+", "Angular 22", "JPMS Modular", "WebSocket"))
                 .prerequisites(COMMON_PREREQS)
                 .features(List.of(
                         "Device identification — unique UUID per browser via local storage",
@@ -2111,7 +2088,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>localstorage</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:localstorage:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:localstorage:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Inject the device identifier anywhere in call scope
                                           @Inject
@@ -2142,7 +2119,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://github.com/JWebMP/SessionStorage")
                 .jpmsModule("com.jwebmp.plugins.security.sessionstorage")
                 .sourceUrl("https://github.com/JWebMP/SessionStorage")
-                .techBadges(List.of("Java 25+", "Angular 21", "JPMS Modular", "WebSocket"))
+                .techBadges(List.of("Java 25+", "Angular 22", "JPMS Modular", "WebSocket"))
                 .prerequisites(COMMON_PREREQS)
                 .features(List.of(
                         "Per-tab identification — unique UUID per browser tab via session storage",
@@ -2154,7 +2131,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>sessionstorage</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:sessionstorage:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:sessionstorage:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Inject the per-tab identifier anywhere in call scope
                                           @Inject
@@ -2175,7 +2152,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://github.com/JWebMP/AngularForms")
                 .jpmsModule("com.jwebmp.angular.forms")
                 .sourceUrl("https://github.com/JWebMP/AngularForms")
-                .techBadges(List.of("Java 25+", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .features(List.of(
                         "Reactive form model binding — automatic Angular form field binding",
@@ -2186,7 +2163,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>angular-forms</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular-forms:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular-forms:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // Angular forms binding is auto-registered.
                                           // Use data-bind attributes on form components.""")
@@ -2203,7 +2180,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://prismjs.com/")
                 .jpmsModule("com.jwebmp.plugins.prism")
                 .sourceUrl("https://github.com/JWebMP/Prism")
-                .techBadges(List.of("Java 25+", "PrismJS 1.30.0", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "PrismJS 1.30.0", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of("prismjs", "^1.30.0"))
                 .features(List.of(
@@ -2217,7 +2194,7 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>prism</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:prism:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:prism:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // PrismJS is auto-included.
                                           // Use with ngx-markdown or standalone for syntax highlighting.""")
@@ -2235,7 +2212,7 @@ public final class PluginCatalog {
                 .upstreamUrl("https://github.com/jfcere/ngx-markdown")
                 .jpmsModule("com.jwebmp.plugins.markdown")
                 .sourceUrl("https://github.com/JWebMP/Markdown")
-                .techBadges(List.of("Java 25+", "NGX Markdown 21+", "Angular 21", "JPMS Modular"))
+                .techBadges(List.of("Java 25+", "NGX Markdown 21+", "Angular 22", "JPMS Modular"))
                 .prerequisites(COMMON_PREREQS)
                 .npmDependencies(Map.of(
                         "ngx-markdown", "^22.1.1",
@@ -2258,11 +2235,365 @@ public final class PluginCatalog {
                                             <groupId>com.jwebmp.plugins</groupId>
                                             <artifactId>ngx-markdown</artifactId>
                                           </dependency>""")
-                .gradleSnippet("implementation(\"com.jwebmp.plugins:ngx-markdown:2.0.0-SNAPSHOT\")")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:ngx-markdown:2.0.3-SNAPSHOT\")")
                 .quickStartCode("""
                                           // NGX Markdown is auto-registered.
                                           // Use markdown component in your templates.""")
                 .spiProvides(List.of("IPageConfigurator", "IGuiceScanModuleInclusions"))
+                .build();
+    }
+
+    private static PluginEntry buildColorpickerPlugin() {
+        return PluginEntry.builder("colorpicker", "Ngx Color Picker", CAT_LIBRARIES, "com.jwebmp.plugins", "angular-colorpicker")
+                .description("Colour picker input for Angular applications, wrapping ngx-color-picker as a colour-typed input with output colour modes, alpha-channel handling and dialog display options.")
+                .upstreamName("ngx-color-picker")
+                .upstreamVersion("20.1.1")
+                .upstreamUrl("https://github.com/zefoy/ngx-color-picker")
+                .jpmsModule("com.jwebmp.plugins.angular.colorpicker")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-NgxColorPicker")
+                .techBadges(List.of("Java 25+", "ngx-color-picker 20.1.1", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("ngx-color-picker", "^20.1.1"))
+                .features(List.of("NgxColorPicker input component extending the JWebMP colour input", "Colour mode, alpha-channel and dialog-display enums", "Auto-registered Angular module inclusion"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>angular-colorpicker</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular-colorpicker:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          NgxColorPicker<?> picker = new NgxColorPicker<>();
+                                          add(picker);""")
+                .build();
+    }
+
+    private static PluginEntry buildFileUploadPlugin() {
+        return PluginEntry.builder("file-upload", "Angular File Upload", CAT_LIBRARIES, "com.jwebmp.plugins", "angular-file-upload")
+                .description("File upload component for generated Angular applications, with settings, UI configuration, a router configuration and an interceptor hook for handling uploaded files on the server.")
+                .upstreamName("Angular File Upload")
+                .upstreamVersion("n/a (JWebMP component)")
+                .upstreamUrl("https://github.com/JWebMP/JWebMP")
+                .jpmsModule("com.jwebmp.angular.fileupload")
+                .sourceUrl("https://github.com/JWebMP/AngularFileUpload")
+                .techBadges(List.of("Java 25+", "Angular File Upload", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of())
+                .features(List.of("AngularFileUpload component with settings and UI configuration", "Server-side OnFileUploadInterceptor hook", "Router configuration for the upload endpoint"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>angular-file-upload</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular-file-upload:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          AngularFileUpload<?> upload = new AngularFileUpload<>();
+                                          add(upload);""")
+                .build();
+    }
+
+    private static PluginEntry buildGraphqlPlugin() {
+        return PluginEntry.builder("graphql", "Angular GraphQL", CAT_DATA, "com.jwebmp.plugins", "angular-graphql")
+                .description("GraphQL client support for generated Angular applications, built on Apollo Client and apollo-angular, with typed variables and a client interface for query bindings.")
+                .upstreamName("Apollo Angular")
+                .upstreamVersion("14.2.0")
+                .upstreamUrl("https://github.com/kamilkisiela/apollo-angular")
+                .jpmsModule("com.jwebmp.angular.graphql")
+                .sourceUrl("https://github.com/JWebMP/AngularApollo")
+                .techBadges(List.of("Java 25+", "Apollo Angular 14.2.0", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("@apollo/client", "^4.2.3", "apollo-angular", "^14.2.0", "graphql", "^16.9.0"))
+                .features(List.of("Apollo Client 4 and apollo-angular 14 dependencies declared for you", "NgGraphQL variables and client interface", "Auto-registered scan module"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>angular-graphql</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:angular-graphql:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          // Declare a GraphQL client interface and its variables with the
+                                          // com.jwebmp.angular.graphql annotations; the generator wires Apollo for you.""")
+                .build();
+    }
+
+    private static PluginEntry buildIonRangeSliderPlugin() {
+        return PluginEntry.builder("ion-range-slider", "Ion Range Slider", CAT_LIBRARIES, "com.jwebmp.plugins", "ion-range-slider")
+                .description("Range slider input with a rich options model and selectable themes, wrapping the Ion.RangeSlider library.")
+                .upstreamName("Ion.RangeSlider")
+                .upstreamVersion("2.6.1")
+                .upstreamUrl("https://github.com/IonDen/ion.rangeSlider")
+                .jpmsModule("com.jwebmp.plugins.ionrangeslider")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-Ion-Range-Slider")
+                .techBadges(List.of("Java 25+", "Ion.RangeSlider 2.6.1", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("ion-rangeslider", "^2.6.1"))
+                .features(List.of("IonRangeSlider component with typed options", "Selectable themes", "Feature class for programmatic initialisation"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>ion-range-slider</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:ion-range-slider:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          IonRangeSlider<?> slider = new IonRangeSlider<>();
+                                          add(slider);""")
+                .build();
+    }
+
+    private static PluginEntry buildIoniconsPlugin() {
+        return PluginEntry.builder("ionicons", "Ionicons", CAT_ICONS, "com.jwebmp.plugins", "ionicons")
+                .description("Ionicons icon set as a type-safe enum with sizing options and bundled assets served by the plugin.")
+                .upstreamName("Ionicons")
+                .upstreamVersion("n/a")
+                .upstreamUrl("https://ionic.io/ionicons")
+                .jpmsModule("com.jwebmp.plugins.ionic.ionicons")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-IoniconsPlugin")
+                .techBadges(List.of("Java 25+", "Ionicons", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("ionicons", "^"))
+                .features(List.of("IonIcons enum with compile-time safety", "IonIcon component with size options", "Assets and routes served by the plugin"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>ionicons</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:ionicons:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          add(new IonIcon<>(IonIcons.values()[0]));""")
+                .build();
+    }
+
+    private static PluginEntry buildJqLayoutPlugin() {
+        return PluginEntry.builder("jq-layout", "jQuery Layout", CAT_LIBRARIES, "com.jwebmp.plugins", "jq-layout")
+                .description("Border layout manager with resizable, collapsible panes, wrapping the layout-jquery3 library with typed layout areas, attributes and themes.")
+                .upstreamName("layout-jquery3")
+                .upstreamVersion("2.0.1")
+                .upstreamUrl("https://github.com/allpro/layout")
+                .jpmsModule("com.jwebmp.plugins.jqlayout")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-JQLayoutPlugin")
+                .techBadges(List.of("Java 25+", "layout-jquery3 2.0.1", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("layout-jquery3", "^2.0.1"))
+                .features(List.of("BorderLayout with typed layout areas", "Pane attributes, hotkeys and responsive sizing", "Requires jQuery"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>jq-layout</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:jq-layout:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          BorderLayout<?> layout = new BorderLayout<>();
+                                          add(layout);""")
+                .build();
+    }
+
+    private static PluginEntry buildJstreePlugin() {
+        return PluginEntry.builder("jstree", "jsTree", CAT_LIBRARIES, "com.jwebmp.plugins", "jstree")
+                .description("Interactive tree component wrapping jsTree, with typed attributes, plugins, client events and refresh support.")
+                .upstreamName("jsTree")
+                .upstreamVersion("3.3.17")
+                .upstreamUrl("https://www.jstree.com/")
+                .jpmsModule("com.jwebmp.plugins.jstree")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-JSTreePlugin")
+                .techBadges(List.of("Java 25+", "jsTree 3.3.17", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("jstree", "^3.3.17"))
+                .features(List.of("Typed jsTree options and plugin selection", "Client events and refresh feature", "Requires jQuery"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>jstree</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:jstree:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          // Build a tree with the JSTree component and add node children.""")
+                .build();
+    }
+
+    private static PluginEntry buildLeafletPlugin() {
+        return PluginEntry.builder("leaflet", "Leaflet", CAT_CHARTS, "com.jwebmp.plugins", "leaflet")
+                .description("Interactive maps via Leaflet, with typed map options and a CRS enum.")
+                .upstreamName("Leaflet")
+                .upstreamVersion("1.9.4")
+                .upstreamUrl("https://leafletjs.com/")
+                .jpmsModule("com.jwebmp.plugins.leaflet")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-Leaflet")
+                .techBadges(List.of("Java 25+", "Leaflet 1.9.4", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("leaflet", "^1.9.4"))
+                .features(List.of("Leaflet component with typed LeafletOptions", "Coordinate reference system enum", "Feature class for programmatic initialisation"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>leaflet</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:leaflet:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          Leaflet<?> map = new Leaflet<>();
+                                          add(map);""")
+                .build();
+    }
+
+    private static PluginEntry buildNgSelectPlugin() {
+        return PluginEntry.builder("ng-select", "Ng Select", CAT_LIBRARIES, "com.jwebmp.plugins", "ng-select")
+                .description("Select, multi-select and typeahead component for generated Angular applications, wrapping ng-select with Angular CDK.")
+                .upstreamName("@ng-select/ng-select")
+                .upstreamVersion("24.2.3")
+                .upstreamUrl("https://github.com/ng-select/ng-select")
+                .jpmsModule("com.jwebmp.plugins.ngselect")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-NgSelect")
+                .techBadges(List.of("Java 25+", "@ng-select/ng-select 24.2.3", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("@angular/cdk", "^22.0.0", "@ng-select/ng-select", "^24.2.3"))
+                .features(List.of("NgSelect component with dropdown-position options", "Angular CDK 22 and ng-select 24 declared for you", "Auto-registered module inclusion"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>ng-select</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:ng-select:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          NgSelect<?> select = new NgSelect<>();
+                                          add(select);""")
+                .build();
+    }
+
+    private static PluginEntry buildPacePlugin() {
+        return PluginEntry.builder("pace", "Pace", CAT_LIBRARIES, "com.jwebmp.plugins", "pace")
+                .description("Automatic page-load progress bar with selectable colours and themes, wrapping pace-js.")
+                .upstreamName("pace-js")
+                .upstreamVersion("1.3.1")
+                .upstreamUrl("https://github.hubspot.com/pace/docs/welcome/")
+                .jpmsModule("com.jwebmp.plugins.pace")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-PacePlugin")
+                .techBadges(List.of("Java 25+", "pace-js 1.3.1", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("pace-js", "^1.3.1"))
+                .features(List.of("Loader options model", "Theme and colour enums", "Page configurator registers the loader"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>pace</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:pace:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          // Pace is registered by its page configurator; adjust PaceLoaderOptions as needed.""")
+                .build();
+    }
+
+    private static PluginEntry buildQuickFormsPlugin() {
+        return PluginEntry.builder("quick-forms", "QuickForms", CAT_ANGULAR, "com.jwebmp.plugins", "quick-forms")
+                .description("Builds a JWebMP form from a Java object: each field is rendered by a registered field renderer, with a handler interface for annotation-driven fields.")
+                .upstreamName("JWebMP QuickForms")
+                .upstreamVersion("n/a (JWebMP component)")
+                .upstreamUrl("https://github.com/JWebMP/JWebMP-QuickForms")
+                .jpmsModule("com.jwebmp.plugins.quickforms")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-QuickForms")
+                .techBadges(List.of("Java 25+", "JWebMP QuickForms", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of())
+                .features(List.of("QuickForms component constructed from an object", "Pluggable field renderers", "Annotation field handler interface"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>quick-forms</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:quick-forms:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          QuickForms<?> form = new QuickForms<>(new MyFormObject());
+                                          add(form);""")
+                .build();
+    }
+
+    private static PluginEntry buildQuickFormsAnnotationsPlugin() {
+        return PluginEntry.builder("quick-forms-annotations", "QuickForms Annotations", CAT_ANGULAR, "com.jwebmp.plugins", "quick-forms-annotations")
+                .description("Field annotations (text, checkbox, colour, date and date-time pickers, buttons and more) that tell QuickForms how to render each property of a Java object.")
+                .upstreamName("JWebMP QuickForms Annotations")
+                .upstreamVersion("n/a (JWebMP component)")
+                .upstreamUrl("https://github.com/JWebMP/JWebMP-QuickFormsAnnotations")
+                .jpmsModule("com.jwebmp.plugins.quickforms.annotations")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-QuickFormsAnnotations")
+                .techBadges(List.of("Java 25+", "JWebMP QuickForms Annotations", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of())
+                .features(List.of("Annotation per field type with shared defaults", "Cancel and submit button fields", "Works with QuickForms"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>quick-forms-annotations</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:quick-forms-annotations:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          // Annotate the properties of your object, then pass it to new QuickForms<>(object).""")
+                .build();
+    }
+
+    private static PluginEntry buildSimpleBarPlugin() {
+        return PluginEntry.builder("simple-bar", "SimpleBar", CAT_LIBRARIES, "com.jwebmp.plugins", "simple-bar")
+                .description("Custom scrollbars for scrollable containers, wrapping simplebar-angular with typed options and axis selection.")
+                .upstreamName("simplebar-angular")
+                .upstreamVersion("3.3.2")
+                .upstreamUrl("https://github.com/Grsmto/simplebar")
+                .jpmsModule("com.jwebmp.plugins.simplebar")
+                .sourceUrl("https://github.com/JWebMP/JWebMP-SimpleBar")
+                .techBadges(List.of("Java 25+", "simplebar-angular 3.3.2", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of("simplebar-angular", "^3.3.2"))
+                .features(List.of("SimpleBar container component", "Typed options and axis enum", "Auto-registered module inclusion"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>simple-bar</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:simple-bar:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          SimpleBar<?> scroller = new SimpleBar<>();
+                                          add(scroller);""")
+                .build();
+    }
+
+    private static PluginEntry buildJavaGeneratorPlugin() {
+        return PluginEntry.builder("java-generator", "Java Generator", CAT_RUNTIME, "com.jwebmp.plugins", "java-generator")
+                .description("Generates Java source from a captured component tree: component capture, design and component I/O, and export files.")
+                .upstreamName("JWebMP Java Generator")
+                .upstreamVersion("n/a (JWebMP tool)")
+                .upstreamUrl("https://github.com/JWebMP/JavaGenerator")
+                .jpmsModule("com.jwebmp.java.generator")
+                .sourceUrl("https://github.com/JWebMP/JavaGenerator")
+                .techBadges(List.of("Java 25+", "JWebMP Java Generator", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of())
+                .features(List.of("Component capture to Java source", "Design and component I/O", "Uses java-generator-client types"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>java-generator</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:java-generator:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          // Capture a rendered component tree and export it as Java source with JavaGenerator.""")
+                .build();
+    }
+
+    private static PluginEntry buildJavaGeneratorClientPlugin() {
+        return PluginEntry.builder("java-generator-client", "Java Generator Client", CAT_RUNTIME, "com.jwebmp.plugins", "java-generator-client")
+                .description("Typed model of Java source (body, class annotations, fields, imports, methods) used by the Java Generator.")
+                .upstreamName("JWebMP Java Generator Client")
+                .upstreamVersion("n/a (JWebMP tool)")
+                .upstreamUrl("https://github.com/JWebMP/JavaGeneratorClient")
+                .jpmsModule("com.jwebmp.java.generator.client")
+                .sourceUrl("https://github.com/JWebMP/JavaGeneratorClient")
+                .techBadges(List.of("Java 25+", "JWebMP Java Generator Client", "JPMS Modular"))
+                .prerequisites(COMMON_PREREQS)
+                .npmDependencies(Map.of())
+                .features(List.of("Typed model for Java classes, fields, methods and imports", "Shared by Java Generator", "No browser dependency"))
+                .mavenSnippet("""
+                                          <dependency>
+                                            <groupId>com.jwebmp.plugins</groupId>
+                                            <artifactId>java-generator-client</artifactId>
+                                          </dependency>""")
+                .gradleSnippet("implementation(\"com.jwebmp.plugins:java-generator-client:2.0.3-SNAPSHOT\")")
+                .quickStartCode("""
+                                          // Used by java-generator; add it directly only when building your own generator.""")
                 .build();
     }
 }

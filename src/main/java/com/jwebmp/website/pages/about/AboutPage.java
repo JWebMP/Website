@@ -60,7 +60,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
 
         content.add(bodyText(
                 "JWebMP lets you build complete web applications in pure Java. "
-                        + "Add the Angular plugin and the build generates a full Angular 21 SPA from annotated classes "
+                        + "Add the Angular plugin and the build generates a full Angular 22 SPA from annotated classes "
                         + "— no hand-written TypeScript. Or run in hosted mode on Vert.x 5 with Guiced backend services.",
                 "l"));
 
@@ -69,7 +69,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
         tags.add(buildTag("Java 25+", Variant.Brand));
-        tags.add(buildTag("Angular 21", Variant.Danger));
+        tags.add(buildTag("Angular 22", Variant.Danger));
         tags.add(buildTag("Vert.x 5", Variant.Warning));
         tags.add(buildTag("JPMS", Variant.Success));
         tags.add(buildTag("Apache 2.0", Variant.Neutral));
@@ -121,7 +121,7 @@ public class AboutPage extends WebsitePage<AboutPage> implements INgComponent<Ab
                 "With the **Angular plugin**, JWebMP turns annotations into a complete Angular application. "
                         + "`@NgComponent` creates a component. `@NgRoutable` assigns a route. `@NgDataService` generates a typed "
                         + "data service. The build produces `.ts` files, routing modules, and `angular.json` "
-                        + "— a production-ready Angular 21 project from Java source alone.",
+                        + "— a production-ready Angular 22 project from Java source alone.",
                 "m"));
 
         var buildNote = captionText(

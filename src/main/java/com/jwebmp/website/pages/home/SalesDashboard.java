@@ -1,7 +1,6 @@
 package com.jwebmp.website.pages.home;
 
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
-import com.jwebmp.core.base.angular.client.annotations.references.NgComponentReference;
 import com.jwebmp.core.base.angular.client.annotations.routing.NgRoutable;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.core.base.html.DivSimple;
@@ -15,8 +14,6 @@ import com.jwebmp.core.base.html.DivSimple;
  */
 @NgComponent("sales-dashboard")
 @NgRoutable(path = "dashboard")
-@NgComponentReference(SampleSalesGrid.class)
-@NgComponentReference(SampleRevenueChart.class)
 public class SalesDashboard extends DivSimple<SalesDashboard> implements INgComponent<SalesDashboard> {
 
     public SalesDashboard() {

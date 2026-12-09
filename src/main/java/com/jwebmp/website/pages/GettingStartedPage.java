@@ -96,7 +96,7 @@ public class GettingStartedPage extends WebsitePage<GettingStartedPage> implemen
         var angularContent = new WaStack<>();
         angularContent.add(bodyText(
                 "Include the Angular plugin and the build plugin generates "
-                        + "a complete Angular 21 single-page application. "
+                        + "a complete Angular 22 single-page application. "
                         + "Node.js is required at build time for the Angular CLI. The resulting SPA is static "
                         + "and can be served from any host or CDN — the JWebMP server is entirely optional.",
                 "m"));

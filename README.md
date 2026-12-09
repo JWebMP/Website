@@ -24,7 +24,7 @@ The Bootstrap page uses the CSS and bundled JavaScript from `bootstrap@5.3.8`. I
 - Define the primary navigation and page structure using WebAwesome's `WaPage`/`WaMenu` paradigms.
 
 ## 🧩 Plugin Catalog
-- `angular` — Angular 21 application generation
+- `angular` — Angular 22 application generation
 - `web-awesome` — WebAwesome component library
 - `web-awesome-pro` — Premium WebAwesome features
 - `typescript-client` — TypeScript client generation
@@ -40,7 +40,7 @@ The Bootstrap page uses the CSS and bundled JavaScript from `bootstrap@5.3.8`. I
 - **Build Tool**: Maven
 - **Frameworks**: Guiced, Vert.x 5, JWebMP, WebAwesome
 - **Architecture**: Modular JPMS services
-- **UI**: JWebMP + WebAwesome + Angular 21
+- **UI**: JWebMP + WebAwesome + Angular 22
 - **Logging**: Log4j2 with Lombok `@Log4j2`
 - **DTO Mapping**: MapStruct
 
@@ -51,7 +51,7 @@ The Bootstrap page uses the CSS and bundled JavaScript from `bootstrap@5.3.8`. I
 mvn clean install
 
 # Run the website
-java -jar target/website-2.0.0-SNAPSHOT.jar
+java -jar target/website-2.0.3-SNAPSHOT.jar
 # → http://localhost:8766
 ```
 
@@ -59,7 +59,7 @@ java -jar target/website-2.0.0-SNAPSHOT.jar
 
 ```
 src/main/java/com/jwebmp/website/
-├── Boot.java                          # Application entry point
+├── BootJWebMP.java                    # Application entry point
 ├── WebsiteApplication.java            # NgApp definition
 ├── WebsiteBoot.java                   # Root boot component with WaPage layout
 ├── WebsitePageConfigurator.java       # IPageConfigurator for CSS references

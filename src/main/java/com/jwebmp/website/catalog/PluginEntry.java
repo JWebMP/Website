@@ -185,7 +185,7 @@ public final class PluginEntry {
         private final String artifactId;
 
         private String description;
-        private String version = "2.0.0-SNAPSHOT";
+        private String version = "2.0.3-SNAPSHOT";
         private String upstreamName;
         private String upstreamVersion;
         private String upstreamUrl;

@@ -124,7 +124,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         versionBadge.addStyle(
                 "box-shadow", "0 0 6px color-mix(in srgb, var(--wa-color-brand-normal) 40%, transparent)");
         versionBadge.addStyle("cursor", "pointer");
-        versionBadge.setText("2.0.0-SNAPSHOT");
+        versionBadge.setText("2.0.3-SNAPSHOT");
         versionBadge.setID("version-badge");
         cluster.add(versionBadge);
 
