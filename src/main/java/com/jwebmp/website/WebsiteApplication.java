@@ -11,6 +11,7 @@ public class WebsiteApplication extends NGApplication<WebsiteApplication> {
     public WebsiteApplication() {
         WebAwesomePageConfigurator.setBasePath("/webawesome/");
         addAttribute("data-webawesome", "/webawesome/");
+        addAttribute("class", "wa-brand-green");
         getHead().add(new Link<>()
                 .setTag("link")
                 .addAttribute("rel", "stylesheet")
