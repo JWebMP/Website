@@ -84,7 +84,7 @@ public class BuildAndRunPage extends WebsitePage<BuildAndRunPage> implements INg
         nativeExamples.setGap(PageSize.Medium);
         nativeExamples.add(richText(
                 "The [JWebMP Examples checkout](https://github.com/JWebMP/Examples/tree/80de4a6a59e8b1129ac32f4aa55328fafbe13a41) "
-                        + "uses JWebMP 2.0.3-SNAPSHOT with Guiced 2.7.0-SNAPSHOT. On Linux x86-64 the same Chromium checks run against a JVM server and a GraalVM native executable. "
+                        + "uses JWebMP 2.0.3-SNAPSHOT with Guiced 2.7.0. On Linux x86-64 the same Chromium checks run against a JVM server and a GraalVM native executable. "
                         + "The core example also checks its jlink launcher by loading the page and receiving a correlated WebSocket reply.", "m"));
         nativeExamples.add(bodyText(
                 "Use GraalVM CE JDK 25.0.5.1, Node 24.22.1 and the Maven 4 wrapper. Run these commands from the Examples checkout. "

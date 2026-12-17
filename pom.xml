@@ -25,7 +25,7 @@
         <ignore.moditect>true</ignore.moditect>
         <flatten.pom>false</flatten.pom>
         <jwebmp.version>2.0.3-SNAPSHOT</jwebmp.version>
-        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
+        <guiced.version>2.7.0</guiced.version>
 
         <maven.compiler.release>25</maven.compiler.release>
         <lombok.version>1.18.48</lombok.version>
@@ -38,7 +38,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>client</artifactId>
         </dependency>
         <dependency>
@@ -67,7 +67,7 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net.services</groupId>
+            <groupId>com.guicedee.services</groupId>
             <artifactId>mapstruct</artifactId>
         </dependency>
         <dependency>
@@ -114,7 +114,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>bom</artifactId>
                 <version>${guiced.version}</version>
                 <type>pom</type>
@@ -122,7 +122,7 @@
             </dependency>
 
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <version>${guiced.version}</version>
                 <type>pom</type>
@@ -217,7 +217,7 @@
                 </executions>
                 <dependencies>
                     <dependency>
-                        <groupId>guiced.net</groupId>
+                        <groupId>com.guicedee</groupId>
                         <artifactId>inject</artifactId>
                         <version>${guiced.version}</version>
                     </dependency>
