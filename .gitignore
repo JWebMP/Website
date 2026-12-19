@@ -44,6 +44,6 @@ javadoc/
 javadoc.zip
 logs/
 
-# Licensed browser assets supplied at build time
+# Keep legacy licensed Web Awesome bundles out of source control
 /src/main/resources/src/assets/webawesome/
 /src/main/resources/src/assets/webawesome-icons/

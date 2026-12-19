@@ -10,9 +10,9 @@ The website imports `com.guicedee:bom:2.7.0`. Build with the Guiced and JWebMP s
 
 ## Browser WebAssembly examples
 
-The [WebAssembly guide](https://jwebmp.com/capabilities/webassembly) links to runnable Bootstrap and Angular examples. Their Wasm binary, TeaVM loader and Angular bundle are copied unchanged from the [hosted browser run](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222369029), artifact `15781219524` (SHA-256 `3cef9ec30ddbade8abbf8588aff4c13dd8efffa9e807683829bd4e2ad6877649`). The generated Angular bundle loads `/fixture.wasm` from the site root. Both examples load their own assets and can be opened directly.
+The [WebAssembly guide](https://jwebmp.com/capabilities/webassembly) links to runnable Bootstrap and Angular examples. Their Wasm binary, TeaVM loader and Angular bundle are copied unchanged from the [hosted browser run](https://github.com/GuicedEE/WebAssembly/actions/runs/47222369029), artifact `15781219524` (SHA-256 `3cef9ec30ddbade8abbf8588aff4c13dd8efffa9e807683829bd4e2ad6877649`). The generated Angular bundle loads `/fixture.wasm` from the site root. Both examples load their own assets and can be opened directly.
 
-The Bootstrap page uses the CSS and bundled JavaScript from `bootstrap@5.3.8`. Its Java renderer supplies the markup. The Angular page hosts the generated `guiced-fixture` component with its original Wasm-backed click handler. [Tested sources and reproduction steps](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/README.md).
+The Bootstrap page uses the CSS and bundled JavaScript from `bootstrap@5.3.8`. Its Java renderer supplies the markup. The Angular page hosts the generated `guiced-fixture` component with its original Wasm-backed click handler. [Tested sources and reproduction steps](https://github.com/GuicedEE/WebAssembly/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/README.md).
 
 ## ✨ Site Vision
 - Surface every JWebMP plugin alongside its capabilities so users can discover, inspect, and compose them into applications.
@@ -83,10 +83,8 @@ src/main/java/com/jwebmp/website/
 ## 📝 License
 Apache 2.0 — see [LICENSE](./LICENSE).
 
-## Web Awesome build assets
+## Hosted Web Awesome
 
-Before generating Angular, place the licensed Web Awesome Pro 3.15.0 `dist-cdn` browser files in
-`src/main/resources/src/assets/webawesome/`. The directory must contain `webawesome.loader.js`
-and `styles/webawesome.css`. Angular copies the bundle to `/webawesome/` in the published site.
-
-Supply the site’s licensed SVGs under `src/main/resources/src/assets/webawesome-icons/`.
+`WebsiteApplication` selects the hosted Web Awesome kit. The browser needs access to
+the kit and its CDN. Keep the old `webawesome/` and `webawesome-icons/` directories
+out of the Angular assets when building from an older checkout.
